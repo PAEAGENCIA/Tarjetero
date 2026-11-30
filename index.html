@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetero del evento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cordial, claro y en "usted"; una idea por pantalla, cero anglicismos.
+   IDEA: un tarjetero de negocios con acabado de app premium: tarjetas blancas que flotan sobre vidrio.
+   PICTURE: la app funcionando es la imagen; en pantallas anchas, un panel lateral la explica.
+   COLOUR and TYPE: colores de P.A.E.: blanco, negro y azul eléctrico; tipografía del sistema (SF en iPhone) con Inter de respaldo.
+   LAYOUT: columna de teléfono, barra superior e inferior de vidrio esmerilado, esquinas muy redondas, sombras suaves. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#000000);--surface:light-dark(rgba(255,255,255,.92),rgba(28,28,32,.92));--solid:light-dark(#ffffff,#1c1c20);
+--ink:light-dark(#0b0b0f,#f5f5f7);--soft:light-dark(#6b6e76,#9a9ca3);--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));
+--blue:light-dark(#1f4fff,#4d74ff);--blueTint:light-dark(rgba(31,79,255,.09),rgba(77,116,255,.18));
+--glass:light-dark(rgba(255,255,255,.7),rgba(22,22,26,.68));--red:#ff3b30;--wa:#25b35a;
+--sh1:0 1px 2px rgba(10,20,60,.04),0 8px 24px rgba(10,20,60,.07);--sh2:0 2px 6px rgba(10,20,60,.06),0 20px 50px rgba(10,20,60,.14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(#e9ecf3,#0a0a0c);color:var(--ink);font:19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.18;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:32px}h2{font-size:24px}h3{font-size:20px;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+.stage{display:flex;justify-content:center;gap:64px;min-height:100vh;align-items:flex-start}
+.about{display:none;max-width:360px;padding-top:80px;position:sticky;top:0}
+.about h1{font-size:42px;letter-spacing:-.035em;line-height:1.05}
+.about h1 span{color:var(--blue)}
+.about p,.about li{color:var(--soft);font-size:17px}.about ol{padding-left:22px}.about li{margin:10px 0}.about li b{color:var(--ink)}
+.about .demo{margin-top:22px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+@media(min-width:960px){.about{display:block}.stage{padding:32px 0}.app{border-radius:44px;min-height:calc(100vh - 64px);box-shadow:var(--sh2),0 0 0 10px light-dark(#fff,#1c1c20)}}
+.app{background:var(--bg);background-image:radial-gradient(60% 40% at 100% 0%,light-dark(rgba(31,79,255,.12),rgba(77,116,255,.18)),transparent 70%),radial-gradient(50% 30% at 0% 100%,light-dark(rgba(31,79,255,.07),rgba(77,116,255,.1)),transparent 70%);width:100%;max-width:480px;min-height:100vh;position:relative;padding-bottom:110px;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px;position:sticky;top:0;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:.5px solid var(--line);z-index:5}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.02em;flex:1;line-height:1.1}
+.brand small{display:block;font-weight:500;font-size:15px;color:var(--soft);letter-spacing:0}
+.pill{min-height:44px;padding:0 15px;border-radius:22px;border:0;background:var(--solid);box-shadow:var(--sh1);font-weight:600;font-size:16px;cursor:pointer;position:relative;display:flex;align-items:center;gap:6px}
+.pill svg{width:20px;height:20px}
+.dot{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:13px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 6px;box-shadow:0 0 0 2px var(--solid)}
+.wrap{padding:24px 18px}
+.lead{color:var(--soft);margin:8px 0 24px;font-size:19px}
+input[type=text],input[type=tel],input[type=email],input[type=search]{width:100%;min-height:58px;padding:14px 18px;border:0;border-radius:16px;background:var(--solid);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font-size:19px}
+input[type=search]{border-radius:20px;padding-left:20px}
+label.f{display:block;font-weight:600;margin:22px 0 8px;font-size:18px}
+input:focus{outline:none;box-shadow:0 0 0 4px var(--blueTint),inset 0 0 0 2px var(--blue)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hint{font-size:15px;color:var(--soft);margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:18px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:19px;cursor:pointer;margin-top:24px;padding:0 18px;box-shadow:0 6px 18px light-dark(rgba(31,79,255,.28),rgba(0,0,0,.4));transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn.coral{background:var(--blue)}
+.btn.on{background:var(--blueTint);color:var(--blue);box-shadow:none}
+.btn.line{background:var(--solid);color:var(--blue);box-shadow:var(--sh1)}
+.btn.wa{background:var(--wa);box-shadow:0 6px 18px rgba(37,179,90,.28)}
+.btn svg{width:24px;height:24px;flex:none}
+.txt{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;min-height:48px;padding:8px 0;font-size:17px}
+.steps{font-size:15px;color:var(--soft);font-weight:600;margin-bottom:10px}
+.bar{display:flex;gap:6px;margin-bottom:24px}.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:50px;padding:8px 18px;border-radius:25px;border:0;background:var(--solid);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);cursor:pointer;font-size:17px;font-weight:500}
+.chip.on{background:var(--ink);color:var(--solid);box-shadow:var(--sh1)}
+.chip.open{box-shadow:var(--sh1),inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+.chip.open.on{background:var(--blue);color:#fff}
+.check{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--solid);box-shadow:var(--sh1);margin-top:24px;cursor:pointer;font-size:16px;color:var(--soft)}
+.check input{width:26px;height:26px;margin:0;accent-color:var(--blue);flex:none}
+.sec{margin:32px 0 14px;font-size:22px}
+.card{background:var(--surface);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:var(--sh1)}
+.head{display:flex;gap:14px;align-items:center;cursor:pointer}
+.av{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,light-dark(#2a2d36,#3a3d48),light-dark(#0b0b0f,#1c1c20));color:#fff;display:grid;place-items:center;font-weight:600;flex:none;font-size:18px;letter-spacing:.02em}
+.num{background:linear-gradient(145deg,#4d74ff,#1f4fff);font-size:22px}
+.who{font-size:16px;color:var(--soft)}
+.vende{margin:14px 0 0;font-size:18px}
+.why{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);background:var(--blueTint);padding:5px 12px;border-radius:12px;margin-top:12px}
+.card .btn{margin-top:16px}
+.more{display:block;width:100%;text-align:center}
+.empty{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:24px;padding:22px;color:var(--soft);font-size:17px;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:456px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:30px;box-shadow:var(--sh2),inset 0 0 0 .5px var(--line);z-index:6;padding:4px}
+@media(min-width:960px){.tabs{position:absolute}}
+.tab{min-height:70px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13.5px;font-weight:600;color:var(--soft);cursor:pointer;position:relative;line-height:1.15;border-radius:26px}
+.tab svg{width:28px;height:28px}.tab.on{color:var(--blue);background:var(--blueTint)}
+.tab .dot{top:4px;right:calc(50% - 30px)}
+.big{font-weight:700;font-size:60px;line-height:1;letter-spacing:-.04em;color:var(--blue)}
+.feed{background:var(--surface);border-radius:20px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh1)}
+.feed p{margin:4px 0 0;font-size:18px}.feed .t{font-size:15px;color:var(--soft);margin-top:4px}
+.kind{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.offer h3{color:var(--ink);margin:6px 0 4px;font-size:22px}
+.offer .who{color:var(--blue);font-weight:600;font-size:15px}
+.veil{position:fixed;inset:0;background:light-dark(rgba(15,20,40,.28),rgba(0,0,0,.5));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.veil[hidden]{display:none}
+.sheet{background:var(--solid);width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:32px 32px 0 0;padding:14px 20px 30px;box-shadow:var(--sh2)}
+.sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 18px}
+.bizcard{background:linear-gradient(150deg,#1f4fff 0%,#0d2fb8 55%,#0b0b0f 130%);color:#fff;border-radius:28px;padding:26px;margin-bottom:6px;box-shadow:0 18px 40px rgba(31,79,255,.3);position:relative;overflow:hidden}
+.bizcard::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 40%);pointer-events:none}
+.bizcard h2{font-size:28px;color:#fff}.bizcard .who{color:rgba(255,255,255,.75)}
+.bizcard p{margin:14px 0 0;font-size:18px}.bizcard b{color:rgba(255,255,255,.7);font-weight:600}
+.msg{background:light-dark(#e7f7ec,#173322);border-radius:20px 20px 20px 6px;padding:16px 18px;font-size:18px;margin:16px 0 0}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-20px);opacity:0;background:light-dark(rgba(20,20,24,.82),rgba(250,250,252,.88));color:light-dark(#fff,#0b0b0f);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:15px 20px;border-radius:22px;font-weight:600;font-size:17px;z-index:30;width:min(440px,92vw);transition:.3s;pointer-events:none;box-shadow:var(--sh2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){.toast,.btn{transition:none}}
+.soc{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:10px 18px;border:0;border-radius:18px;background:var(--solid);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);margin-bottom:10px;cursor:pointer;text-align:left}
+.soc svg{width:32px;height:32px;flex:none}
+.soc span{flex:1;display:flex;flex-direction:column;line-height:1.25}.soc b{font-size:18px;font-weight:600}.soc small{font-size:15px;color:var(--soft)}
+.soc i{font-style:normal;font-size:24px;color:var(--blue);font-weight:600}
+.soc.set{box-shadow:var(--sh1),inset 0 0 0 2px var(--blue)}.soc.set small{color:var(--blue)}
+.c-ig{color:#d62976}.c-fb{color:#1877f2}.c-tt{color:var(--ink)}
+.sheet h2 svg{width:28px;height:28px;vertical-align:-5px;margin-right:4px}
+.socrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+.socl{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:23px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.socl svg{width:20px;height:20px;color:#fff}
+.where{background:var(--bg);border-radius:20px;padding:16px;margin-bottom:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.wtop{display:flex;align-items:center;gap:12px}.wav{width:44px;height:44px;border-radius:50%;background:var(--line);flex:none}
+.hl{font-weight:700;font-size:18px;padding:4px 10px;border-radius:10px;box-shadow:0 0 0 2px var(--blue);color:var(--blue);background:var(--blueTint)}
+.wlines{display:flex;flex-direction:column;gap:6px;margin-top:12px}.wlines i{height:8px;border-radius:4px;background:var(--line);width:70%}.wlines i+i{width:45%}
+.where p{margin:12px 0 0;font-size:16px;color:var(--soft)}
+@media(max-width:380px){.pill{padding:0 11px;font-size:15px}.pill svg{display:none}.brand{font-size:19px}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:20px;background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));margin-bottom:18px}
+.seg button{min-height:48px;border:0;border-radius:16px;background:none;font-weight:600;font-size:17px;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.seg button svg{width:20px;height:20px}
+.seg button.on{background:var(--solid);color:var(--ink);box-shadow:var(--sh1)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;color:var(--soft);margin-bottom:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.lg{width:16px;height:16px;border-radius:50%;display:inline-block}
+.lg.rec{box-shadow:inset 0 0 0 3px var(--blue)}.lg.mut{background:var(--blue)}.lg.me{background:var(--solid);box-shadow:inset 0 0 0 3px var(--ink)}
+.room{position:relative;border-radius:28px;background:var(--surface);box-shadow:var(--sh1);background-image:radial-gradient(light-dark(rgba(0,0,0,.07),rgba(255,255,255,.08)) 1px,transparent 1.2px);background-size:18px 18px;overflow:hidden;min-height:400px}
+.mesa{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.mesa span{font-size:14px;font-weight:600;color:var(--soft)}
+.seat{position:absolute;transform:translate(-50%,-50%);width:88px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:transform .2s}
+.seat:active{transform:translate(-50%,-50%) scale(.94)}
+.sav{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,light-dark(#2a2d36,#3a3d48),light-dark(#0b0b0f,#1c1c20));color:#fff;display:grid;place-items:center;font-weight:600;font-size:16px;box-shadow:0 6px 14px rgba(10,20,60,.18),0 0 0 3px var(--solid)}
+.seat small{font-size:13px;font-weight:600;line-height:1.15;text-align:center;background:var(--solid);padding:2px 7px;border-radius:8px;box-shadow:0 1px 4px rgba(10,20,60,.08);max-width:88px}
+.seat.rec .sav{box-shadow:0 6px 14px rgba(10,20,60,.18),0 0 0 3px var(--solid),0 0 0 6px var(--blue)}
+.seat.mut .sav{background:linear-gradient(145deg,#4d74ff,#1f4fff)}
+.seat.me .sav{background:var(--solid);color:var(--ink);box-shadow:0 6px 14px rgba(10,20,60,.18),0 0 0 3px var(--ink)}
+@media(prefers-reduced-motion:reduce){.seat{transition:none}}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="about">
+    <h1>Tarjetero <span>del evento</span></h1>
+    <p>Herramienta de apoyo para el Networking de Dueños de Negocio del 17 de diciembre. Nadie se va sin el contacto del negocio que le interesó.</p>
+    <ol>
+      <li><b>Registro con QR</b> en 3 pasos cortos, una pregunta a la vez. Las redes se agregan con botones de Instagram, Facebook y TikTok.</li>
+      <li><b>Personas</b> en lista o en la <b>Sala</b>, que muestra a cada asistente sentado en su mesa. Las recomendadas van primero, con un solo botón: "Me interesa".</li>
+      <li><b>Mis contactos:</b> si el interés es de los dos lados, se vuelve contacto y va primero en su lista.</li>
+      <li><b>WhatsApp con un toque</b>, con el mensaje ya escrito para platicar en el descanso, al final o en la semana.</li>
+      <li><b>Ofertas</b> para asistentes y <b>negocios cerrados</b>, confirmados por los dos lados.</li>
+    </ol>
+    <p class="demo">Prototipo, versión 5. Los asistentes, ofertas y negocios son datos de ejemplo y las respuestas de otros asistentes están simuladas.</p>
+  </aside>
+  <main class="app" id="app"></main>
+</div>
+<div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const OPEN='Abierto a propuestas';
+const CATS=['Comida y eventos','Contabilidad','Construcción','Ferretería','Fotografía y video','Impresión y empaques','Locales y oficinas','Publicidad y redes','Taller mecánico','Seguros','Transporte','Uniformes'];
+const P=[
+{id:'lau',n:'Laura Méndez',b:'Cocina Doña Lau',o:'Desayunos para empresas y comida para eventos.',s:'Empaques y fotos para su menú.',ot:['Comida y eventos'],st:['Impresión y empaques','Fotografía y video'],redes:{ig:'cocinadonalau',fb:'cocinadonalau',tt:''}},
+{id:'jorge',n:'Jorge Ramírez',b:'Ferretería El Tornillo',o:'Material y herramienta con crédito.',s:'Un contador y transporte.',ot:['Ferretería'],st:['Contabilidad','Transporte'],redes:{ig:'ferreteriaeltornillo',fb:'ferreteriaeltornillo',tt:''}},
+{id:'pat',n:'Patricia Solís',b:'Despacho Solís Contadores',o:'Contabilidad y facturación para negocios.',s:'Publicidad en redes sociales.',ot:['Contabilidad'],st:['Publicidad y redes'],redes:{ig:'solis.contadores',fb:'solis.contadores',tt:''}},
+{id:'ric',n:'Ricardo Torres',b:'Imprenta Torres',o:'Lonas, tarjetas y empaques impresos.',s:'Transporte y un contador.',ot:['Impresión y empaques'],st:['Transporte','Contabilidad'],redes:{ig:'imprentatorres',fb:'imprentatorres',tt:''}},
+{id:'gaby',n:'Gabriela Ruiz',b:'Inmobiliaria Raíz',o:'Locales, oficinas y bodegas en renta.',s:'Remodelación y fotos de propiedades.',ot:['Locales y oficinas'],st:['Construcción','Fotografía y video'],redes:{ig:'inmobiliariaraiz',fb:'inmobiliariaraiz',tt:''}},
+{id:'fer',n:'Fernando Aguilar',b:'Remodelaciones Aguilar',o:'Remodelación de locales y oficinas.',s:'Material con crédito y seguros.',ot:['Construcción'],st:['Ferretería','Seguros'],redes:{ig:'remodelacionesaguilar',fb:'remodelacionesaguilar',tt:''}},
+{id:'moni',n:'Mónica Herrera',b:'Foto Herrera Estudio',o:'Fotos de producto, menús y propiedades.',s:'Un local para su estudio.',ot:['Fotografía y video'],st:['Locales y oficinas'],redes:{ig:'fotoherrera',fb:'fotoherrera',tt:''}},
+{id:'art',n:'Arturo Vega',b:'Seguros Vega',o:'Seguros para negocios, locales y autos.',s:OPEN,ot:['Seguros'],st:[OPEN],redes:{ig:'segurosvega',fb:'segurosvega',tt:''}},
+{id:'clau',n:'Claudia Pérez',b:'Uniformes Clau',o:'Uniformes bordados para empresas y escuelas.',s:'Transporte y fotos para su catálogo.',ot:['Uniformes'],st:['Transporte','Fotografía y video'],redes:{ig:'uniformesclau',fb:'uniformesclau',tt:''}},
+{id:'hec',n:'Héctor Morales',b:'Transportes Morales',o:'Fletes y entregas en la ciudad.',s:'Taller y seguro para sus camionetas.',ot:['Transporte'],st:['Taller mecánico','Seguros'],redes:{ig:'transportesmorales',fb:'transportesmorales',tt:''}},
+{id:'sil',n:'Silvia Ortega',b:'Café La Molienda',o:'Café en grano para oficinas y eventos.',s:'Bolsas impresas y uniformes.',ot:['Comida y eventos'],st:['Impresión y empaques','Uniformes'],redes:{ig:'cafelamolienda',fb:'cafelamolienda',tt:''}},
+{id:'edu',n:'Eduardo Castillo',b:'Taller Castillo',o:'Mantenimiento de autos y camionetas de empresa.',s:'Publicidad en redes y uniformes.',ot:['Taller mecánico'],st:['Publicidad y redes','Uniformes'],redes:{ig:'tallercastillo',fb:'tallercastillo',tt:''}}];
+const byId=id=>P.find(p=>p.id===id);
+['lau','sil','clau','moni','edu'].forEach(id=>{const r=byId(id).redes;r.tt=r.ig});
+const NETS=['ig','fb','tt'],NN={ig:'Instagram',fb:'Facebook',tt:'TikTok'};
+const NI={
+ig:'<svg class="c-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+fb:'<svg class="c-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4A21 21 0 0 0 14.3 4c-2.3 0-3.8 1.4-3.8 3.9v2.6H8v3h2.5V21z"/></svg>',
+tt:'<svg class="c-tt" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.8 3.8v3a7 7 0 0 1-3.8-1.2v6.3A5.9 5.9 0 1 1 10.6 9v3.1a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg>'};
+const NH={ig:'Escriba el nombre de usuario de su negocio o pegue el enlace de su perfil.',fb:'Escriba el nombre de la página de su negocio o pegue el enlace.',tt:'Escriba el nombre de usuario de su negocio o pegue el enlace de su perfil.'};
+const NW={ig:'Es el nombre que aparece hasta arriba de su perfil de Instagram.',fb:'Es el nombre que aparece en la dirección de su página de Facebook.',tt:'Es el nombre con @ que aparece debajo de su foto en TikTok.'};
+const norm=v=>{v=String(v).trim();if(v.includes('/')){const seg=v.replace(/^https?:\/\//,'').split(/[?#]/)[0].split('/').slice(1).filter(Boolean);v=seg[0]||''}return v.replace(/^@/,'').replace(/\s+/g,'')};
+const disp=(k,v)=>k==='fb'?v:'@'+v;
+const nurl=(k,v)=>({ig:'https://www.instagram.com/',fb:'https://www.facebook.com/',tt:'https://www.tiktok.com/@'})[k]+encodeURIComponent(v);
+const socRow=(r,demo)=>{const ks=NETS.filter(k=>r&&r[k]);if(!ks.length)return '';return '<div class="socrow">'+ks.map(k=>demo?`<button class="socl" data-demonet="${k}">${NI[k]}${NN[k]}</button>`:`<a class="socl" href="${nurl(k,r[k])}" target="_blank" rel="noopener">${NI[k]}${NN[k]}</a>`).join('')+'</div>'};
+const OFFERS0=[
+{by:'lau',t:'15% en desayunos para empresas',d:'Pedidos de 10 personas o más en diciembre.'},
+{by:'ric',t:'500 tarjetas de presentación gratis',d:'En su primer pedido de lonas o empaques.'},
+{by:'sil',t:'1 kg de café de regalo',d:'Al contratar café para su oficina por 3 meses.'},
+{by:'art',t:'Revisión gratis de su seguro',d:'Le decimos si su negocio está bien protegido.'}];
+const DEALS0=[
+{a:'Ferretería El Tornillo',b:'Remodelaciones Aguilar',k:'Venta',m:6},
+{a:'Imprenta Torres',b:'Cocina Doña Lau',k:'Venta',m:14},
+{a:'Inmobiliaria Raíz',b:'Foto Herrera Estudio',k:'Cita',m:22},
+{a:'Seguros Vega',b:'Transportes Morales',k:'Alianza',m:31}];
+const KIND={Venta:'Hicieron una venta',Cita:'Agendaron una cita',Alianza:'Hicieron una alianza'};
+const WHEN={descanso:['En el descanso','¿Platicamos en el descanso?'],final:['Al terminar el evento','¿Platicamos al terminar el evento?'],semana:['Esta semana','¿Le parece si nos vemos esta semana?']};
+
+const KEY='tarjetero-demo-v3';
+const fresh=()=>({step:1,tab:'gente',q:'',me:{n:'',b:'',tel:'',mail:'',redes:{ig:'',fb:'',tt:''},o:'',ot:[],st:[]},mine:[],theirs:[],deals:DEALS0.map(d=>({...d,ts:Date.now()-d.m*60000})),offers:OFFERS0.slice(),pend:[],notes:[],seen:0,sim:false});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=s=>esc(String(s).split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?');
+const first=s=>esc(String(s).split(' ')[0]);
+const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?'Ahora':m===1?'Hace 1 minuto':m<60?`Hace ${m} minutos`:`Hace ${Math.round(m/60)} h`};
+const mutual=id=>S.mine.includes(id)&&S.theirs.includes(id);
+const app=document.getElementById('app'),veil=document.getElementById('veil'),sheet=document.getElementById('sheet'),toastEl=document.getElementById('toast');
+let tt;const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3400)};
+const note=t=>{S.notes.unshift({t,ts:Date.now()});save();render();toast(t)};
+const I={
+bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
+gente:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.6 4.5 4"/></svg>',
+cont:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+ofer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+deal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>',
+list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>',
+room:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg>',
+wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'};
+
+function reason(p){if(p.ot.some(c=>S.me.st.includes(c)))return 'Vende lo que usted busca';if(p.st.some(c=>S.me.ot.includes(c)))return 'Puede ser su cliente';return ''}
+function person(p,o={}){
+  const on=S.mine.includes(p.id),r=o.why?reason(p):'';
+  let main;
+  if(o.contact)main=`<button class="btn wa" data-wa="${p.id}">${I.wa}Escribir por WhatsApp</button>`;
+  else main=`<button class="btn ${on?'on':'coral'}" data-int="${p.id}">${on?'Le interesa ✓':(S.theirs.includes(p.id)?'Me interesa también':'Me interesa')}</button>`;
+  return `<div class="card"><div class="head" data-card="${p.id}">
+    <div class="av ${o.num?'num':''}">${o.num?o.num:ini(p.b)}</div>
+    <div><h3>${esc(p.b)}</h3><div class="who">${esc(p.n)}</div></div></div>
+    <p class="vende">${esc(p.o)}</p>${r?`<span class="why">${r}</span>`:''}
+    ${main}
+    ${o.contact?(S.pend.includes(p.id)?`<p class="note">Esperando que ${first(p.n)} confirme el negocio.</p>`:`<button class="txt more" data-deal="${p.id}">¿Cerraron un negocio? Regístrelo aquí</button>`):''}
+  </div>`}
+
+const stepHead=(n,t,l)=>`<div class="steps">Paso ${n} de 3</div><div class="bar">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><h1>${t}</h1><p class="lead">${l}</p>`;
+function reg1(){const m=S.me;return `<div class="wrap">${stepHead(1,'¡Bienvenido!','Regístrese para conocer a los demás negocios del evento.')}
+  <form id="f1"><label class="f" for="n">Su nombre</label><input type="text" id="n" required value="${esc(m.n)}" autocomplete="name">
+  <label class="f" for="b">Nombre de su negocio</label><input type="text" id="b" required value="${esc(m.b)}">
+  <button class="btn" type="submit">Siguiente</button></form>
+  <button class="txt" id="demo">Probar con datos de ejemplo</button></div>`}
+function reg2(){const m=S.me;return `<div class="wrap">${stepHead(2,'¿Cómo lo contactan?','Los demás asistentes verán estos datos.')}
+  <form id="f2"><label class="f" for="tel">WhatsApp</label><input type="tel" id="tel" inputmode="numeric" required value="${esc(m.tel)}" autocomplete="tel" placeholder="10 dígitos">
+  <label class="f" for="mail">Correo</label><input type="email" id="mail" required value="${esc(m.mail)}" autocomplete="email">
+  <label class="f">Redes de su negocio</label><div class="hint" style="margin:0 0 12px">Toque las que tenga. Es opcional.</div>
+  ${NETS.map(k=>{const val=m.redes[k];return `<button type="button" class="soc ${val?'set':''}" data-net="${k}">${NI[k]}<span><b>${NN[k]}</b><small>${val?esc(disp(k,val))+' · Cambiar':'Agregar'}</small></span><i>${val?'✓':'+'}</i></button>`}).join('')}
+  <button class="btn" type="submit">Siguiente</button></form><button class="txt" data-step="1">Regresar</button></div>`}
+function reg3(){const m=S.me,ch=(k,list)=>list.map(c=>`<button type="button" class="chip ${m[k].includes(c)?'on':''} ${c===OPEN?'open':''}" data-chip="${k}" data-v="${esc(c)}">${esc(c)}</button>`).join('');
+  return `<div class="wrap">${stepHead(3,'Su negocio','Con esto le recomendamos con quién hablar.')}
+  <form id="f3"><label class="f" for="o">¿Qué vende? En pocas palabras</label><input type="text" id="o" required value="${esc(m.o)}" placeholder="Ej. Videos para redes sociales">
+  <label class="f">¿De qué tipo es su negocio?</label><div class="chips">${ch('ot',CATS)}</div>
+  <label class="f">¿Qué busca hoy?</label><div class="chips">${ch('st',[OPEN,...CATS])}</div>
+  <label class="check"><input type="checkbox" id="ok" required><span>Acepto que mis datos se compartan con los asistentes del evento (aviso de privacidad).</span></label>
+  <button class="btn" type="submit">Entrar al evento</button></form><button class="txt" data-step="2">Regresar</button></div>`}
+
+const MESAS=[['me','pat','moni','ric'],['lau','jorge','fer','gaby','art'],['clau','hec','sil','edu']];
+const seg=()=>`<div class="seg" role="tablist"><button class="${S.view!=='sala'?'on':''}" data-view="lista">${I.list}Lista</button><button class="${S.view==='sala'?'on':''}" data-view="sala">${I.room}Sala</button></div>`;
+function sala(){
+  const seats=MESAS.map((m,t)=>`<div class="mesa" data-t="${t}"><span>Mesa ${t+1}</span></div>`+m.map((id,i)=>{
+    if(id==='me')return `<button class="seat me" data-t="${t}" data-i="${i}" data-n="${m.length}" id="meSeat"><span class="sav">Tú</span><small>Usted</small></button>`;
+    const p=byId(id),cls=mutual(id)?'mut':reason(p)?'rec':'';
+    return `<button class="seat ${cls}" data-t="${t}" data-i="${i}" data-n="${m.length}" data-card="${id}" aria-label="${esc(p.b)}"><span class="sav">${ini(p.b)}</span><small>${esc(p.b.split(' ').slice(0,2).join(' '))}</small></button>`}).join('')).join('');
+  return seg()+`<p class="lead" style="margin:4px 0 14px">Así está acomodada la gente en el evento. Toque a una persona para ver su tarjeta.</p>
+  <div class="legend"><span><i class="lg rec"></i>Recomendado</span><span><i class="lg mut"></i>Ya es su contacto</span><span><i class="lg me"></i>Usted</span></div>
+  <div class="room" id="room">${seats}</div>`}
+function layoutRoom(){const room=document.getElementById('room');if(!room)return;
+  const W=room.clientWidth,R=Math.min(84,W*0.24),H=MESAS.length*(2*R+120);room.style.height=H+'px';
+  const xs=[0.32,0.68,0.32].map(f=>Math.min(Math.max(W*f,R+44),W-R-44));
+  room.querySelectorAll('.mesa').forEach(el=>{const t=+el.dataset.t,y=(2*R+120)*t+R+60;el.style.cssText=`left:${xs[t]}px;top:${y}px;width:${R*1.25}px;height:${R*1.25}px`});
+  room.querySelectorAll('.seat').forEach(el=>{const t=+el.dataset.t,i=+el.dataset.i,n=+el.dataset.n,y=(2*R+120)*t+R+60;
+    const a=-Math.PI/2+i*2*Math.PI/n+((i*37+t*11)%9-4)*0.03,r=R+((i*13+t*7)%7-3)*2;
+    el.style.left=xs[t]+Math.cos(a)*r+'px';el.style.top=y+Math.sin(a)*r+'px'})}
+function tabGente(){
+  if(S.view==='sala')return sala();
+  const q=S.q.trim().toLowerCase();
+  const box=`<input type="search" id="q" aria-label="Buscar" placeholder="Buscar un negocio" value="${esc(S.q)}">`;
+  if(q){const r=P.filter(p=>(p.n+p.b+p.o+p.ot.join(' ')).toLowerCase().includes(q));
+    return seg()+box+`<h2 class="sec">${r.length} encontrado${r.length===1?'':'s'}</h2>`+(r.map(p=>person(p)).join('')||'<div class="empty">No encontramos ese negocio.</div>')}
+  const rec=P.filter(p=>reason(p)),rest=P.filter(p=>!reason(p));
+  return seg()+box+(rec.length?`<h2 class="sec">Recomendados para usted</h2>`+rec.map(p=>person(p,{why:1})).join(''):'')+
+    `<h2 class="sec">${rec.length?'Más negocios':'Todos los negocios'}</h2>`+rest.map(p=>person(p)).join('')}
+
+function tabCont(){
+  const mut=S.mine.filter(id=>S.theirs.includes(id)).map(byId),them=P.filter(p=>S.theirs.includes(p.id)&&!S.mine.includes(p.id)),wait=P.filter(p=>S.mine.includes(p.id)&&!S.theirs.includes(p.id));
+  return `<h1>Mis contactos</h1><p class="lead">Hable primero con el número 1.</p>`+
+  (mut.length?mut.map((p,i)=>person(p,{num:i+1,contact:1})).join(''):'<div class="empty">Cuando a usted y a otro negocio se interesen mutuamente, aparecerá aquí con su WhatsApp.</div>')+
+  (them.length?`<h2 class="sec">Quieren conocerlo</h2>`+them.map(p=>person(p)).join(''):'')+
+  (wait.length?`<h2 class="sec">Usted les dio "Me interesa"</h2>`+wait.map(p=>person(p,{contact:1})).join(''):'')}
+
+function tabOfer(){
+  return `<h1>Ofertas</h1><p class="lead">Solo para asistentes de este evento.</p>`+
+  S.offers.map((o,i)=>{const p=o.by==='me'?{b:S.me.b}:byId(o.by);return `<div class="card offer"><div class="who">${esc(p.b)}</div><h3>${esc(o.t)}</h3><p style="margin:0">${esc(o.d)}</p>
+  ${o.by==='me'?'<p class="note">Esta es su oferta.</p>':`<button class="btn coral" data-offer="${i}">Me interesa esta oferta</button>`}</div>`}).join('')+
+  `<button class="btn line" id="newOffer">Publicar una oferta de mi negocio</button>`}
+
+function tabDeal(){
+  return `<h1>Logros del evento</h1><p class="lead">Ventas, citas y alianzas de hoy.</p>
+  <div class="card" style="display:flex;align-items:center;gap:18px"><div class="big">${S.deals.length}</div><div style="font-size:20px"><b>negocios cerrados</b><br><span class="who">confirmados por los dos negocios</span></div></div>`+
+  S.deals.slice().sort((a,b)=>b.ts-a.ts).map(d=>`<div class="feed"><div class="kind">${KIND[d.k]}</div><h3>${esc(d.a)} y ${esc(d.b)}</h3><div class="t">${ago(d.ts)}</div></div>`).join('')}
+
+function render(){
+  if(S.step<4){app.innerHTML=[reg1,reg2,reg3][S.step-1]();return}
+  const cnt=P.filter(p=>S.theirs.includes(p.id)&&!S.mine.includes(p.id)).length;
+  const unread=S.notes.length-S.seen;
+  const T={gente:tabGente,cont:tabCont,ofer:tabOfer,deal:tabDeal}[S.tab];
+  app.innerHTML=`<header class="top"><div class="brand">Networking<small>17 de diciembre</small></div>
+    <button class="pill" id="bell" aria-label="Avisos">${I.bell}Avisos${unread>0?`<span class="dot">${unread}</span>`:''}</button>
+    <button class="pill" id="meBtn">Mi tarjeta</button></header>
+  <div class="wrap">${T()}</div>
+  <nav class="tabs">${[['gente','Personas'],['cont','Mis contactos'],['ofer','Ofertas'],['deal','Logros']].map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}">${I[k]}${l}${k==='cont'&&cnt?`<span class="dot">${cnt}</span>`:''}</button>`).join('')}</nav>`;
+  layoutRoom();
+}
+window.addEventListener('resize',layoutRoom);
+
+function open(html){sheet.innerHTML=html+'<button class="btn line" data-close>Cerrar</button>';veil.hidden=false;sheet.scrollTop=0}
+function close(){veil.hidden=true}
+function showCard(id){const p=byId(id),on=S.mine.includes(id);
+  open(`<div class="bizcard"><h2>${esc(p.b)}</h2><div class="who">${esc(p.n)}</div>
+  <p><b>Vende:</b> ${esc(p.o)}</p><p><b>Busca:</b> ${esc(p.s)}</p>${socRow(p.redes,true)}</div>
+  <button class="btn ${on?'on':'coral'}" data-int="${id}">${on?'Le interesa ✓':'Me interesa'}</button>
+  <button class="btn wa" data-wa="${id}">${I.wa}Escribir por WhatsApp</button>`)}
+function askWhen(id,extra){const p=byId(id);
+  open(`<h2>¿Cuándo quiere platicar con ${first(p.n)}?</h2><p class="lead">Le dejamos el mensaje escrito.</p>`+
+  Object.entries(WHEN).map(([k,[l]])=>`<button class="btn line" data-when="${k}" data-who="${id}" data-extra="${esc(extra||'')}">${l}</button>`).join(''))}
+function showMsg(id,k,extra){const p=byId(id);
+  open(`<h2>Su mensaje para ${first(p.n)}</h2>
+  <div class="msg">Hola ${first(p.n)}, soy ${esc(S.me.n)} de ${esc(S.me.b)}. Nos conocimos en el Networking${extra?` y me interesa su oferta: ${esc(extra)}`:''}. ${WHEN[k][1]}</div>
+  <button class="btn wa" id="send">${I.wa}Abrir WhatsApp</button>
+  <p class="note">En el prototipo no se envía nada. En la versión real este botón abre WhatsApp con el mensaje listo.</p>`)}
+function showDeal(id){const p=byId(id);
+  open(`<h2>¿Qué lograron con ${first(p.n)}?</h2><p class="lead">Aparecerá en Logros cuando ${first(p.n)} lo confirme.</p>`+
+  Object.entries(KIND).map(([k,l])=>`<button class="btn line" data-k="${k}" data-who="${id}">${l}</button>`).join(''))}
+function showNet(k){['tel','mail'].forEach(id=>{const el=document.getElementById(id);if(el)S.me[id]=el.value});save();
+  open(`<h2>${NI[k]} Su ${NN[k]}</h2><p class="lead">${NH[k]}</p>
+  <div class="where"><div class="wtop"><span class="wav"></span><span class="hl">${k==='tt'?'@':''}sunegocio</span></div><div class="wlines"><i></i><i></i></div><p>${NW[k]}</p></div>
+  <form id="fn"><label class="f" for="nv">Nombre o enlace</label><input type="text" id="nv" value="${esc(S.me.redes[k])}" placeholder="sunegocio" autocapitalize="off" autocorrect="off" spellcheck="false"><input type="hidden" id="nk" value="${k}">
+  <button class="btn" type="submit">Guardar</button></form>${S.me.redes[k]?`<button class="txt more" data-unnet="${k}">Quitar ${NN[k]}</button>`:''}`)}
+function showMe(){const m=S.me;
+  open(`<div class="bizcard"><h2>${esc(m.b)}</h2><div class="who">${esc(m.n)} · ${esc(m.tel)}</div>
+  <p><b>Vende:</b> ${esc(m.o)}</p><p><b>Busca:</b> ${esc(m.st.join(', ')||OPEN)}</p>${socRow(m.redes,false)}</div>
+  <p class="note">Así ven su tarjeta los demás asistentes.</p><button class="btn line" id="edit">Cambiar mis datos</button><button class="txt" id="reset">Reiniciar prototipo</button>`)}
+function showNotes(){S.seen=S.notes.length;save();render();
+  open(`<h2>Avisos</h2><div style="margin-top:16px">`+(S.notes.map(n=>`<div class="feed"><h3>${esc(n.t)}</h3><div class="t">${ago(n.ts)}</div></div>`).join('')||'<div class="empty">Aquí le avisamos quién se interesa en su negocio.</div>')+'</div>')}
+function showOffer(){open(`<h2>Publicar una oferta</h2><p class="lead">Una promoción solo para los asistentes de hoy.</p>
+  <form id="fo"><label class="f" for="ot">¿Qué ofrece?</label><input type="text" id="ot" required placeholder="Ej. 20% en su primer video">
+  <label class="f" for="odd">¿Con qué condiciones?</label><input type="text" id="odd" required placeholder="Ej. Contratando en diciembre">
+  <button class="btn coral" type="submit">Publicar</button></form>`)}
+
+function simulate(){if(S.sim)return;S.sim=true;save();
+  const fans=P.filter(p=>p.st.some(c=>S.me.ot.includes(c))).map(p=>p.id);
+  [...new Set([...fans,'lau','ric'])].slice(0,2).forEach((id,i)=>setTimeout(()=>{if(S.theirs.includes(id))return;S.theirs.push(id);const p=byId(id);
+    note(mutual(id)?`${p.b} también se interesó en usted. Ya está en Mis contactos.`:`A ${p.b} le interesa su negocio.`)},5000+i*7000))}
+function toggleInt(id){const p=byId(id);
+  if(S.mine.includes(id)){S.mine=S.mine.filter(x=>x!==id);save();render();return}
+  S.mine.push(id);save();render();
+  if(mutual(id))note(`¡Listo! ${p.b} ya está en Mis contactos.`);else toast(`Guardado. Le avisamos si a ${p.b} también le interesa.`)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,.head');if(!t)return;const d=t.dataset;
+  if(t.id==='demo'){S.me={n:'Carmen Ríos',b:'Estudio Ríos',tel:'2220000000',mail:'carmen@ejemplo.com',redes:{ig:'estudiorios',fb:'',tt:'estudiorios'},o:'Videos para redes sociales.',ot:['Publicidad y redes'],st:['Fotografía y video','Impresión y empaques']};S.step=3;save();render();return}
+  if(d.step){S.step=+d.step;save();render();return}
+  if(d.net){showNet(d.net);return}
+  if(d.view){S.view=d.view;S.q='';save();render();return}
+  if(t.id==='meSeat'){showMe();return}
+  if(d.unnet){S.me.redes[d.unnet]='';close();save();render();return}
+  if(d.demonet){toast(`En la versión real aquí se abre su ${NN[d.demonet]}.`);return}
+  if(d.chip){e.preventDefault();let a=S.me[d.chip];const v=d.v;
+    if(d.chip==='ot')a=a.includes(v)?[]:[v];
+    else if(v===OPEN)a=a.includes(OPEN)?[]:[OPEN];
+    else a=a.includes(v)?a.filter(x=>x!==v):[...a.filter(x=>x!==OPEN),v];
+    S.me[d.chip]=a;const o=document.getElementById('o');if(o)S.me.o=o.value;const ok=document.getElementById('ok')?.checked;save();render();if(ok)document.getElementById('ok').checked=true;return}
+  if(d.tab){S.tab=d.tab;S.q='';save();render();window.scrollTo(0,0);return}
+  if(d.int){toggleInt(d.int);if(!veil.hidden)showCard(d.int);return}
+  if(d.card){showCard(d.card);return}
+  if(d.wa){askWhen(d.wa);return}
+  if(d.when){showMsg(d.who,d.when,d.extra);return}
+  if(d.deal){showDeal(d.deal);return}
+  if(d.k){const id=d.who,p=byId(id),k=d.k;S.pend.push(id);save();close();render();toast(`Enviado. Esperando que ${p.n.split(' ')[0]} confirme.`);
+    setTimeout(()=>{S.pend=S.pend.filter(x=>x!==id);S.deals.push({a:S.me.b,b:p.b,k,ts:Date.now()});note(`${p.b} confirmó. Ya aparece en Logros.`)},4000);return}
+  if(d.offer!==undefined){const o=S.offers[+d.offer];if(!S.mine.includes(o.by))toggleInt(o.by);askWhen(o.by,o.t);return}
+  if(d.close!==undefined){close();return}
+  if(t.id==='send'){close();toast('En la versión real aquí se abre WhatsApp.');return}
+  if(t.id==='bell'){showNotes();return}
+  if(t.id==='meBtn'){showMe();return}
+  if(t.id==='newOffer'){showOffer();return}
+  if(t.id==='edit'){close();S.step=1;save();render();return}
+  if(t.id==='reset'){S=fresh();save();close();render();return}
+});
+veil.addEventListener('click',e=>{if(e.target===veil)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=>document.getElementById(id).value.trim();
+  if(f.id==='f1'){Object.assign(S.me,{n:v('n'),b:v('b')});S.step=2}
+  else if(f.id==='f2'){Object.assign(S.me,{tel:v('tel'),mail:v('mail')});S.step=3}
+  else if(f.id==='fn'){const k=v('nk'),val=norm(v('nv'));S.me.redes[k]=val;close();save();render();if(val)toast(`${NN[k]} agregado.`);return}
+  else if(f.id==='f3'){S.me.o=v('o');if(!S.me.ot.length){toast('Elija de qué tipo es su negocio.');return}
+    if(!S.me.st.length)S.me.st=[OPEN];S.step=4;S.tab='gente';save();render();window.scrollTo(0,0);toast(`Bienvenido, ${S.me.n.split(' ')[0]}.`);simulate();return}
+  else if(f.id==='fo'){S.offers.unshift({by:'me',t:v('ot'),d:v('odd')});close();S.tab='ofer';toast('Su oferta ya la ven todos.')}
+  save();render();window.scrollTo(0,0)});
+render();if(S.step===4&&!S.sim)simulate();
+}
+</script>
+</body>
+</html>
