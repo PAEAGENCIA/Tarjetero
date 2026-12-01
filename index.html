@@ -80,6 +80,13 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .tab{min-height:70px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13.5px;font-weight:600;color:var(--soft);cursor:pointer;position:relative;line-height:1.15;border-radius:26px}
 .tab svg{width:28px;height:28px}.tab.on{color:var(--blue);background:var(--blueTint)}
 .tab .dot{top:4px;right:calc(50% - 30px)}
+.filtro{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:12px;padding:0 18px;border:0;border-radius:18px;background:var(--solid);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font-size:17px;color:var(--ink);cursor:pointer;text-align:left}
+.filtro svg{width:22px;height:22px;color:var(--blue);flex:none}.filtro .grow{flex:1}.filtro small{color:var(--soft);font-size:15px}
+.filtro.act{box-shadow:var(--sh1),inset 0 0 0 2px var(--blue)}
+.giro{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:0 18px;margin-bottom:8px;border:0;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);font-size:18px;font-weight:600;color:var(--ink);cursor:pointer}
+.giro span{min-width:34px;height:30px;border-radius:15px;background:var(--line);display:grid;place-items:center;font-size:15px;padding:0 10px}
+.giro.on{background:var(--ink);color:var(--solid)}.giro.on span{background:rgba(255,255,255,.2)}
+.tpls{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .tabs.t5 .tab{font-size:12px}.tabs.t5 .tab svg{width:26px;height:26px}
 .ev{background:var(--surface);border-radius:24px;padding:22px 20px;margin-bottom:16px;box-shadow:var(--sh1)}
 .ev.now{box-shadow:var(--sh1),inset 0 0 0 2px var(--blue)}
@@ -94,6 +101,9 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .ev ul{margin:4px 0 0;padding-left:20px;font-size:17px}.ev li{margin:2px 0}
 .big{font-weight:700;font-size:60px;line-height:1;letter-spacing:-.04em;color:var(--blue)}
 .feed{background:var(--surface);border-radius:20px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh1)}
+.nfeed .head{align-items:flex-start}.nfeed h3{font-size:17px;line-height:1.3}
+.nfeed.new{box-shadow:var(--sh1),inset 0 0 0 2px var(--blue)}.nw{color:var(--blue)}
+.nacts{display:flex;gap:10px;margin-top:12px}.nacts .btn{margin-top:0;min-height:50px;font-size:17px;flex:1;padding:0 12px}.nacts .btn svg{width:22px;height:22px}
 .feed p{margin:4px 0 0;font-size:18px}.feed .t{font-size:15px;color:var(--soft);margin-top:4px}
 .kind{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:4px}
 .offer h3{color:var(--ink);margin:6px 0 4px;font-size:22px}
@@ -170,13 +180,13 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
     <p>Herramienta de apoyo para Mano a Mano, el networking de dueños de negocio del 16 de diciembre en Workbliss Cholula. Nadie se va sin el contacto del negocio que le interesó.</p>
     <ol>
       <li><b>Registro con QR</b> en 3 pasos cortos, con aviso de privacidad y botones para Instagram, Facebook y TikTok.</li>
-      <li><b>Personas, en Lista o Sala:</b> los negocios del evento con los recomendados primero, o la vista de mesas con su lugar en cada ronda.</li>
+      <li><b>Personas, en Lista o Sala:</b> los negocios del evento con los recomendados primero y filtro por giro, o la vista de mesas con su lugar en cada ronda.</li>
       <li><b>"Me interesa" y WhatsApp:</b> si el interés es mutuo, pasa a Mis contactos con el mensaje listo.</li>
       <li><b>Ofertas y Logros:</b> promociones exclusivas del evento y los negocios cerrados (ventas, citas y alianzas).</li>
       <li><b>Eventos:</b> las próximas ediciones con fecha, lugar y talleres, y un botón para apartar lugar.</li>
     </ol>
     <p>Para el día del evento existe una versión sencilla, solo con Personas y Mis contactos, agregando <b>#sencilla</b> al enlace.</p>
-    <p class="demo">Prototipo, versión 9. Los asistentes son datos de ejemplo y las respuestas de otros asistentes están simuladas.</p>
+    <p class="demo">Prototipo, versión 11. Los asistentes son datos de ejemplo y las respuestas de otros asistentes están simuladas.</p>
   </aside>
   <main class="app" id="app"></main>
 </div>
@@ -244,7 +254,7 @@ const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?'Ahora':m===
 const mutual=id=>S.mine.includes(id)&&S.theirs.includes(id);
 const app=document.getElementById('app'),veil=document.getElementById('veil'),sheet=document.getElementById('sheet'),toastEl=document.getElementById('toast');
 let tt;const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3400)};
-const note=t=>{S.notes.unshift({t,ts:Date.now()});save();render();toast(t)};
+const note=(t,who,go)=>{S.notes.unshift({t,ts:Date.now(),who,go});save();render();toast(t)};
 const I={
 bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
 gente:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.6 4.5 4"/></svg>',
@@ -252,6 +262,7 @@ cont:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 ofer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
 deal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>',
 even:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+filter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>',
 clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
 mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
@@ -323,14 +334,21 @@ function layoutRoom(){const room=document.getElementById('room');if(!room)return
     el.style.left=xs[t]+Math.cos(a)*r+'px';el.style.top=y+Math.sin(a)*r+'px'})}
 function tabGente(){
   if(FULL&&S.view==='sala')return sala();
-  const q=S.q.trim().toLowerCase();
-  const box=`<input type="search" id="q" aria-label="Buscar" placeholder="Buscar un negocio" value="${esc(S.q)}">`;
-  if(q){const r=P.filter(p=>(p.n+p.b+p.o+p.ot.join(' ')).toLowerCase().includes(q));
-    return (FULL?seg():'')+box+`<h2 class="sec">${r.length} encontrado${r.length===1?'':'s'}</h2>`+(r.map(p=>person(p)).join('')||'<div class="empty">No encontramos ese negocio.</div>')}
+  const q=S.q.trim().toLowerCase(),g=S.giro||'';
+  const ng=giros().length;
+  const box=`<input type="search" id="q" aria-label="Buscar" placeholder="Buscar un negocio" value="${esc(S.q)}">`+
+    `<button class="filtro ${g?'act':''}" id="giroBtn">${I.filter}<span class="grow">Giro: <b>${g?esc(g):'Todos'}</b></span><small>${g?'Cambiar':ng+' giros en el evento'}</small></button>`;
+  if(q||g){const r=P.filter(p=>(!g||p.ot.includes(g))&&(!q||(p.n+p.b+p.o+p.ot.join(' ')).toLowerCase().includes(q)));
+    return (FULL?seg():'')+box+`<h2 class="sec">${g?esc(g)+' · ':''}${r.length} negocio${r.length===1?'':'s'}</h2>`+(r.map(p=>person(p,{why:1})).join('')||'<div class="empty">No encontramos negocios con ese filtro.</div>')+
+      (g?`<button class="btn line" data-giro="">Ver todos los giros</button>`:'')}
   const rec=P.filter(p=>reason(p)),rest=P.filter(p=>!reason(p));
   return (FULL?seg()+mesaBar():'')+box+(rec.length?`<h2 class="sec">Recomendados para usted</h2>`+rec.map(p=>person(p,{why:1})).join(''):'')+
     `<h2 class="sec">${rec.length?'Más negocios':'Todos los negocios'}</h2>`+rest.map(p=>person(p)).join('')}
 
+function giros(){const c={};P.forEach(p=>p.ot.forEach(o=>c[o]=(c[o]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+function showGiros(){open(`<h2>Giros en el evento</h2><p class="lead">Toque un giro para ver solo esos negocios.</p>
+  <button class="giro ${!S.giro?'on':''}" data-giro="">Todos los giros<span>${P.length}</span></button>`+
+  giros().map(([gname,n])=>`<button class="giro ${S.giro===gname?'on':''}" data-giro="${esc(gname)}">${esc(gname)}<span>${n}</span></button>`).join(''))}
 function tabCont(){
   const mut=S.mine.filter(id=>S.theirs.includes(id)).map(byId),them=P.filter(p=>S.theirs.includes(p.id)&&!S.mine.includes(p.id)),wait=P.filter(p=>S.mine.includes(p.id)&&!S.theirs.includes(p.id));
   return `<h1>Mis contactos</h1><p class="lead">Hable primero con el número 1.</p>`+
@@ -339,10 +357,11 @@ function tabCont(){
   (wait.length?`<h2 class="sec">Usted les dio "Me interesa"</h2>`+wait.map(p=>person(p,{contact:1})).join(''):'')}
 
 function tabOfer(){
-  return `<h1>Ofertas</h1><p class="lead">Solo para asistentes de este evento.</p>`+
+  const mia=S.offers.some(o=>o.by==='me');
+  return `<h1>Ofertas</h1><p class="lead">Solo para asistentes de este evento.</p><button class="btn" id="newOffer" style="margin:0 0 22px">+ ${mia?'Armar otra oferta':'Armar mi oferta'}</button>`+
   S.offers.map((o,i)=>{const p=o.by==='me'?{b:S.me.b}:byId(o.by);return `<div class="card offer"><div class="who">${esc(p.b)}</div><h3>${esc(o.t)}</h3><p style="margin:0">${esc(o.d)}</p>
   ${o.by==='me'?'<p class="note">Esta es su oferta.</p>':`<button class="btn coral" data-offer="${i}">Me interesa esta oferta</button>`}</div>`}).join('')+
-  `<button class="btn line" id="newOffer">Publicar una oferta de mi negocio</button>`}
+  ''}
 
 function tabDeal(){
   return `<h1>Logros del evento</h1><p class="lead">Ventas, citas y alianzas de hoy.</p>
@@ -421,24 +440,35 @@ function showMe(){const m=S.me;
   open(`<div class="bizcard"><h2>${esc(m.b)}</h2><div class="who">${esc(m.n)} · ${esc(m.tel)}</div>
   <p><b>Vende:</b> ${esc(m.o)}</p><p><b>Busca:</b> ${esc(m.st.join(', ')||OPEN)}</p>${socRow(m.redes,false)}</div>
   <p class="note">Así ven su tarjeta los demás asistentes.${FULL?` Su lugar hoy: Ronda 1, Mesa ${myMesa(0)} · Ronda 2, Mesa ${myMesa(1)}.`:''}</p><button class="btn line" id="edit">Cambiar mis datos</button><button class="txt" id="reset">Reiniciar prototipo</button>`)}
-function showNotes(){S.seen=S.notes.length;save();render();
-  open(`<h2>Avisos</h2><div style="margin-top:16px">`+(S.notes.map(n=>`<div class="feed"><h3>${esc(n.t)}</h3><div class="t">${ago(n.ts)}</div></div>`).join('')||'<div class="empty">Aquí le avisamos quién se interesa en su negocio.</div>')+'</div>')}
-function showOffer(){open(`<h2>Publicar una oferta</h2><p class="lead">Una promoción solo para los asistentes de hoy.</p>
-  <form id="fo"><label class="f" for="ot">¿Qué ofrece?</label><input type="text" id="ot" required placeholder="Ej. 20% en su primer video">
-  <label class="f" for="odd">¿Con qué condiciones?</label><input type="text" id="odd" required placeholder="Ej. Contratando en diciembre">
+function noteItem(n,nuevo){const p=n.who?byId(n.who):null;let act='';
+  if(p){if(n.go==='deal')act=`<button class="btn line" data-gotab="deal">Ver Logros</button>`;
+    else if(mutual(p.id))act=`<button class="btn wa" data-wa="${p.id}">${I.wa}WhatsApp</button>`;
+    else if(S.theirs.includes(p.id))act=`<button class="btn" data-int="${p.id}">Me interesa también</button>`;
+    act=`<div class="nacts"><button class="btn line" data-card="${p.id}">Ver perfil</button>${act}</div>`}
+  return `<div class="feed nfeed ${nuevo?'new':''}"><div class="head"${p?` data-card="${p.id}"`:''}>${p?`<div class="av">${ini(p.b)}</div>`:''}<div><h3>${esc(n.t)}</h3><div class="t">${ago(n.ts)}${nuevo?' · <b class="nw">Nuevo</b>':''}</div></div></div>${act}</div>`}
+function showNotes(){const nuevos=S.notes.length-S.seen;S.seen=S.notes.length;save();render();
+  open(`<h2>Avisos</h2><p class="lead">Toque un aviso para ver el perfil del negocio.</p>`+(S.notes.map((n,i)=>noteItem(n,i<nuevos)).join('')||'<div class="empty">Aquí le avisamos quién se interesa en su negocio.</div>'))}
+const TPL=[['Descuento','10% de descuento en '],['2x1','2x1 en '],['Regalo','De regalo con su compra: '],['Precio especial','Precio especial de evento en '],['Primera asesoría gratis','Primera asesoría gratis']];
+function showOffer(){open(`<h2>Armar mi oferta</h2><p class="lead">Una promoción solo para los asistentes de hoy.</p>
+  <label class="f">Elija un tipo de oferta</label><div class="tpls">${TPL.map(([k],i)=>`<button type="button" class="chip" data-tpl="${i}">${k}</button>`).join('')}</div>
+  <form id="fo"><label class="f" for="ot">¿Qué ofrece? <span class="req">*</span></label><input type="text" id="ot" required placeholder="Ej. 20% en su primer video">
+  <label class="f" for="odd">¿Con qué condiciones? <span class="req">*</span></label><input type="text" id="odd" required placeholder="Ej. Contratando en diciembre">
   <button class="btn coral" type="submit">Publicar</button></form>`)}
 
 function simulate(){if(S.sim)return;S.sim=true;save();
   const fans=P.filter(p=>p.st.some(c=>S.me.ot.includes(c))).map(p=>p.id);
   [...new Set([...fans,'lau','ric'])].slice(0,2).forEach((id,i)=>setTimeout(()=>{if(S.theirs.includes(id))return;S.theirs.push(id);const p=byId(id);
-    note(mutual(id)?`${p.b} también se interesó en usted. Ya está en Mis contactos.`:`A ${p.b} le interesa su negocio.`)},5000+i*7000))}
+    note(mutual(id)?`${p.b} también se interesó en usted. Ya está en Mis contactos.`:`A ${p.b} le interesa su negocio.`,id)},5000+i*7000))}
 function toggleInt(id){const p=byId(id);
   if(S.mine.includes(id)){S.mine=S.mine.filter(x=>x!==id);save();render();return}
   S.mine.push(id);save();render();
-  if(mutual(id))note(`¡Listo! ${p.b} ya está en Mis contactos.`);else toast(`Guardado. Le avisamos si a ${p.b} también le interesa.`)}
+  if(mutual(id))note(`¡Listo! ${p.b} ya está en Mis contactos.`,id);else toast(`Guardado. Le avisamos si a ${p.b} también le interesa.`)}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button,.head');if(!t)return;const d=t.dataset;
   if(t.id==='aviso'){e.preventDefault();showAviso();return}
+  if(t.id==='giroBtn'){showGiros();return}
+  if(d.giro!==undefined){S.giro=d.giro;save();close();render();window.scrollTo(0,0);return}
+  if(d.tpl!==undefined){const x=document.getElementById('ot');x.value=TPL[+d.tpl][1];x.focus();x.setSelectionRange(x.value.length,x.value.length);sheet.querySelectorAll('[data-tpl]').forEach(b=>b.classList.toggle('on',b===t));return}
   if(d.reg){const ev=EVENTOS.find(x=>x.id===d.reg);open(`<h2>Apartar lugar</h2><p class="lead">Mano a Mano · ${ev.ed}</p>
     <div class="card"><b>${esc(S.me.n)}</b><div class="who">${esc(S.me.b)} · WhatsApp ${esc(S.me.tel)}</div></div>
     <p class="note">Usaremos los mismos datos de su registro.${ev.fecha?'':' Le avisaremos por WhatsApp en cuanto se confirme la fecha.'}</p>
@@ -459,14 +489,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.head');i
     else if(v===OPEN)a=a.includes(OPEN)?[]:[OPEN];
     else a=a.includes(v)?a.filter(x=>x!==v):[...a.filter(x=>x!==OPEN),v];
     S.me[d.chip]=a;const o=document.getElementById('o');if(o)S.me.o=o.value;['otX','stX'].forEach(k=>{const el=document.getElementById(k);if(el)S.me[k]=el.value});save();render();if(v===OTRO&&a.includes(OTRO)){const x=document.getElementById(d.chip+'X');if(x)x.focus()}return}
+  if(d.gotab){close();S.tab=d.gotab;save();render();window.scrollTo(0,0);return}
+  if(d.notes){showNotes();return}
   if(d.tab){S.tab=d.tab;S.q='';save();render();window.scrollTo(0,0);return}
-  if(d.int){toggleInt(d.int);if(!veil.hidden)showCard(d.int);return}
-  if(d.card){showCard(d.card);return}
+  if(d.int){const fromNotes=!!t.closest('.nfeed');toggleInt(d.int);if(fromNotes){showNotes();return}if(!veil.hidden)showCard(d.int);return}
+  if(d.card){const fromNotes=!!t.closest('.nfeed');showCard(d.card);if(fromNotes)sheet.insertAdjacentHTML('afterbegin','<button class="txt" data-notes="1">‹ Volver a avisos</button>');return}
   if(d.wa){askWhen(d.wa);return}
   if(d.when){showMsg(d.who,d.when,d.extra);return}
   if(d.deal){showDeal(d.deal);return}
   if(d.k){const id=d.who,p=byId(id),k=d.k;S.pend.push(id);save();close();render();toast(`Enviado. Esperando que ${p.n.split(' ')[0]} confirme.`);
-    setTimeout(()=>{S.pend=S.pend.filter(x=>x!==id);S.deals.push({a:S.me.b,b:p.b,k,ts:Date.now()});note(`${p.b} confirmó. Ya aparece en Logros.`)},4000);return}
+    setTimeout(()=>{S.pend=S.pend.filter(x=>x!==id);S.deals.push({a:S.me.b,b:p.b,k,ts:Date.now()});note(`${p.b} confirmó. Ya aparece en Logros.`,id,'deal')},4000);return}
   if(d.offer!==undefined){const o=S.offers[+d.offer];if(!S.mine.includes(o.by))toggleInt(o.by);askWhen(o.by,o.t);return}
   if(d.close!==undefined){close();return}
   if(t.id==='send'){close();toast('En la versión real aquí se abre WhatsApp.');return}
