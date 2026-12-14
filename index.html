@@ -2,12 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarjetero del evento</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4fff">
+<title>Tarjetero · Mano a Mano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
 /* VOICE: cordial, claro y en "usted"; una idea por pantalla, cero anglicismos.
    IDEA: un tarjetero de negocios con acabado de app premium: tarjetas blancas que flotan sobre vidrio.
    PICTURE: la app funcionando es la imagen; en pantallas anchas, un panel lateral la explica.
@@ -25,13 +27,6 @@ body{margin:0;background:light-dark(#e9ecf3,#0a0a0c);color:var(--ink);font:19px/
 h1,h2,h3{font-weight:700;line-height:1.18;margin:0;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:32px}h2{font-size:24px}h3{font-size:20px;letter-spacing:-.01em}
 button,input{font:inherit;color:inherit}
-.stage{display:flex;justify-content:center;gap:64px;min-height:100vh;align-items:flex-start}
-.about{display:none;max-width:360px;padding-top:80px;position:sticky;top:0}
-.about h1{font-size:42px;letter-spacing:-.035em;line-height:1.05}
-.about h1 span{color:var(--blue)}
-.about p,.about li{color:var(--soft);font-size:17px}.about ol{padding-left:22px}.about li{margin:10px 0}.about li b{color:var(--ink)}
-.about .demo{margin-top:22px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
-@media(min-width:960px){.about{display:block}.stage{padding:32px 0}.app{border-radius:44px;min-height:calc(100vh - 64px);box-shadow:var(--sh2),0 0 0 10px light-dark(#fff,#1c1c20)}}
 .app{background:var(--bg);background-image:radial-gradient(60% 40% at 100% 0%,light-dark(rgba(31,79,255,.12),rgba(77,116,255,.18)),transparent 70%),radial-gradient(50% 30% at 0% 100%,light-dark(rgba(31,79,255,.07),rgba(77,116,255,.1)),transparent 70%);width:100%;max-width:480px;min-height:100vh;position:relative;padding-bottom:110px;overflow:hidden}
 .top{display:flex;align-items:center;gap:10px;padding:14px 18px;position:sticky;top:0;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:.5px solid var(--line);z-index:5}
 .brand{font-weight:700;font-size:21px;letter-spacing:-.02em;flex:1;line-height:1.1}
@@ -76,7 +71,6 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .more{display:block;width:100%;text-align:center}
 .empty{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:24px;padding:22px;color:var(--soft);font-size:17px;box-shadow:inset 0 0 0 1px var(--line)}
 .tabs{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:456px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:30px;box-shadow:var(--sh2),inset 0 0 0 .5px var(--line);z-index:6;padding:4px}
-@media(min-width:960px){.tabs{position:absolute}}
 .tab{min-height:70px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13.5px;font-weight:600;color:var(--soft);cursor:pointer;position:relative;line-height:1.15;border-radius:26px}
 .tab svg{width:28px;height:28px}.tab.on{color:var(--blue);background:var(--blueTint)}
 .tab .dot{top:4px;right:calc(50% - 30px)}
@@ -130,37 +124,12 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .socrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
 .socl{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:23px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .socl svg{width:20px;height:20px;color:#fff}
-.where{background:var(--bg);border-radius:20px;padding:16px;margin-bottom:6px;box-shadow:inset 0 0 0 1px var(--line)}
-.wtop{display:flex;align-items:center;gap:12px}.wav{width:44px;height:44px;border-radius:50%;background:var(--line);flex:none}
-.hl{font-weight:700;font-size:18px;padding:4px 10px;border-radius:10px;box-shadow:0 0 0 2px var(--blue);color:var(--blue);background:var(--blueTint)}
-.wlines{display:flex;flex-direction:column;gap:6px;margin-top:12px}.wlines i{height:8px;border-radius:4px;background:var(--line);width:70%}.wlines i+i{width:45%}
-.where p{margin:12px 0 0;font-size:16px;color:var(--soft)}
 @media(max-width:380px){.pill{padding:0 11px;font-size:15px}.pill svg{display:none}.brand{font-size:19px}}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:20px;background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));margin-bottom:18px}
 .seg button{min-height:48px;border:0;border-radius:16px;background:none;font-weight:600;font-size:17px;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .seg button svg{width:20px;height:20px}
 .seg button.on{background:var(--solid);color:var(--ink);box-shadow:var(--sh1)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;color:var(--soft);margin-bottom:12px}
-.legend span{display:flex;align-items:center;gap:6px}
-.lg{width:16px;height:16px;border-radius:50%;display:inline-block}
-.lg.rec{box-shadow:inset 0 0 0 3px var(--blue)}.lg.mut{background:var(--blue)}.lg.me{background:var(--solid);box-shadow:inset 0 0 0 3px var(--ink)}
-.room{position:relative;border-radius:28px;background:var(--surface);box-shadow:var(--sh1);background-image:radial-gradient(light-dark(rgba(0,0,0,.07),rgba(255,255,255,.08)) 1px,transparent 1.2px);background-size:18px 18px;overflow:hidden;min-height:400px}
-.mesa{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);display:grid;place-items:center}
-.mesa span{font-size:14px;font-weight:600;color:var(--soft)}
-.seat{position:absolute;transform:translate(-50%,-50%);width:88px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:transform .2s}
-.seat:active{transform:translate(-50%,-50%) scale(.94)}
-.sav{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,light-dark(#2a2d36,#3a3d48),light-dark(#0b0b0f,#1c1c20));color:#fff;display:grid;place-items:center;font-weight:600;font-size:16px;box-shadow:0 6px 14px rgba(10,20,60,.18),0 0 0 3px var(--solid)}
-.seat small{font-size:13px;font-weight:600;line-height:1.15;text-align:center;background:var(--solid);padding:2px 7px;border-radius:8px;box-shadow:0 1px 4px rgba(10,20,60,.08);max-width:88px}
-.seat.rec .sav{box-shadow:0 6px 14px rgba(10,20,60,.18),0 0 0 3px var(--solid),0 0 0 6px var(--blue)}
-.seat.mut .sav{background:linear-gradient(145deg,#4d74ff,#1f4fff)}
-.seat.me .sav{background:var(--solid);color:var(--ink);box-shadow:0 6px 14px rgba(10,20,60,.18),0 0 0 3px var(--ink)}
 @media(prefers-reduced-motion:reduce){.seat{transition:none}}
-.mybar{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#1f4fff,#0d2fb8);color:#fff;text-align:left;cursor:pointer;margin-bottom:16px;box-shadow:0 10px 24px rgba(31,79,255,.25)}
-.mybar .mbi{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}.mybar .mbi svg{width:22px;height:22px}
-.mybar span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.25}.mybar b{font-size:17px}.mybar small{font-size:14px;opacity:.85}
-.mybar i{font-style:normal;font-size:26px;opacity:.8}
-.rsel{display:flex;gap:8px;margin-bottom:6px}.rsel button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--solid);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font-weight:600;font-size:16px;cursor:pointer}
-.rsel button.on{background:var(--ink);color:var(--solid)}
 .mq{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
 .mq span{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 .mq b{display:block;font-size:18px;margin-bottom:2px}
@@ -171,358 +140,533 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .otro{margin-top:12px}
 .aviso h3{margin:18px 0 6px;font-size:18px}.aviso p,.aviso li{font-size:16px;color:var(--soft);line-height:1.45}.aviso ul{padding-left:20px;margin:6px 0}
 .aviso .ph{color:var(--red);font-weight:600}
+
+body{display:flex;justify-content:center}
+.net{font-size:13px;font-weight:600;padding:3px 10px;border-radius:10px;background:var(--line);color:var(--soft)}
+.net.off{background:#ffe1df;color:#b3261e}
+.banner{display:flex;gap:12px;align-items:center;width:100%;border:0;text-align:left;cursor:pointer;margin:0 0 16px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#1f4fff,#0d2fb8);color:#fff;box-shadow:0 10px 24px rgba(31,79,255,.28);font-size:17px;line-height:1.3}
+.banner b{display:block;font-size:19px}
+.banner .bi{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;font-size:22px;font-weight:700}
+.banner.go{background:linear-gradient(135deg,#25b35a,#13843d);box-shadow:0 10px 24px rgba(37,179,90,.3)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:14px;font-weight:600;padding:5px 12px;border-radius:12px;background:var(--line);color:var(--soft)}
+.tag.b{background:var(--blueTint);color:var(--blue)}
+.tag.g{background:light-dark(#e3f6ea,#173322);color:light-dark(#13843d,#5fd08a)}
+.tag.o{background:light-dark(#fff1e0,#3a2a14);color:light-dark(#b35c00,#f0a64a)}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1;margin-top:16px}
+.btn.sm{min-height:50px;font-size:17px}
+.btn.gray{background:var(--solid);color:var(--ink);box-shadow:var(--sh1),inset 0 0 0 1px var(--line)}
+.btn.green{background:var(--wa);box-shadow:0 6px 18px rgba(37,179,90,.28)}
+.btn.red{background:var(--solid);color:#b3261e;box-shadow:var(--sh1),inset 0 0 0 1.5px #f3b8b3}
+.big2{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--blue)}
+.qrow{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.qrow:first-child{border-top:0}
+.qn{width:40px;height:40px;border-radius:50%;background:var(--blueTint);color:var(--blue);display:grid;place-items:center;font-weight:700;flex:none;font-size:18px}
+.qrow .grow{flex:1;line-height:1.3}.qrow .grow b{display:block;font-size:18px}.qrow .grow small{color:var(--soft);font-size:15px}
+.qrow .mini{min-height:44px;padding:0 14px;border-radius:14px;border:0;background:var(--blueTint);color:var(--blue);font-weight:600;font-size:16px;cursor:pointer}
+.now{background:var(--surface);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:var(--sh1),inset 0 0 0 2px var(--blue)}
+.now .kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.now h3{font-size:22px;margin:6px 0 4px}
+.chips.sm .chip{min-height:46px;padding:6px 16px;font-size:16px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 18px;margin-bottom:12px;border:0;border-radius:20px;background:var(--solid);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font-size:20px;font-weight:600;text-align:left;cursor:pointer;color:var(--ink)}
+.opt i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--blueTint);color:var(--blue);display:grid;place-items:center;font-size:22px;flex:none}
+.opt small{display:block;font-size:15px;font-weight:500;color:var(--soft)}
+.opt.on{box-shadow:var(--sh1),inset 0 0 0 3px var(--blue)}
+.addoffer{display:block;width:100%;border:2px dashed var(--blue);background:var(--blueTint);border-radius:24px;padding:22px;text-align:left;cursor:pointer;color:var(--ink);margin-bottom:22px}
+.addoffer b{display:block;font-size:22px;color:var(--blue)}.addoffer span{font-size:17px;color:var(--soft)}
+.ocard{background:var(--surface);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:var(--sh1)}
+.ocard .ben{display:inline-block;margin-top:10px;font-size:18px;font-weight:700;color:#fff;background:var(--blue);padding:6px 14px;border-radius:14px}
+.ocard h3{font-size:22px;margin:4px 0}
+.ocard .by{font-size:15px;font-weight:600;color:var(--soft)}
+.ocard .until{font-size:15px;color:var(--soft);margin-top:8px}
+.turn{text-align:center}
+.turn .bell{width:84px;height:84px;border-radius:50%;margin:6px auto 14px;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:42px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,179,90,.5)}70%{box-shadow:0 0 0 22px rgba(37,179,90,0)}100%{box-shadow:0 0 0 0 rgba(37,179,90,0)}}
+@media(prefers-reduced-motion:reduce){.turn .bell{animation:none}}
+.turn h2{font-size:30px}.turn .where2{font-size:24px;font-weight:700;margin:14px 0 4px;color:var(--blue)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-radius:20px;padding:14px 18px;box-shadow:var(--sh1);margin-bottom:14px;font-size:17px}
+.sw b{display:block;font-size:18px}.sw small{color:var(--soft);font-size:15px}
+.tog{min-width:110px;min-height:46px;border-radius:23px;border:0;font-weight:700;font-size:16px;cursor:pointer;background:var(--wa);color:#fff}
+.tog.off{background:var(--line);color:var(--soft)}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat div{background:var(--surface);border-radius:20px;padding:16px;box-shadow:var(--sh1)}
+.stat b{display:block;font-size:34px;color:var(--blue);line-height:1.1}.stat small{color:var(--soft);font-size:15px}
+table.adm{width:100%;border-collapse:collapse;font-size:14px}table.adm td,table.adm th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.tv{position:fixed;inset:0;background:#0a1440;color:#fff;padding:4vw;display:grid;grid-template-columns:1fr 1fr;gap:3vw;font-size:1.6vw}
+.tv h1{font-size:5vw;letter-spacing:-.03em}.tv .k{font-size:1.2vw;letter-spacing:.2em;text-transform:uppercase;opacity:.7;font-weight:700}
+.tv .n{font-size:9vw;font-weight:700;line-height:1;letter-spacing:-.04em}
+.tv .it{padding:1vw 0;border-top:1px solid rgba(255,255,255,.18)}
+.tv .grid4{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+
+.top{gap:8px;padding:12px 14px}.brand{font-size:19px}.brand small{font-size:13px}.top .pill{min-height:42px;padding:0 13px;font-size:15px}
+a.btn{text-decoration:none}
+
 </style>
 </head>
 <body>
-<div class="stage">
-  <aside class="about">
-    <h1>Tarjetero <span>del evento</span></h1>
-    <p>Herramienta de apoyo para Mano a Mano, el networking de dueños de negocio del 16 de diciembre en Workbliss Cholula. Nadie se va sin el contacto del negocio que le interesó.</p>
-    <ol>
-      <li><b>Registro con QR</b> en 3 pasos cortos, con aviso de privacidad y botones para Instagram, Facebook y TikTok.</li>
-      <li><b>Personas, en Lista o Sala:</b> los negocios del evento con los recomendados primero y filtro por giro, o la vista de mesas con su lugar en cada ronda.</li>
-      <li><b>"Me interesa" y WhatsApp:</b> si el interés es mutuo, pasa a Mis contactos con el mensaje listo.</li>
-      <li><b>Ofertas y Logros:</b> promociones exclusivas del evento y los negocios cerrados (ventas, citas y alianzas).</li>
-      <li><b>Eventos:</b> las próximas ediciones con fecha, lugar y talleres, y un botón para apartar lugar.</li>
-    </ol>
-    <p>Para el día del evento existe una versión sencilla, solo con Personas y Mis contactos, agregando <b>#sencilla</b> al enlace.</p>
-    <p class="demo">Prototipo, versión 11. Los asistentes son datos de ejemplo y las respuestas de otros asistentes están simuladas.</p>
-  </aside>
-  <main class="app" id="app"></main>
-</div>
+<main class="app" id="app"></main>
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
-<div class="toast" id="toast" role="status"></div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-{
-const OPEN='Abierto a propuestas';
-// PRÓXIMOS EVENTOS: aquí se editan fecha, lugar y talleres. Deje talleres:[] si aún no hay tema.
-const EVENTOS=[
-  {id:'mm1',ed:'Edición 1',fecha:'Miércoles 16 de diciembre',hora:'7:00 pm',lugar:'Workbliss Cholula',talleres:['Contenido que atrae clientes','Ventas sin presión'],actual:true},
-  {id:'mm2',ed:'Edición 2',fecha:'',fechaNota:'23 de diciembre o principios de enero',hora:'',lugar:'',talleres:[]},
+// =====================================================================
+// TARJETERO · Mano a Mano · versión 12 (datos compartidos en vivo)
+// =====================================================================
+// CONFIGURACIÓN — después de crear el proyecto de Firebase, pegue aquí
+// lo que Firebase le da en "Configuración del SDK" (firebaseConfig).
+// Mientras esté en null, la app funciona en MODO PRUEBA (solo este navegador).
+const CFG = {
+  firebase: {
+    apiKey: "AIzaSyB7NAP_yrEQU-Oensk3hjbfgATOArCDC5E",
+    authDomain: "tarjetero-mano-a-mano.firebaseapp.com",
+    databaseURL: "https://tarjetero-mano-a-mano-default-rtdb.firebaseio.com",
+    projectId: "tarjetero-mano-a-mano",
+    appId: "1:175017612735:web:8c284258d78de3d9817d0a"
+  },
+  evento: 'mm-2026-12-16',
+  nombre: 'Mano a Mano',
+  fechaCorta: '16 de diciembre · Workbliss Hub',
+  maxFilas: 4,          // en cuántas filas puede estar formada una persona a la vez
+  topeFila: 8,          // máximo de personas esperando con alguien; si se llena, sugerimos negocios parecidos
+  minPlaticaMax: 15,    // si una plática lleva más de estos minutos sin "Terminamos", se cierra sola
+  minPorPlatica: 5,     // minutos aproximados por plática (para calcular la espera)
+  minLlamado: 4,        // si la persona llamada no confirma en estos minutos, pasa el siguiente
+  minLlamadoOk: 7       // si dijo "voy para allá" y no llega en estos minutos, pasa el siguiente
+};
+// AGENDA (hora de Puebla). libre:true = momentos en que se atienden las filas.
+// Recomendación de la simulación: agregar una "Ronda de filas" de 15 min a media agenda.
+const AGENDA=[
+  ['18:30','18:50','Llegada',true],['18:50','19:00','Apertura',false],['19:00','19:20','Mesa de negocios I',false],
+  ['19:20','19:35','Workshop de contenido',false],['19:35','19:40','Cambio de mesa',true],['19:40','20:00','Workshop de ventas',false],
+  ['20:00','20:20','Necesito / Ofrezco',false],['20:20','20:50','Ofertas de negocio',false],['20:50','21:05','Cierre',false],['21:05','22:00','Networking libre',true]];
+// PRÓXIMOS EVENTOS: aquí se editan fecha, lugar y talleres.
+const EVENTOS = [
+  {ed:'Edición 2', fecha:'Enero (fecha por confirmar)', lugar:'Workbliss Hub Cholula', talleres:[]}
 ];
-const OTRO='Otro';
-const CATS=['Comida y eventos','Contabilidad','Construcción','Ferretería','Fotografía y video','Impresión y empaques','Locales y oficinas','Publicidad y redes','Taller mecánico','Seguros','Transporte','Uniformes'];
-const P=[
-{id:'lau',n:'Laura Méndez',b:'Cocina Doña Lau',o:'Desayunos para empresas y comida para eventos.',s:'Empaques y fotos para su menú.',ot:['Comida y eventos'],st:['Impresión y empaques','Fotografía y video'],redes:{ig:'cocinadonalau',fb:'cocinadonalau',tt:''}},
-{id:'jorge',n:'Jorge Ramírez',b:'Ferretería El Tornillo',o:'Material y herramienta con crédito.',s:'Un contador y transporte.',ot:['Ferretería'],st:['Contabilidad','Transporte'],redes:{ig:'ferreteriaeltornillo',fb:'ferreteriaeltornillo',tt:''}},
-{id:'pat',n:'Patricia Solís',b:'Despacho Solís Contadores',o:'Contabilidad y facturación para negocios.',s:'Publicidad en redes sociales.',ot:['Contabilidad'],st:['Publicidad y redes'],redes:{ig:'solis.contadores',fb:'solis.contadores',tt:''}},
-{id:'ric',n:'Ricardo Torres',b:'Imprenta Torres',o:'Lonas, tarjetas y empaques impresos.',s:'Transporte y un contador.',ot:['Impresión y empaques'],st:['Transporte','Contabilidad'],redes:{ig:'imprentatorres',fb:'imprentatorres',tt:''}},
-{id:'gaby',n:'Gabriela Ruiz',b:'Inmobiliaria Raíz',o:'Locales, oficinas y bodegas en renta.',s:'Remodelación y fotos de propiedades.',ot:['Locales y oficinas'],st:['Construcción','Fotografía y video'],redes:{ig:'inmobiliariaraiz',fb:'inmobiliariaraiz',tt:''}},
-{id:'fer',n:'Fernando Aguilar',b:'Remodelaciones Aguilar',o:'Remodelación de locales y oficinas.',s:'Material con crédito y seguros.',ot:['Construcción'],st:['Ferretería','Seguros'],redes:{ig:'remodelacionesaguilar',fb:'remodelacionesaguilar',tt:''}},
-{id:'moni',n:'Mónica Herrera',b:'Foto Herrera Estudio',o:'Fotos de producto, menús y propiedades.',s:'Un local para su estudio.',ot:['Fotografía y video'],st:['Locales y oficinas'],redes:{ig:'fotoherrera',fb:'fotoherrera',tt:''}},
-{id:'art',n:'Arturo Vega',b:'Seguros Vega',o:'Seguros para negocios, locales y autos.',s:OPEN,ot:['Seguros'],st:[OPEN],redes:{ig:'segurosvega',fb:'segurosvega',tt:''}},
-{id:'clau',n:'Claudia Pérez',b:'Uniformes Clau',o:'Uniformes bordados para empresas y escuelas.',s:'Transporte y fotos para su catálogo.',ot:['Uniformes'],st:['Transporte','Fotografía y video'],redes:{ig:'uniformesclau',fb:'uniformesclau',tt:''}},
-{id:'hec',n:'Héctor Morales',b:'Transportes Morales',o:'Fletes y entregas en la ciudad.',s:'Taller y seguro para sus camionetas.',ot:['Transporte'],st:['Taller mecánico','Seguros'],redes:{ig:'transportesmorales',fb:'transportesmorales',tt:''}},
-{id:'sil',n:'Silvia Ortega',b:'Café La Molienda',o:'Café en grano para oficinas y eventos.',s:'Bolsas impresas y uniformes.',ot:['Comida y eventos'],st:['Impresión y empaques','Uniformes'],redes:{ig:'cafelamolienda',fb:'cafelamolienda',tt:''}},
-{id:'edu',n:'Eduardo Castillo',b:'Taller Castillo',o:'Mantenimiento de autos y camionetas de empresa.',s:'Publicidad en redes y uniformes.',ot:['Taller mecánico'],st:['Publicidad y redes','Uniformes'],redes:{ig:'tallercastillo',fb:'tallercastillo',tt:''}}];
-const byId=id=>P.find(p=>p.id===id);
-['lau','sil','clau','moni','edu'].forEach(id=>{const r=byId(id).redes;r.tt=r.ig});
-const NETS=['ig','fb','tt'],NN={ig:'Instagram',fb:'Facebook',tt:'TikTok'};
-const NI={
-ig:'<svg class="c-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
-fb:'<svg class="c-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4A21 21 0 0 0 14.3 4c-2.3 0-3.8 1.4-3.8 3.9v2.6H8v3h2.5V21z"/></svg>',
-tt:'<svg class="c-tt" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.8 3.8v3a7 7 0 0 1-3.8-1.2v6.3A5.9 5.9 0 1 1 10.6 9v3.1a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg>'};
-const NH={ig:'Escriba el nombre de usuario de su negocio o pegue el enlace de su perfil.',fb:'Escriba el nombre de la página de su negocio o pegue el enlace.',tt:'Escriba el nombre de usuario de su negocio o pegue el enlace de su perfil.'};
-const NW={ig:'Es el nombre que aparece hasta arriba de su perfil de Instagram.',fb:'Es el nombre que aparece en la dirección de su página de Facebook.',tt:'Es el nombre con @ que aparece debajo de su foto en TikTok.'};
-const norm=v=>{v=String(v).trim();if(v.includes('/')){const seg=v.replace(/^https?:\/\//,'').split(/[?#]/)[0].split('/').slice(1).filter(Boolean);v=seg[0]||''}return v.replace(/^@/,'').replace(/\s+/g,'')};
-const disp=(k,v)=>k==='fb'?v:'@'+v;
-const nurl=(k,v)=>({ig:'https://www.instagram.com/',fb:'https://www.facebook.com/',tt:'https://www.tiktok.com/@'})[k]+encodeURIComponent(v);
-const socRow=(r,demo)=>{const ks=NETS.filter(k=>r&&r[k]);if(!ks.length)return '';return '<div class="socrow">'+ks.map(k=>demo?`<button class="socl" data-demonet="${k}">${NI[k]}${NN[k]}</button>`:`<a class="socl" href="${nurl(k,r[k])}" target="_blank" rel="noopener">${NI[k]}${NN[k]}</a>`).join('')+'</div>'};
-const OFFERS0=[
-{by:'lau',t:'15% en desayunos para empresas',d:'Pedidos de 10 personas o más en diciembre.'},
-{by:'ric',t:'500 tarjetas de presentación gratis',d:'En su primer pedido de lonas o empaques.'},
-{by:'sil',t:'1 kg de café de regalo',d:'Al contratar café para su oficina por 3 meses.'},
-{by:'art',t:'Revisión gratis de su seguro',d:'Le decimos si su negocio está bien protegido.'}];
-const DEALS0=[
-{a:'Ferretería El Tornillo',b:'Remodelaciones Aguilar',k:'Venta',m:6},
-{a:'Imprenta Torres',b:'Cocina Doña Lau',k:'Venta',m:14},
-{a:'Inmobiliaria Raíz',b:'Foto Herrera Estudio',k:'Cita',m:22},
-{a:'Seguros Vega',b:'Transportes Morales',k:'Alianza',m:31}];
-const KIND={Venta:'Hicieron una venta',Cita:'Agendaron una cita',Alianza:'Hicieron una alianza'};
-const WHEN={descanso:['En el descanso','¿Platicamos en el descanso?'],final:['Al terminar el evento','¿Platicamos al terminar el evento?'],semana:['Esta semana','¿Le parece si nos vemos esta semana?']};
+const CATS=['Comida y eventos','Contabilidad','Construcción','Ferretería','Fotografía y video','Impresión y empaques','Locales y oficinas','Publicidad y redes','Taller mecánico','Seguros','Transporte','Uniformes','Salud y belleza','Tecnología','Educación'];
+const OPEN='Abierto a propuestas', OTRO='Otro';
+const MOT={comprar:'Quiere comprarle',vender:'Quiere venderle',alianza:'Quiere hacer una alianza'};
+const MOT_ME={comprar:'Quiero comprarle',vender:'Quiero venderle',alianza:'Hacer una alianza'};
+const HASTA={hoy:'Solo hoy',semana:'Toda esta semana',dic:'Todo diciembre'};
+const DONDE=['Mesa 1','Mesa 2','Mesa 3','Mesa 4','En la barra','En la entrada'];
 
-const KEY='tarjetero-demo-v4';
-let FULL=location.hash!=='#sencilla';
-const fresh=()=>({step:1,tab:'gente',q:'',me:{n:'',b:'',tel:'',mail:'',redes:{ig:'',fb:'',tt:''},o:'',ot:[],st:[]},mine:[],theirs:[],deals:DEALS0.map(d=>({...d,ts:Date.now()-d.m*60000})),offers:OFFERS0.slice(),pend:[],notes:[],seen:0,sim:false});
-let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const QS=new URLSearchParams(location.search);
+const LOCAL=!CFG.firebase||QS.has('local');
+const EV=(QS.get('ev')||CFG.evento).replace(/[^\w-]/g,'');
+const BASE='eventos/'+EV;
+let NOWOFF=0;
+const NOW=()=>(window.TJ_CLOCK?window.TJ_CLOCK():Date.now()+NOWOFF);
+const rid=()=>NOW().toString(36)+Math.random().toString(36).slice(2,8);
+const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
+
+// ---------------------------------------------------------------- datos
+// Almacén local (modo prueba y simulación): un solo árbol compartido entre pestañas del mismo navegador.
+function makeLocalStore(key){
+  let T;try{T=key?JSON.parse(localStorage.getItem(key))||{}:{}}catch(e){T={}}
+  const subs=new Set(),bc=(key&&'BroadcastChannel' in window)?new BroadcastChannel(key):null;
+  let pt=null,ft=null;
+  const parts=p=>p.split('/').filter(Boolean);
+  const get=p=>parts(p).reduce((o,k)=>o==null?undefined:o[k],T);
+  const put=(p,v)=>{const ks=parts(p);let o=T;for(let i=0;i<ks.length-1;i++){if(typeof o[ks[i]]!=='object'||o[ks[i]]===null)o[ks[i]]={};o=o[ks[i]]}
+    if(v===null||v===undefined)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=clone(v)};
+  const fire=()=>{if(ft)return;ft=true;queueMicrotask(()=>{ft=null;subs.forEach(f=>f())})};
+  const persist=()=>{if(!key)return;try{localStorage.setItem(key,JSON.stringify(T))}catch(e){};bc&&bc.postMessage(1)};
+  if(bc)bc.onmessage=()=>{try{T=JSON.parse(localStorage.getItem(key))||{}}catch(e){};fire()};
+  if(key)window.addEventListener('storage',e=>{if(e.key===key){try{T=JSON.parse(e.newValue)||{}}catch(x){};fire()}});
+  return {get,put,fire,persist,subs,reset(){T={};persist();fire()}};
+}
+function localClient(store,uid){return{uid,local:true,
+  root:()=>store.get(BASE)||{},
+  on(cb){const f=()=>cb(store.get(BASE)||{});store.subs.add(f);f();return()=>store.subs.delete(f)},
+  write(map){Object.entries(map).forEach(([p,v])=>store.put(BASE+'/'+p,v));store.persist();store.fire();return Promise.resolve()}
+}}
+async function fireClient(){
+  const V='10.12.2',g=m=>import(`https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`);
+  const [A,Au,D]=await Promise.all([g('app'),g('auth'),g('database')]);
+  const app=A.initializeApp(CFG.firebase),auth=Au.getAuth(app),db=D.getDatabase(app);
+  const user=await new Promise((res,rej)=>{const un=Au.onAuthStateChanged(auth,u=>{if(u){un();res(u)}});Au.signInAnonymously(auth).catch(rej)});
+  D.onValue(D.ref(db,'.info/serverTimeOffset'),s=>{NOWOFF=s.val()||0});
+  D.onValue(D.ref(db,'.info/connected'),s=>{ONLINE=!!s.val();paintNet()});
+  return{uid:user.uid,local:false,root:()=>R,
+    on(cb){return D.onValue(D.ref(db,BASE),s=>cb(s.val()||{}))},
+    write(map){return D.update(D.ref(db,BASE),map)}}
+}
+
+// ---------------------------------------------------------------- lógica (la misma que usa la simulación)
+const L={
+  per:(R,u)=>(R.personas||{})[u],
+  people:R=>Object.entries(R.personas||{}).map(([id,p])=>({id,...p})),
+  entry:(R,o,u)=>((R.filas||{})[o]||{})[u],
+  myQueues:(R,me)=>Object.entries(R.filas||{}).filter(([o,f])=>f&&f[me]).map(([o,f])=>({owner:o,...f[me]})),
+  waiting:(R,o)=>Object.values((R.filas||{})[o]||{}).filter(x=>x.e==='espera').length,
+  ownerActive:(R,o)=>Object.entries((R.filas||{})[o]||{}).map(([u,x])=>({u,...x})).filter(x=>x.e!=='espera'),
+  busy:(R,u)=>Object.values(R.filas||{}).some(f=>f&&f[u]&&f[u].e!=='espera')||L.ownerActive(R,u).length>0,
+  mutual:(R,o,u)=>!!(((R.guardados||{})[o]||{})[u])||!!L.entry(R,u,o),
+  queue:(R,o)=>{const arr=Object.entries((R.filas||{})[o]||{}).map(([u,x])=>({u,...x})).filter(x=>L.per(R,x.u));
+    const wait=arr.filter(x=>x.e==='espera').sort((a,b)=>(L.mutual(R,o,b.u)-L.mutual(R,o,a.u))||(a.ts-b.ts));
+    return{act:arr.filter(x=>x.e!=='espera'),wait}},
+  pos:(R,o,u)=>{const i=L.queue(R,o).wait.findIndex(x=>x.u===u);return i<0?0:i+1},
+  nextCallable:(R,o)=>L.queue(R,o).wait.find(x=>!L.busy(R,x.u)),
+  talks:(R,u)=>Object.values(R.platicas||{}).filter(t=>t.a===u||t.b===u),
+  contacts:(R,me)=>{const s=new Set(Object.keys((R.guardados||{})[me]||{}));L.talks(R,me).forEach(t=>s.add(t.a===me?t.b:t.a));s.delete(me);return[...s].filter(u=>L.per(R,u))},
+  savedMe:(R,me)=>Object.entries(R.guardados||{}).filter(([u,g])=>u!==me&&g&&g[me]&&L.per(R,u)).map(([u])=>u),
+  reason:(R,me,u)=>{const a=L.per(R,me),b=L.per(R,u);if(!a||!b)return'';const st=a.st||[],ot=a.ot||[];
+    if((b.ot||[]).some(c=>st.includes(c)))return'Vende lo que usted busca';if((b.st||[]).some(c=>ot.includes(c)))return'Puede ser su cliente';return''}
+};
+// Acciones: cada una regresa {ok, msg, map}; quien llama escribe el map.
+const A={
+  join(R,me,o,m){if(o===me)return{ok:false,msg:'No puede formarse con usted mismo.'};
+    if(L.entry(R,o,me))return{ok:false,msg:'Ya está formado con esta persona.'};
+    if(L.myQueues(R,me).length>=CFG.maxFilas)return{ok:false,msg:`Ya está formado en ${CFG.maxFilas} filas. Salga de una para formarse en otra.`,full:true};
+    if(CFG.topeFila&&L.waiting(R,o)>=CFG.topeFila)return{ok:false,msg:'Esa fila ya está llena.',lleno:true};
+    if((L.per(R,o)||{}).pausa)return{ok:false,msg:'Esa persona pausó su fila por ahora. Puede guardar su contacto y escribirle.'};
+    return{ok:true,map:{[`filas/${o}/${me}`]:{ts:NOW(),m,e:'espera'},[`guardados/${me}/${o}`]:NOW()}}},
+  leave:(R,me,o)=>({ok:true,map:{[`filas/${o}/${me}`]:null}}),
+  callNext(R,me,u){if(L.ownerActive(R,me).length)return{ok:false,msg:'Primero termine con la persona que ya llamó.'};
+    const x=u?L.queue(R,me).wait.find(y=>y.u===u):L.nextCallable(R,me);
+    if(!x)return{ok:false,msg:L.waiting(R,me)?'Las personas de su fila están platicando con alguien más. Intente en un momento.':'Nadie está esperando en su fila.'};
+    if(L.busy(R,x.u))return{ok:false,msg:'Esa persona está platicando con alguien más. Intente en un momento.'};
+    return{ok:true,u:x.u,map:{[`filas/${me}/${x.u}/e`]:'llamado',[`filas/${me}/${x.u}/tc`]:NOW()}}},
+  coming:(R,me,o)=>({ok:true,map:{[`filas/${o}/${me}/ok`]:NOW()}}),
+  later(R,me,o){const x=L.entry(R,o,me);if(!x)return{ok:false};return{ok:true,map:{[`filas/${o}/${me}`]:{ts:NOW(),m:x.m,e:'espera'}}}},
+  arrived:(R,me,u)=>({ok:true,map:{[`filas/${me}/${u}/e`]:'platica',[`filas/${me}/${u}/tp`]:NOW()}}),
+  noShow:(R,me,u)=>({ok:true,map:{[`filas/${me}/${u}`]:null,[`faltas/${me}/${u}`]:NOW()}}),
+  finish:(R,me,u)=>({ok:true,map:{[`platicas/${rid()}`]:{a:me,b:u,ts:NOW()},[`filas/${me}/${u}`]:null,[`guardados/${me}/${u}`]:NOW()}}),
+  deal:(R,me,u,k)=>({ok:true,map:{[`tratos/${rid()}`]:{a:me,b:u,k,ts:NOW()}}}),
+  save:(R,me,u,on)=>({ok:true,map:{[`guardados/${me}/${u}`]:on?NOW():null}}),
+  where:(R,me,v)=>({ok:true,map:{[`personas/${me}/donde`]:v}}),
+  pause:(R,me,b)=>({ok:true,map:{[`personas/${me}/pausa`]:b?true:null}}),
+  offer:(R,me,o)=>({ok:true,map:{[`ofertas/${me}`]:o?{...o,ts:NOW()}:null}}),
+  // revisiones automáticas del dueño de la fila (corren en su celular)
+  sweep(R,me){const map={};let n=0,f=0;L.ownerActive(R,me).forEach(x=>{
+      if(x.e==='platica'){if(CFG.minPlaticaMax&&NOW()-x.tp>CFG.minPlaticaMax*60000){map[`platicas/${rid()}`]={a:me,b:x.u,ts:NOW()};map[`filas/${me}/${x.u}`]=null;map[`guardados/${me}/${x.u}`]=NOW();f++}return}
+      const lim=(x.ok?CFG.minLlamadoOk:CFG.minLlamado)*60000;
+      if(NOW()-x.tc>lim){map[`filas/${me}/${x.u}`]=null;map[`faltas/${me}/${x.u}`]=NOW();n++}});return{ok:n+f>0,n,f,map}},
+  // "Me voy del evento": sale de todas sus filas y pausa la suya (quienes esperaban lo conservan en contactos)
+  leaveEvent(R,me){const map={[`personas/${me}/pausa`]:true,[`personas/${me}/seFue`]:NOW()};L.myQueues(R,me).forEach(q=>{map[`filas/${q.owner}/${me}`]=null});
+    Object.keys((R.filas||{})[me]||{}).forEach(u=>{map[`filas/${me}/${u}`]=null});return{ok:true,map}},
+  similar(R,me,o){const p=L.per(R,o)||{},ot=(p.ot||[])[0];return L.people(R).filter(x=>x.id!==me&&x.id!==o&&!x.pausa&&(x.ot||[]).includes(ot)&&L.waiting(R,x.id)<(CFG.topeFila||99)&&!L.entry(R,x.id,me)).sort((a,b)=>L.waiting(R,a.id)-L.waiting(R,b.id)).slice(0,4)}
+};
+const hm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const nowMin=()=>{const d=new Date(NOW());const p=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(d);const g=t=>+(p.find(x=>x.type===t)||{}).value;return g('hour')*60+g('minute')};
+const ampm=s=>{let[h,m]=s.split(':').map(Number);const pm=h>=12;h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${pm?'pm':'am'}`};
+const AG={now(){const n=nowMin();return AGENDA.find(a=>n>=hm(a[0])&&n<hm(a[1]))},
+  free(){const a=AG.now();return !a||a[3]},
+  nextFree(){const n=nowMin();return AGENDA.find(a=>a[3]&&hm(a[0])>n)}};
+const waitText=pos=>{if(AG.free())return `Espera aprox. ${Math.max(1,pos-1)*CFG.minPorPlatica} min`;const f=AG.nextFree();return f?`Le llamarán en el tiempo libre de las ${ampm(f[0])}`:`Espera aprox. ${Math.max(1,pos-1)*CFG.minPorPlatica} min`};
+const benefit=o=>!o?'':o.tipo==='desc'?`${o.v}% de descuento`:o.tipo==='regalo'?`${o.v} de regalo`:o.tipo==='precio'?`Precio especial: ${o.v}`:o.v;
+window.TJ={CFG,L,A,benefit,makeLocalStore,localClient,BASE,NOW,AGENDA};
+
+// ---------------------------------------------------------------- interfaz
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ini=s=>esc(String(s).split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?');
-const first=s=>esc(String(s).split(' ')[0]);
-const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?'Ahora':m===1?'Hace 1 minuto':m<60?`Hace ${m} minutos`:`Hace ${Math.round(m/60)} h`};
-const mutual=id=>S.mine.includes(id)&&S.theirs.includes(id);
+const ini=s=>esc(String(s||'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?');
+const first=s=>esc(String(s||'').split(' ')[0]);
+const mins=ms=>Math.max(0,Math.round(ms/60000));
+const ago=ts=>{const m=mins(NOW()-ts);return m<1?'Ahora':m===1?'Hace 1 minuto':m<60?`Hace ${m} minutos`:`Hace ${Math.round(m/60)} h`};
+const telLink=(t,msg)=>'https://wa.me/52'+String(t||'').replace(/\D/g,'').slice(-10)+(msg?'?text='+encodeURIComponent(msg):'');
+const NETS=['ig','fb','tt'],NN={ig:'Instagram',fb:'Facebook',tt:'TikTok'};
+const nurl=(k,v)=>({ig:'https://www.instagram.com/',fb:'https://www.facebook.com/',tt:'https://www.tiktok.com/@'})[k]+encodeURIComponent(v);
+const normNet=v=>{v=String(v||'').trim();if(v.includes('/')){const seg=v.replace(/^https?:\/\//,'').split(/[?#]/)[0].split('/').slice(1).filter(Boolean);v=seg[0]||''}return v.replace(/^@/,'').replace(/\s+/g,'')};
+const IC={
+ gente:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.6 4.5 4"/></svg>',
+ fila:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="7" r="2.2"/><circle cx="12" cy="7" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M2.5 16c.4-2.4 1.3-3.5 2.5-3.5s2.1 1.1 2.5 3.5M9.5 16c.4-2.4 1.3-3.5 2.5-3.5s2.1 1.1 2.5 3.5M16.5 16c.4-2.4 1.3-3.5 2.5-3.5s2.1 1.1 2.5 3.5M3 20h18"/></svg>',
+ ofer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+ cont:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5c.8-2 2.5-3 4.5-3s3.7 1 4.5 3"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
+};
+
+let DB=null,R={},ME='',ONLINE=true,PREV=null,booted=false;
+let UK='',U={};
+function loadU(uid){UK='tj-ui-'+EV+'-'+uid;let u;try{u=JSON.parse(localStorage.getItem(UK))||{}}catch(e){u={}}
+  U={tab:'gente',q:'',giro:'',step:1,draft:{n:'',b:'',tel:'',mail:'',redes:{ig:'',fb:'',tt:''},o:'',ot:[],st:[]},notes:[],seen:0,...u}}
+const saveU=()=>{try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}};
 const app=document.getElementById('app'),veil=document.getElementById('veil'),sheet=document.getElementById('sheet'),toastEl=document.getElementById('toast');
-let tt;const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3400)};
-const note=(t,who,go)=>{S.notes.unshift({t,ts:Date.now(),who,go});save();render();toast(t)};
-const I={
-bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
-gente:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.6 4.5 4"/></svg>',
-cont:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
-ofer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
-deal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>',
-even:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-filter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>',
-clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
-mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
-list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>',
-room:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg>',
-wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'};
+let tt;const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3800)};
+const note=(t,go)=>{U.notes.unshift({t,ts:NOW(),go});U.notes=U.notes.slice(0,40);saveU();toast(t)};
+function beep(){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500]);const c=new (window.AudioContext||window.webkitAudioContext)();[0,0.35].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.3);o.start(c.currentTime+d);o.stop(c.currentTime+d+.32)})}catch(e){}}
+async function run(res,okMsg){if(!res.ok){if(res.msg)toast(res.msg);return false}try{await DB.write(res.map)}catch(e){toast('No se pudo guardar. Revise su internet e intente otra vez.');return false}if(okMsg)toast(okMsg);return true}
+const me=()=>L.per(R,ME);
 
-function reason(p){if(p.ot.some(c=>S.me.st.includes(c)))return 'Vende lo que usted busca';if(p.st.some(c=>S.me.ot.includes(c)))return 'Puede ser su cliente';return ''}
-function person(p,o={}){
-  const on=S.mine.includes(p.id),r=o.why?reason(p):'';
-  let main;
-  if(o.contact)main=`<button class="btn wa" data-wa="${p.id}">${I.wa}Escribir por WhatsApp</button>`;
-  else main=`<button class="btn ${on?'on':'coral'}" data-int="${p.id}">${on?'Le interesa ✓':(S.theirs.includes(p.id)?'Me interesa también':'Me interesa')}</button>`;
-  return `<div class="card"><div class="head" data-card="${p.id}">
-    <div class="av ${o.num?'num':''}">${o.num?o.num:ini(p.b)}</div>
-    <div><h3>${esc(p.b)}</h3><div class="who">${esc(p.n)}</div></div></div>
-    <p class="vende">${esc(p.o)}</p>${r?`<span class="why">${r}</span>`:''}
-    ${main}
-    ${o.contact&&FULL?(S.pend.includes(p.id)?`<p class="note">Esperando que ${first(p.n)} confirme el negocio.</p>`:`<button class="txt more" data-deal="${p.id}">¿Cerraron un negocio? Regístrelo aquí</button>`):''}
-  </div>`}
+// ---- avisos: se calculan comparando el estado anterior con el nuevo
+function diff(prev,cur){if(!prev||!ME||!me())return;
+  L.myQueues(cur,ME).forEach(q=>{const was=L.entry(prev,q.owner,ME);if(q.e==='llamado'&&(!was||was.e!=='llamado')){const p=L.per(cur,q.owner);beep();note(`¡Es su turno con ${p?p.n:'alguien'}!`,'fila');showTurn(q.owner)}});
+  L.myQueues(prev,ME).forEach(q=>{if(!L.entry(cur,q.owner,ME)){const p=L.per(cur,q.owner);const talked=L.talks(cur,ME).some(t=>t.ts>(q.tc||q.ts)&&(t.a===q.owner||t.b===q.owner));
+    if(talked)note(`Listo: ${p?p.n:''} ya está en sus contactos.`,'cont');else if(p&&p.seFue)note(`${p.n} ya se retiró del evento. Quedó en sus contactos para escribirle por WhatsApp.`,'cont');else if(q.e==='llamado'){note(`Se le pasó su turno con ${p?p.n:'esa persona'}. Puede volver a formarse.`,'gente');if(!veil.hidden&&sheet.dataset.turn===q.owner)close()}}});
+  const pf=(prev.filas||{})[ME]||{},cf=(cur.filas||{})[ME]||{};
+  Object.keys(cf).forEach(u=>{if(!pf[u]){const p=L.per(cur,u);note(`${p?p.n+' de '+p.b:'Alguien'} se formó para platicar con usted.`,'fila')}});
+}
+function onData(root){const prev=PREV;R=root||{};PREV=clone(R);if(!booted&&me()&&U.step<5)U.step=5;if(booted)diff(prev,R);booted=true;
+  if(ME&&me()){const s=A.sweep(R,ME);if(s.ok){DB.write(s.map);toast(s.f?'Cerramos su plática anterior. Ya puede llamar al siguiente.':'La persona que llamó no llegó. Puede llamar al siguiente.')}}
+  schedule()}
+let rT=null,rLast=0;function schedule(){if(rT)return;const w=Math.max(0,350-(Date.now()-rLast));rT=setTimeout(()=>{rT=null;rLast=Date.now();render()},w)}
 
+// ---------------------------------------------------------------- registro
 const stepHead=(n,t,l)=>`<div class="steps">Paso ${n} de 3</div><div class="bar">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><h1>${t}</h1><p class="lead">${l}</p>`;
-function reg1(){const m=S.me;return `<div class="wrap">${stepHead(1,'¡Bienvenido!','Regístrese para conocer a los demás negocios del evento.')}
-  <p class="reqnote"><span class="req">*</span> Dato obligatorio</p>
-  <form id="f1"><label class="f" for="n">Su nombre <span class="req">*</span></label><input type="text" id="n" required value="${esc(m.n)}" autocomplete="name">
-  <label class="f" for="b">Nombre de su negocio <span class="req">*</span></label><input type="text" id="b" required value="${esc(m.b)}">
-  <label class="check"><input type="checkbox" id="priv" required ${m.priv?'checked':''}><span>He leído y acepto el <button type="button" class="lnk" id="aviso">aviso de privacidad</button>. Mis datos de contacto se mostrarán a los asistentes del evento. <span class="req">*</span></span></label>
-  <label class="check" style="margin-top:12px"><input type="checkbox" id="promo" ${m.promo?'checked':''}><span>Quiero recibir invitaciones a próximos eventos. Es opcional.</span></label>
+function reg1(){const m=U.draft;return `<div class="wrap">${stepHead(1,'¡Bienvenido!','Regístrese para conocer a los demás negocios del evento.')}
+  <form id="f1"><label class="f" for="n">Su nombre</label><input type="text" id="n" required value="${esc(m.n)}" autocomplete="name">
+  <label class="f" for="b">Nombre de su negocio</label><input type="text" id="b" required value="${esc(m.b)}">
+  <label class="check"><input type="checkbox" id="priv" required ${m.priv?'checked':''}><span>Acepto el <button type="button" class="lnk" id="aviso">aviso de privacidad</button>. Mi nombre, negocio y WhatsApp se mostrarán a los asistentes del evento.</span></label>
+  <label class="check" style="margin-top:12px"><input type="checkbox" id="promo" ${m.promo?'checked':''}><span>Quiero recibir invitaciones a próximos eventos (opcional).</span></label>
   <button class="btn" type="submit">Siguiente</button></form>
-  <button class="txt" id="demo">Probar con datos de ejemplo</button></div>`}
-function reg2(){const m=S.me;return `<div class="wrap">${stepHead(2,'¿Cómo lo contactan?','Los demás asistentes verán estos datos.')}
-  <form id="f2"><p class="reqnote"><span class="req">*</span> Dato obligatorio</p>
-  <label class="f" for="tel">WhatsApp <span class="req">*</span></label><input type="tel" id="tel" inputmode="numeric" required value="${esc(m.tel)}" autocomplete="tel" placeholder="10 dígitos">
-  <label class="f" for="mail">Correo <span class="req">*</span></label><input type="email" id="mail" required value="${esc(m.mail)}" autocomplete="email">
-  <label class="f">Redes de su negocio <span class="muted" style="font-weight:500">(opcional)</span></label><div class="hint" style="margin:0 0 12px">Toque las que tenga. Es opcional.</div>
-  ${NETS.map(k=>{const val=m.redes[k];return `<button type="button" class="soc ${val?'set':''}" data-net="${k}">${NI[k]}<span><b>${NN[k]}</b><small>${val?esc(disp(k,val))+' · Cambiar':'Agregar'}</small></span><i>${val?'✓':'+'}</i></button>`}).join('')}
+  ${LOCAL?`<button class="txt" id="demo">Modo prueba: llenar con gente de ejemplo</button>`:''}</div>`}
+function reg2(){const m=U.draft;return `<div class="wrap">${stepHead(2,'¿Cómo lo contactan?','Los demás asistentes verán estos datos.')}
+  <form id="f2"><label class="f" for="tel">WhatsApp</label><input type="tel" id="tel" inputmode="numeric" required value="${esc(m.tel)}" autocomplete="tel" placeholder="10 dígitos">
+  <label class="f" for="mail">Correo <span class="muted" style="font-weight:500">(opcional)</span></label><input type="email" id="mail" value="${esc(m.mail)}" autocomplete="email">
+  <label class="f" for="ig">Instagram de su negocio <span class="muted" style="font-weight:500">(opcional)</span></label><input type="text" id="ig" value="${esc(m.redes.ig)}" placeholder="Ej. @minegocio" autocapitalize="off">
+  <label class="f" for="fb">Facebook de su negocio <span class="muted" style="font-weight:500">(opcional)</span></label><input type="text" id="fb" value="${esc(m.redes.fb)}" placeholder="Nombre de la página" autocapitalize="off">
   <button class="btn" type="submit">Siguiente</button></form><button class="txt" data-step="1">Regresar</button></div>`}
-function reg3(){const m=S.me,ch=(k,list)=>list.map(c=>`<button type="button" class="chip ${m[k].includes(c)?'on':''} ${c===OPEN?'open':''}" data-chip="${k}" data-v="${esc(c)}">${esc(c)}</button>`).join('');
-  return `<div class="wrap">${stepHead(3,'Su negocio','Con esto le recomendamos con quién hablar.')}
-  <p class="reqnote"><span class="req">*</span> Dato obligatorio</p>
-  <form id="f3"><label class="f" for="o">¿Qué vende? En pocas palabras <span class="req">*</span></label><input type="text" id="o" required value="${esc(m.o)}" placeholder="Ej. Videos para redes sociales">
-  <label class="f">¿De qué tipo es su negocio? <span class="req">*</span></label><div class="chips">${ch('ot',[...CATS,OTRO])}</div>
-  ${m.ot.includes(OTRO)?`<input type="text" id="otX" class="otro" required aria-label="Tipo de negocio" placeholder="¿Cuál? Escriba el tipo de negocio" value="${esc(m.otX||'')}">`:''}
-  <label class="f">¿Qué busca hoy? <span class="muted" style="font-weight:500">(opcional)</span></label><div class="chips">${ch('st',[OPEN,...CATS,OTRO])}</div>
-  ${m.st.includes(OTRO)?`<input type="text" id="stX" class="otro" required aria-label="Qué busca" placeholder="¿Qué otro? Escriba lo que busca" value="${esc(m.stX||'')}">`:''}
+function reg3(){const m=U.draft,ch=(k,list)=>list.map(c=>`<button type="button" class="chip ${m[k].includes(c)?'on':''} ${c===OPEN?'open':''}" data-chip="${k}" data-v="${esc(c)}">${esc(c)}</button>`).join('');
+  return `<div class="wrap">${stepHead(3,'Su negocio','Con esto le recomendamos con quién platicar.')}
+  <form id="f3"><label class="f" for="o">¿Qué vende? En pocas palabras</label><input type="text" id="o" required value="${esc(m.o)}" placeholder="Ej. Uniformes bordados para empresas">
+  <label class="f">¿De qué tipo es su negocio? Toque uno</label><div class="chips sm">${ch('ot',[...CATS,OTRO])}</div>
+  ${m.ot.includes(OTRO)?`<input type="text" id="otX" class="otro" required aria-label="Tipo de negocio" placeholder="¿Cuál? Escríbalo aquí" value="${esc(m.otX||'')}">`:''}
+  <label class="f">¿Qué busca hoy? <span class="muted" style="font-weight:500">(opcional, puede tocar varios)</span></label><div class="chips sm">${ch('st',[OPEN,...CATS])}</div>
   <button class="btn" type="submit">Entrar al evento</button></form><button class="txt" data-step="2">Regresar</button></div>`}
+function reg4(){return `<div class="wrap"><h1>¡Listo, ${first(U.draft.n)}!</h1><p class="lead">Ya está registrado. Una última pregunta:</p>
+  <div class="card"><h2>¿Trae una oferta para hoy?</h2><p class="vende">Una promoción solo para los de este evento hace que la gente se acerque a usted. Toma un minuto.</p>
+  <button class="btn" data-offer="1">Sí, publicar mi oferta</button><button class="btn gray" data-done="1">Ahora no</button></div></div>`}
 
-const RONDAS=[[['me','pat','moni','ric'],['lau','jorge','fer','gaby','art'],['clau','hec','sil','edu']],[['lau','pat','hec','edu'],['ric','gaby','clau','art','sil'],['me','jorge','fer','moni']]];
-const ronda=()=>S.ronda||0,MESAS_=()=>RONDAS[ronda()];
-const myMesa=r=>RONDAS[r].findIndex(m=>m.includes('me'))+1;
-const mesaBar=()=>`<button class="mybar" data-howmesa="1"><span class="mbi">${I.room}</span><span><small>Su lugar hoy · ver cómo funciona</small><b>Ronda 1: Mesa ${myMesa(0)}</b><b>Ronda 2: Mesa ${myMesa(1)}</b></span><i>›</i></button>`;
-const seg=()=>`<div class="seg" role="tablist"><button class="${S.view!=='sala'?'on':''}" data-view="lista">${I.list}Lista</button><button class="${S.view==='sala'?'on':''}" data-view="sala">${I.room}Sala</button></div>`;
-function sala(){
-  const MESAS=MESAS_();
-  const seats=MESAS.map((m,t)=>`<div class="mesa" data-t="${t}"><span>Mesa ${t+1}</span></div>`+m.map((id,i)=>{
-    if(id==='me')return `<button class="seat me" data-t="${t}" data-i="${i}" data-n="${m.length}" id="meSeat"><span class="sav">Tú</span><small>Usted</small></button>`;
-    const p=byId(id),cls=mutual(id)?'mut':reason(p)?'rec':'';
-    return `<button class="seat ${cls}" data-t="${t}" data-i="${i}" data-n="${m.length}" data-card="${id}" aria-label="${esc(p.b)}"><span class="sav">${ini(p.b)}</span><small>${esc(p.b.split(' ').slice(0,2).join(' '))}</small></button>`}).join('')).join('');
-  return seg()+mesaBar()+`<div class="rsel">${[0,1].map(r=>`<button class="${ronda()===r?'on':''}" data-ronda="${r}">Ronda ${r+1}</button>`).join('')}</div>
-  <p class="lead" style="margin:4px 0 14px">Así se acomoda la gente en la ronda ${ronda()+1}. Toque a una persona para ver su tarjeta.</p>
-  <div class="legend"><span><i class="lg rec"></i>Recomendado</span><span><i class="lg mut"></i>Ya es su contacto</span><span><i class="lg me"></i>Usted</span></div>
-  <div class="room" id="room">${seats}</div>`}
-function layoutRoom(){const room=document.getElementById('room');if(!room)return;const MESAS=MESAS_();
-  const W=room.clientWidth,R=Math.min(84,W*0.24),H=MESAS.length*(2*R+120);room.style.height=H+'px';
-  const xs=[0.32,0.68,0.32].map(f=>Math.min(Math.max(W*f,R+44),W-R-44));
-  room.querySelectorAll('.mesa').forEach(el=>{const t=+el.dataset.t,y=(2*R+120)*t+R+60;el.style.cssText=`left:${xs[t]}px;top:${y}px;width:${R*1.25}px;height:${R*1.25}px`});
-  room.querySelectorAll('.seat').forEach(el=>{const t=+el.dataset.t,i=+el.dataset.i,n=+el.dataset.n,y=(2*R+120)*t+R+60;
-    const a=-Math.PI/2+i*2*Math.PI/n+((i*37+t*11)%9-4)*0.03,r=R+((i*13+t*7)%7-3)*2;
-    el.style.left=xs[t]+Math.cos(a)*r+'px';el.style.top=y+Math.sin(a)*r+'px'})}
-function tabGente(){
-  if(FULL&&S.view==='sala')return sala();
-  const q=S.q.trim().toLowerCase(),g=S.giro||'';
-  const ng=giros().length;
-  const box=`<input type="search" id="q" aria-label="Buscar" placeholder="Buscar un negocio" value="${esc(S.q)}">`+
-    `<button class="filtro ${g?'act':''}" id="giroBtn">${I.filter}<span class="grow">Giro: <b>${g?esc(g):'Todos'}</b></span><small>${g?'Cambiar':ng+' giros en el evento'}</small></button>`;
-  if(q||g){const r=P.filter(p=>(!g||p.ot.includes(g))&&(!q||(p.n+p.b+p.o+p.ot.join(' ')).toLowerCase().includes(q)));
-    return (FULL?seg():'')+box+`<h2 class="sec">${g?esc(g)+' · ':''}${r.length} negocio${r.length===1?'':'s'}</h2>`+(r.map(p=>person(p,{why:1})).join('')||'<div class="empty">No encontramos negocios con ese filtro.</div>')+
-      (g?`<button class="btn line" data-giro="">Ver todos los giros</button>`:'')}
-  const rec=P.filter(p=>reason(p)),rest=P.filter(p=>!reason(p));
-  return (FULL?seg()+mesaBar():'')+box+(rec.length?`<h2 class="sec">Recomendados para usted</h2>`+rec.map(p=>person(p,{why:1})).join(''):'')+
-    `<h2 class="sec">${rec.length?'Más negocios':'Todos los negocios'}</h2>`+rest.map(p=>person(p)).join('')}
-
-function giros(){const c={};P.forEach(p=>p.ot.forEach(o=>c[o]=(c[o]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
-function showGiros(){open(`<h2>Giros en el evento</h2><p class="lead">Toque un giro para ver solo esos negocios.</p>
-  <button class="giro ${!S.giro?'on':''}" data-giro="">Todos los giros<span>${P.length}</span></button>`+
-  giros().map(([gname,n])=>`<button class="giro ${S.giro===gname?'on':''}" data-giro="${esc(gname)}">${esc(gname)}<span>${n}</span></button>`).join(''))}
-function tabCont(){
-  const mut=S.mine.filter(id=>S.theirs.includes(id)).map(byId),them=P.filter(p=>S.theirs.includes(p.id)&&!S.mine.includes(p.id)),wait=P.filter(p=>S.mine.includes(p.id)&&!S.theirs.includes(p.id));
-  return `<h1>Mis contactos</h1><p class="lead">Hable primero con el número 1.</p>`+
-  (mut.length?mut.map((p,i)=>person(p,{num:i+1,contact:1})).join(''):'<div class="empty">Cuando a usted y a otro negocio se interesen mutuamente, aparecerá aquí con su WhatsApp.</div>')+
-  (them.length?`<h2 class="sec">Quieren conocerlo</h2>`+them.map(p=>person(p)).join(''):'')+
-  (wait.length?`<h2 class="sec">Usted les dio "Me interesa"</h2>`+wait.map(p=>person(p,{contact:1})).join(''):'')}
-
-function tabOfer(){
-  const mia=S.offers.some(o=>o.by==='me');
-  return `<h1>Ofertas</h1><p class="lead">Solo para asistentes de este evento.</p><button class="btn" id="newOffer" style="margin:0 0 22px">+ ${mia?'Armar otra oferta':'Armar mi oferta'}</button>`+
-  S.offers.map((o,i)=>{const p=o.by==='me'?{b:S.me.b}:byId(o.by);return `<div class="card offer"><div class="who">${esc(p.b)}</div><h3>${esc(o.t)}</h3><p style="margin:0">${esc(o.d)}</p>
-  ${o.by==='me'?'<p class="note">Esta es su oferta.</p>':`<button class="btn coral" data-offer="${i}">Me interesa esta oferta</button>`}</div>`}).join('')+
-  ''}
-
-function tabDeal(){
-  return `<h1>Logros del evento</h1><p class="lead">Ventas, citas y alianzas de hoy.</p>
-  <div class="card" style="display:flex;align-items:center;gap:18px"><div class="big">${S.deals.length}</div><div style="font-size:20px"><b>negocios cerrados</b><br><span class="who">confirmados por los dos negocios</span></div></div>`+
-  S.deals.slice().sort((a,b)=>b.ts-a.ts).map(d=>`<div class="feed"><div class="kind">${KIND[d.k]}</div><h3>${esc(d.a)} y ${esc(d.b)}</h3><div class="t">${ago(d.ts)}</div></div>`).join('')}
-
-function tabEven(){
-  const tbd=t=>`<span class="tbd">${t}</span>`;
-  return `<h1>Próximos eventos</h1><p class="lead">Mano a Mano se repite cada 15 días, con talleres nuevos en cada edición.</p>`+
-  EVENTOS.map(ev=>{const reg=ev.actual||(S.regs||[]).includes(ev.id);
-    return `<div class="ev ${ev.actual?'now':''}"><div class="kick">${ev.actual?'Este evento':'Próximo'}</div><h3>Mano a Mano · ${ev.ed}</h3>
-    <div class="row">${I.even}<div><small>Fecha</small>${ev.fecha?`<b>${esc(ev.fecha)}</b>`:tbd('Por confirmar')}${ev.fechaNota?`<div class="who" style="margin-top:4px">Opciones: ${esc(ev.fechaNota)}</div>`:''}</div></div>
-    <div class="row">${I.clock}<div><small>Hora</small>${ev.hora?`<b>${esc(ev.hora)}</b>`:tbd('Por confirmar')}</div></div>
-    <div class="row">${I.pin}<div><small>Lugar</small>${ev.lugar?`<b>${esc(ev.lugar)}</b>`:tbd('Por confirmar')}</div></div>
-    <div class="row">${I.mic}<div><small>Talleres</small>${ev.talleres.length?`<ul>${ev.talleres.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:tbd('Temas por decidir')}</div></div>
-    ${ev.actual?`<button class="btn on" disabled>Ya está registrado ✓</button>`:reg?`<button class="btn on" data-unreg="${ev.id}">Lugar apartado ✓</button><p class="note">Le avisaremos por WhatsApp cuando se confirmen los detalles.</p>`:`<button class="btn" data-reg="${ev.id}">Apartar mi lugar</button>`}
-    </div>`}).join('')}
+// ---------------------------------------------------------------- pestañas
+function personCard(p){const q=L.waiting(R,p.id),mine=L.entry(R,p.id,ME),r=L.reason(R,ME,p.id),off=(R.ofertas||{})[p.id];
+  const st=mine?(mine.e==='espera'?`Está formado · lugar ${L.pos(R,p.id,ME)}`:mine.e==='llamado'?'¡Es su turno!':'Platicando'):'';
+  return `<div class="card"><div class="head" data-card="${p.id}"><div class="av">${ini(p.b)}</div><div><h3>${esc(p.b)}</h3><div class="who">${esc(p.n)}</div></div></div>
+   <p class="vende">${esc(p.o)}</p>
+   <div class="tags">${r?`<span class="tag b">${r}</span>`:''}${off?`<span class="tag o">Tiene oferta</span>`:''}${q?`<span class="tag">${q} en fila</span>`:''}${p.pausa?`<span class="tag">En pausa</span>`:''}</div>
+   ${mine?`<button class="btn on" data-tab="fila">${st}</button>`:`<button class="btn" data-join="${p.id}">Formarme para platicar</button>`}</div>`}
+function tabGente(){const all=L.people(R).filter(p=>p.id!==ME),q=U.q.trim().toLowerCase();
+  let list=all.filter(p=>!q||[p.n,p.b,p.o,...(p.ot||[]),p.otX].join(' ').toLowerCase().includes(q));
+  if(U.giro)list=list.filter(p=>(p.ot||[]).includes(U.giro)||p.otX===U.giro);
+  const rec=list.filter(p=>L.reason(R,ME,p.id)),rest=list.filter(p=>!L.reason(R,ME,p.id)).sort((a,b)=>String(a.b).localeCompare(b.b));
+  return `${banners()}<h1>Personas</h1><p class="lead">${all.length} negocios en el evento. Fórmese con quien quiera platicar: le avisamos cuando sea su turno.</p>
+  <input type="search" id="q" placeholder="Buscar por nombre o giro" value="${esc(U.q)}" aria-label="Buscar">
+  <button class="filtro ${U.giro?'act':''}" id="giros"><span class="grow">${U.giro?esc(U.giro):'Ver por giro'}</span><small>${U.giro?'Quitar':'›'}</small></button>
+  ${rec.length?`<h2 class="sec">Recomendados para usted</h2>${rec.map(personCard).join('')}`:''}
+  ${rest.length?`<h2 class="sec">${rec.length?'Todos los demás':'Todos'}</h2>${rest.map(personCard).join('')}`:''}
+  ${!list.length?`<div class="empty">${all.length?'No encontramos a nadie con esa búsqueda.':'Todavía no llega nadie más. En cuanto se registren, aparecerán aquí.'}</div>`:''}`}
+function banners(){let h='';
+  L.myQueues(R,ME).filter(q=>q.e==='llamado').forEach(q=>{const p=L.per(R,q.owner);if(p)h+=`<button class="banner go" data-turn="${q.owner}"><span class="bi">!</span><span><b>¡Es su turno con ${esc(p.n)}!</b>${p.donde?esc(p.donde):'Búsquelo por su gafete'} · Toque aquí</span></button>`});
+  const act=L.ownerActive(R,ME)[0];if(act){const p=L.per(R,act.u);if(p)h+=`<button class="banner" data-tab="fila"><span class="bi">→</span><span><b>${act.e==='platica'?'Está platicando con':'Llamó a'} ${esc(p.n)}</b>Toque aquí cuando ${act.e==='platica'?'terminen':'llegue'}</span></button>`}
+  return h}
+function tabFila(){const m=me(),Q=L.queue(R,ME),act=Q.act[0],mine=L.myQueues(R,ME);
+  let h=`${banners()}<h1>Mi fila</h1><p class="lead">Aquí ve quién quiere platicar con usted y con quién está formado.</p>
+  <div class="sw"><span><b>¿Dónde está ahora?</b><small>Así lo encuentran cuando lo llaman</small></span></div>
+  <div class="chips sm" style="margin:-4px 0 18px">${DONDE.map(d=>`<button class="chip ${m.donde===d?'on':''}" data-where="${esc(d)}">${d}</button>`).join('')}</div>
+  <h2 class="sec" style="margin-top:6px">Quieren platicar con usted${Q.wait.length?` (${Q.wait.length})`:''}</h2>`;
+  if(act){const p=L.per(R,act.u);h+=`<div class="now"><div class="kick">${act.e==='platica'?'Platicando ahora':'Llamó a'}</div><h3>${esc(p.n)} · ${esc(p.b)}</h3>
+    <div class="who">${MOT[act.m]||''}${act.e==='llamado'?` · ${act.ok?'<b style="color:var(--wa)">Viene en camino</b>':'Esperando que responda'} · ${ago(act.tc)}`:''}</div>
+    ${act.e==='llamado'?`<div class="row2"><button class="btn green sm" data-arrived="${act.u}">Ya llegó</button><button class="btn red sm" data-noshow="${act.u}">No llegó</button></div>`
+    :`<button class="btn sm" data-finish="${act.u}">Terminamos de platicar</button>`}</div>`}
+  else if(Q.wait.length){const nx=L.nextCallable(R,ME);
+    h+=`<button class="btn" data-next="1" ${m.pausa?'disabled style="opacity:.5"':''}>Llamar al siguiente</button>
+    <p class="note">${!AG.free()&&!m.pausa?`Ahora es ${esc(AG.now()[2])}. Lo ideal es llamar en el próximo tiempo libre${AG.nextFree()?' ('+ampm(AG.nextFree()[0])+')':''}. `:''}${m.pausa?'Su fila está en pausa. Actívela para llamar.':nx?`Sigue: ${esc(L.per(R,nx.u).n)}. Toque cuando esté libre para platicar.`:'Quienes esperan están platicando con alguien más; intente en un momento.'}</p>`}
+  if(Q.wait.length)h+=`<div class="card" style="margin-top:14px">${Q.wait.map((x,i)=>{const p=L.per(R,x.u),busy=L.busy(R,x.u);
+     return `<div class="qrow"><span class="qn">${i+1}</span><span class="grow"><b>${esc(p.n)}</b><small>${esc(p.b)} · ${MOT[x.m]||''}${L.mutual(R,ME,x.u)?' · <span style="color:var(--blue);font-weight:600">A usted también le interesa</span>':''}${busy?' · Ocupado':''}</small></span>${!act&&!busy&&!m.pausa?`<button class="mini" data-call="${x.u}">Llamar</button>`:''}</div>`}).join('')}</div>`;
+  else if(!act)h+=`<div class="empty">Cuando alguien quiera platicar con usted, aparecerá aquí. Usted toca <b>"Llamar al siguiente"</b> cuando esté libre y le avisamos a esa persona.</div>`;
+  h+=`<div class="sw" style="margin-top:16px"><span><b>Recibir pláticas</b><small>${m.pausa?'En pausa: nadie lo verá disponible':'La gente puede formarse con usted'}</small></span><button class="tog ${m.pausa?'off':''}" data-pause="${m.pausa?0:1}">${m.pausa?'En pausa':'Activo'}</button></div>`;
+  h+=`<h2 class="sec">Usted está formado con${mine.length?` (${mine.length} de ${CFG.maxFilas})`:''}</h2>`;
+  h+=mine.length?mine.map(q=>{const p=L.per(R,q.owner);if(!p)return'';const pos=L.pos(R,q.owner,ME);
+    return `<div class="card"><div class="head" data-card="${q.owner}"><div class="av">${ini(p.b)}</div><div><h3>${esc(p.n)}</h3><div class="who">${esc(p.b)}</div></div></div>
+     ${q.e==='llamado'?`<button class="btn green" data-turn="${q.owner}">¡Es su turno! Ver dónde está</button>`:q.e==='platica'?`<p class="vende"><b>Platicando ahora</b></p>`:
+     `<div class="tags"><span class="tag b">Lugar ${pos}</span><span class="tag">${waitText(pos)}</span>${p.pausa?'<span class="tag">En pausa</span>':L.busy(R,q.owner)?'<span class="tag">Está platicando</span>':''}</div>
+      <button class="txt" data-leave="${q.owner}">Salir de esta fila</button>`}</div>`}).join(''):`<div class="empty">No está formado con nadie. En <b>Personas</b> toque "Formarme para platicar".</div>`;
+  h+=`<button class="btn red" data-bye="1" style="margin-top:28px">Me voy del evento</button><p class="note">Le sacamos de sus filas y avisamos a quienes esperaban por usted. Sus contactos se quedan.</p>`;
+  return h}
+function offerCard(id,o,own){const p=L.per(R,id);if(!p)return'';const mine=L.entry(R,id,ME);
+  return `<div class="ocard"><div class="by">${esc(p.b)} · ${esc(p.n)}</div><h3>${esc(o.q)}</h3><span class="ben">${esc(benefit(o))}</span><div class="until">${HASTA[o.hasta]||''}</div>
+   ${own?`<div class="row2"><button class="btn gray sm" data-offer="1">Cambiar</button><button class="btn red sm" data-deloffer="1">Quitar</button></div>`:
+   mine?`<button class="btn on" data-tab="fila">Está formado · lugar ${L.pos(R,id,ME)||'—'}</button>`:`<button class="btn" data-join="${id}" data-m="comprar">Me interesa: formarme</button>`}</div>`}
+function tabOfer(){const O=R.ofertas||{},mine=O[ME],others=Object.entries(O).filter(([id])=>id!==ME&&L.per(R,id)).sort((a,b)=>b[1].ts-a[1].ts);
+  return `${banners()}<h1>Ofertas</h1><p class="lead">Promociones solo para los asistentes de hoy.</p>
+  ${mine?`<h2 class="sec" style="margin-top:0">Su oferta</h2>${offerCard(ME,mine,true)}`:`<button class="addoffer" data-offer="1"><b>+ Publicar mi oferta</b><span>Una promoción para los de hoy. Son 3 preguntas y toma un minuto.</span></button>`}
+  <h2 class="sec">Ofertas de los demás${others.length?` (${others.length})`:''}</h2>
+  ${others.length?others.map(([id,o])=>offerCard(id,o)).join(''):`<div class="empty">Todavía nadie publica su oferta. ¡Sea el primero!</div>`}`}
+function contactCard(u,extra){const p=L.per(R,u);if(!p)return'';const m=me();
+  return `<div class="card"><div class="head" data-card="${u}"><div class="av">${ini(p.b)}</div><div><h3>${esc(p.n)}</h3><div class="who">${esc(p.b)}</div></div></div>${extra||''}
+   <a class="btn wa" href="${telLink(p.tel,`Hola ${String(p.n).split(' ')[0]}, soy ${m.n} de ${m.b}. Nos conocimos en ${CFG.nombre}.`)}" target="_blank" rel="noopener">${IC.wa}Escribir por WhatsApp</a>
+   <button class="txt more" data-deal="${u}">¿Cerraron un negocio? Anótelo aquí</button></div>`}
+function tabCont(){const C=L.contacts(R,ME),S2=L.savedMe(R,ME).filter(u=>!C.includes(u));
+  return `${banners()}<h1>Mis contactos</h1><p class="lead">Las personas con quienes platicó o que guardó. Escríbales por WhatsApp.</p>
+  ${C.length?C.map(u=>contactCard(u)).join(''):`<div class="empty">Aquí aparecerán las personas con quienes platique o que guarde.</div>`}
+  ${S2.length?`<h2 class="sec">Guardaron su contacto (${S2.length})</h2><p class="lead" style="margin-top:-6px">Estas personas se interesaron en usted. Buena idea escribirles.</p>${S2.map(u=>contactCard(u)).join('')}`:''}`}
 
 function render(){
-  if(S.step<4){app.innerHTML=[reg1,reg2,reg3][S.step-1]();return}
-  const cnt=P.filter(p=>S.theirs.includes(p.id)&&!S.mine.includes(p.id)).length;
-  const unread=S.notes.length-S.seen;
-  if(!FULL&&(S.tab==='ofer'||S.tab==='deal'))S.tab='gente';
-  const T={gente:tabGente,cont:tabCont,ofer:tabOfer,deal:tabDeal,even:tabEven}[S.tab]||tabGente;
-  const TABS=FULL?[['gente','Personas'],['cont','Mis contactos'],['ofer','Ofertas'],['deal','Logros'],['even','Eventos']]:[['gente','Personas'],['cont','Mis contactos'],['even','Eventos']];
-  app.innerHTML=`<header class="top"><div class="brand">Mano a Mano<small>16 de diciembre · Workbliss</small></div>
-    <button class="pill" id="bell" aria-label="Avisos">${I.bell}Avisos${unread>0?`<span class="dot">${unread}</span>`:''}</button>
-    <button class="pill" id="meBtn">Mi tarjeta</button></header>
+  if(!DB){app.innerHTML=`<div class="wrap"><h1>Cargando…</h1><p class="lead">Conectando con el evento.</p></div>`;return}
+  if(location.hash==='#pantalla')return renderTV();
+  if(location.hash==='#admin')return renderAdmin();
+  if(!me()||U.step<5){app.innerHTML=[reg1,reg2,reg3,reg4][Math.min(Math.max(U.step,1),4)-1]();return}
+  const T={gente:tabGente,fila:tabFila,ofer:tabOfer,cont:tabCont}[U.tab]||tabGente;
+  const nFila=L.waiting(R,ME)+L.myQueues(R,ME).filter(q=>q.e==='llamado').length;
+  const unread=Math.max(0,U.notes.length-U.seen);
+  const TABS=[['gente','Personas'],['fila','Mi fila'],['ofer','Ofertas'],['cont','Contactos']];
+  const y=window.scrollY,qf=document.activeElement&&document.activeElement.id==='q';
+  app.innerHTML=`<header class="top"><div class="brand">${CFG.nombre}<small>${CFG.fechaCorta}</small></div>
+   <span class="net ${ONLINE?'':'off'}" id="net">${LOCAL?'Prueba':ONLINE?'En vivo':'Sin internet'}</span>
+   <button class="pill" id="bell" aria-label="Avisos">Avisos${unread?`<span class="dot">${unread}</span>`:''}</button>
+   <button class="pill" id="meBtn">Yo</button></header>
   <div class="wrap">${T()}</div>
-  <nav class="tabs ${TABS.length>4?'t5':''}" style="grid-template-columns:repeat(${TABS.length},1fr)">${TABS.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}">${I[k]}${l}${k==='cont'&&cnt?`<span class="dot">${cnt}</span>`:''}</button>`).join('')}</nav>`;
-  layoutRoom();
+  <nav class="tabs">${TABS.map(([k,l])=>`<button class="tab ${U.tab===k?'on':''}" data-tab="${k}">${IC[k]}${l}${k==='fila'&&nFila?`<span class="dot">${nFila}</span>`:''}</button>`).join('')}</nav>`;
+  window.scrollTo(0,y);if(qf){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
-window.addEventListener('resize',layoutRoom);
-window.addEventListener('hashchange',()=>{FULL=location.hash!=='#sencilla';render()});
+function paintNet(){const n=document.getElementById('net');if(n&&!LOCAL){n.textContent=ONLINE?'En vivo':'Sin internet';n.className='net '+(ONLINE?'':'off')}}
 
+// ---------------------------------------------------------------- hojas (ventanas)
+function open(html,data){sheet.innerHTML=html;sheet.dataset.turn=data||'';veil.hidden=false;sheet.scrollTop=0}
+function close(){veil.hidden=true;sheet.dataset.turn=''}
+const closeBtn='<button class="btn gray" data-close>Cerrar</button>';
+function showCard(id){const p=L.per(R,id);if(!p)return;const off=(R.ofertas||{})[id],mine=L.entry(R,id,ME),saved=!!(((R.guardados||{})[ME]||{})[id]);
+  const soc=NETS.filter(k=>p.redes&&p.redes[k]).map(k=>`<a class="socl" href="${nurl(k,p.redes[k])}" target="_blank" rel="noopener">${NN[k]}</a>`).join('');
+  open(`<div class="bizcard"><h2>${esc(p.b)}</h2><div class="who">${esc(p.n)}</div><p><b>Vende:</b> ${esc(p.o)}</p>${(p.st||[]).length?`<p><b>Busca:</b> ${esc(p.st.join(', '))}</p>`:''}${p.donde?`<p><b>Ahora está en:</b> ${esc(p.donde)}</p>`:''}${soc?`<div class="socrow">${soc}</div>`:''}</div>
+   ${off?`<div class="ocard" style="margin-top:14px"><div class="by">Su oferta de hoy</div><h3>${esc(off.q)}</h3><span class="ben">${esc(benefit(off))}</span><div class="until">${HASTA[off.hasta]||''}</div></div>`:''}
+   ${id===ME?'':mine?`<button class="btn on" data-tab="fila" data-close>Está formado · ver en Mi fila</button>`:`<button class="btn" data-join="${id}">Formarme para platicar</button>`}
+   ${id===ME?'':`<div class="row2"><a class="btn green sm" href="${telLink(p.tel)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a><button class="btn gray sm" data-save="${id}" data-on="${saved?0:1}">${saved?'Guardado ✓':'Guardar contacto'}</button></div>`}
+   ${closeBtn}`)}
+function askMotive(id,m){const p=L.per(R,id);if(m)return doJoin(id,m);
+  open(`<h2>¿Para qué quiere platicar con ${first(p.n)}?</h2><p class="lead">Así ${first(p.n)} sabe a qué va. Toque una opción.</p>
+   ${Object.entries(MOT_ME).map(([k,l])=>`<button class="opt" data-motive="${k}" data-id="${id}"><i>${k==='comprar'?'$':k==='vender'?'↗':'+'}</i><span>${l}</span></button>`).join('')}${closeBtn}`)}
+async function doJoin(id,m){const res=A.join(R,ME,id,m);if(!res.ok){if(res.full){close();U.tab='fila';saveU();render()}if(res.lleno)return showFull(id);toast(res.msg);return}
+  const after={...R,filas:{...(R.filas||{}),[id]:{...((R.filas||{})[id]||{}),[ME]:res.map[`filas/${id}/${ME}`]}}};
+  if(await run(res)){const pos=L.pos(after,id,ME)||1,p=L.per(R,id);
+   open(`<div class="turn"><div class="bell" style="animation:none;background:var(--blue)">✓</div><h2>¡Ya está formado!</h2><p class="lead">Va en el <b>lugar ${pos}</b> con ${esc(p.n)}. ${waitText(pos)}.</p>
+   <p class="vende">Le avisamos con sonido cuando sea su turno. Mientras, puede seguir platicando con otras personas.</p><button class="btn" data-close>Entendido</button></div>`)}}
+function showFull(id){const p=L.per(R,id),sim=A.similar(R,ME,id),saved=!!(((R.guardados||{})[ME]||{})[id]);
+  open(`<h2>La fila de ${first(p.n)} está llena</h2><p class="lead">Ya hay ${CFG.topeFila} personas esperando. Guarde su contacto para escribirle después${sim.length?', o fórmese con un negocio parecido':''}.</p>
+   <button class="btn ${saved?'on':''}" data-save="${id}" data-on="${saved?0:1}">${saved?'Contacto guardado ✓':'Guardar su contacto'}</button>
+   ${sim.length?`<h2 class="sec">Negocios parecidos</h2>${sim.map(x=>`<div class="qrow"><span class="grow"><b>${esc(x.b)}</b><small>${esc(x.o)} · ${L.waiting(R,x.id)} en fila</small></span><button class="mini" data-join="${x.id}">Formarme</button></div>`).join('')}`:''}${closeBtn}`)}
+function showTurn(owner){const p=L.per(R,owner);if(!p)return;const q=L.entry(R,owner,ME);if(!q||q.e!=='llamado')return;
+  open(`<div class="turn"><div class="bell">!</div><h2>¡Es su turno!</h2><p class="lead" style="margin-bottom:0"><b>${esc(p.n)}</b> de ${esc(p.b)} le está esperando.</p>
+   <div class="where2">${p.donde?esc(p.donde):'Búsquelo por su gafete'}</div>
+   ${q.ok?`<p class="vende" style="color:var(--wa);font-weight:600">Ya le avisó que va en camino.</p>`:`<button class="btn green" data-coming="${owner}">Voy para allá</button>`}
+   <button class="btn gray" data-later="${owner}">Ahora no puedo (me vuelvo a formar)</button></div>`,owner)}
+// ---- asistente de oferta: 3 preguntas
+let OW={};
+function showOffer(){const o=(R.ofertas||{})[ME];OW=o?{...o,step:1}:{step:1,q:'',tipo:'',v:'',hasta:''};offerStep()}
+function offerStep(){const s=OW.step,head=`<div class="steps">Pregunta ${s} de 3</div><div class="bar">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
+  if(s===1){const m=me();return open(`${head}<h2>¿Qué ofrece?</h2><p class="lead">Escríbalo como se lo diría a un cliente.</p>
+   <input type="text" id="ow-q" value="${esc(OW.q)}" placeholder="Ej. ${esc(m.o||'Desayunos para empresas')}">
+   ${m.o&&!OW.q?`<button class="chip" style="margin-top:12px" data-owfill="${esc(m.o)}">Usar: ${esc(m.o)}</button>`:''}
+   <button class="btn" data-ownext="1">Siguiente</button>${closeBtn}`)}
+  if(s===2){const T=[['desc','%','Un descuento','Ej. 15% menos'],['regalo','🎁','Un regalo','Ej. envío gratis'],['precio','$','Un precio especial','Ej. $999'],['otro','…','Otra cosa','Escríbala usted']];
+   let extra='';
+   if(OW.tipo==='desc')extra=`<label class="f">¿Cuánto descuento?</label><div class="chips">${[10,15,20,25,30].map(n=>`<button class="chip ${String(OW.v)===String(n)?'on':''}" data-owv="${n}">${n}%</button>`).join('')}</div><input type="text" inputmode="numeric" id="ow-v" style="margin-top:12px" placeholder="Otro porcentaje" value="${esc(OW.v)}">`;
+   if(OW.tipo==='regalo')extra=`<label class="f" for="ow-v">¿Qué regala?</label><input type="text" id="ow-v" value="${esc(OW.v)}" placeholder="Ej. Envío gratis">`;
+   if(OW.tipo==='precio')extra=`<label class="f" for="ow-v">¿Cuál es el precio especial?</label><input type="text" id="ow-v" inputmode="decimal" value="${esc(OW.v)}" placeholder="Ej. $999">`;
+   if(OW.tipo==='otro')extra=`<label class="f" for="ow-v">¿Qué gana quien le compre?</label><input type="text" id="ow-v" value="${esc(OW.v)}" placeholder="Ej. 2 meses al precio de 1">`;
+   return open(`${head}<h2>¿Qué gana quien le compre hoy?</h2><p class="lead">Toque una opción.</p>
+   ${T.map(([k,i,l,sm])=>`<button class="opt ${OW.tipo===k?'on':''}" data-owt="${k}"><i>${i}</i><span>${l}<small>${sm}</small></span></button>`).join('')}${extra}
+   ${OW.tipo?`<button class="btn" data-ownext="2">Siguiente</button>`:''}<button class="txt" data-owback="1">Regresar</button>`)}
+  if(s===3){const prev=OW.hasta?`<h2 class="sec">Así la verán los demás</h2><div class="ocard"><div class="by">${esc(me().b)} · ${esc(me().n)}</div><h3>${esc(OW.q)}</h3><span class="ben">${esc(benefit(OW))}</span><div class="until">${HASTA[OW.hasta]}</div></div><button class="btn" data-owpub="1">Publicar oferta</button>`:'';
+   return open(`${head}<h2>¿Hasta cuándo vale?</h2><p class="lead">Toque una opción.</p>${Object.entries(HASTA).map(([k,l])=>`<button class="opt ${OW.hasta===k?'on':''}" data-owh="${k}"><span>${l}</span></button>`).join('')}${prev}<button class="txt" data-owback="1">Regresar</button>`)}
+}
+function readOW(){const q=document.getElementById('ow-q'),v=document.getElementById('ow-v');if(q)OW.q=q.value.trim();if(v&&v.value.trim())OW.v=v.value.trim()}
+function showMe(){const m=me();open(`<div class="bizcard"><h2>${esc(m.b)}</h2><div class="who">${esc(m.n)}</div><p><b>Vende:</b> ${esc(m.o)}</p><p><b>WhatsApp:</b> ${esc(m.tel)}</p></div>
+  <button class="btn gray" data-edit="1">Cambiar mis datos</button>${m.seFue?'':'<button class="btn red" data-bye="1" data-close>Me voy del evento</button>'}
+  <h2 class="sec">Próximos eventos</h2>${EVENTOS.map(e=>`<div class="card"><div class="who">${e.ed}</div><h3>${esc(e.fecha)}</h3><p class="vende">${esc(e.lugar)}</p><p class="note">Talleres: ${e.talleres.length?esc(e.talleres.join(' · ')):'por decidir'}</p></div>`).join('')}${closeBtn}`)}
+function showNotes(){U.seen=U.notes.length;saveU();render();
+  open(`<h2>Avisos</h2>${U.notes.length?U.notes.map(n=>`<div class="feed"><p>${esc(n.t)}</p><div class="t">${ago(n.ts)}</div></div>`).join(''):'<div class="empty">Aquí verá cuando alguien se forme con usted o cuando sea su turno.</div>'}${closeBtn}`)}
+function showDeal(u,after){const p=L.per(R,u),nx=after?L.nextCallable(R,ME):null;open(`<h2>¿Qué lograron con ${first(p.n)}?</h2><p class="lead">${after?'Ya quedó en sus contactos. ':''}Si cerraron algo, se anota en el tablero de tratos.</p>
+  ${['Venta','Cita','Alianza'].map(k=>`<button class="opt" data-dealk="${k}" data-id="${u}"><span>${k==='Venta'?'Hicimos una venta':k==='Cita'?'Agendamos una cita':'Hicimos una alianza'}</span></button>`).join('')}
+  ${nx?`<button class="btn" data-next="1" data-close>Todavía no. Llamar al siguiente: ${first(L.per(R,nx.u).n)}</button>`:''}${closeBtn}`)}
+function showGiros(){const c={};L.people(R).forEach(p=>(p.ot||[]).forEach(o=>{if(o!==OTRO)c[o]=(c[o]||0)+1}));
+  open(`<h2>Ver por giro</h2>${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([g,n])=>`<button class="giro ${U.giro===g?'on':''}" data-giro="${esc(g)}">${esc(g)}<span>${n}</span></button>`).join('')}${closeBtn}`)}
 function showAviso(){open(`<div class="aviso"><h2>Aviso de privacidad</h2>
-  <p>P.A.E., Plataforma de Asistencia a Emprendedores, con domicilio en <span class="ph">[DOMICILIO POR COMPLETAR]</span>, Puebla, es responsable del uso de sus datos personales en el evento Mano a Mano.</p>
-  <h3>Qué datos usamos</h3><p>Su nombre, el nombre de su negocio, WhatsApp, correo, las redes de su negocio, a qué se dedica y qué busca. No le pedimos datos sensibles.</p>
-  <h3>Para qué los usamos</h3><ul><li>Registrarle en el evento.</li><li>Mostrar su tarjeta (nombre, negocio, WhatsApp y redes) a los demás asistentes para que puedan contactarle.</li><li>Recomendarle con qué negocios hablar.</li><li>Enviarle por WhatsApp avisos del evento y el directorio de asistentes.</li></ul>
-  <p>Solo si usted lo marca, también los usamos para invitarle a próximos eventos. Puede pedir que dejemos de hacerlo en cualquier momento.</p>
-  <h3>Con quién se comparten</h3><p>Solo con los asistentes de este evento, a través de su tarjeta. No vendemos sus datos.</p>
-  <h3>Sus derechos</h3><p>Puede pedir ver, corregir o borrar sus datos, u oponerse a su uso, escribiendo por WhatsApp al 222 580 4439 o al correo <span class="ph">[CORREO POR COMPLETAR]</span>.</p>
-  <h3>Cambios</h3><p>Si este aviso cambia, lo publicaremos en este mismo enlace.</p>
-  <p style="margin-top:14px">Última actualización: 1 de diciembre de 2026.</p></div>`)}
-function open(html){sheet.innerHTML=html+'<button class="btn line" data-close>Cerrar</button>';veil.hidden=false;sheet.scrollTop=0}
-function close(){veil.hidden=true}
-function showCard(id){const p=byId(id),on=S.mine.includes(id);
-  open(`<div class="bizcard"><h2>${esc(p.b)}</h2><div class="who">${esc(p.n)}</div>
-  <p><b>Vende:</b> ${esc(p.o)}</p><p><b>Busca:</b> ${esc(p.s)}</p>${socRow(p.redes,true)}</div>
-  <button class="btn ${on?'on':'coral'}" data-int="${id}">${on?'Le interesa ✓':'Me interesa'}</button>
-  <button class="btn wa" data-wa="${id}">${I.wa}Escribir por WhatsApp</button>`)}
-function askWhen(id,extra){const p=byId(id);
-  open(`<h2>¿Cuándo quiere platicar con ${first(p.n)}?</h2><p class="lead">Le dejamos el mensaje escrito.</p>`+
-  Object.entries(WHEN).map(([k,[l]])=>`<button class="btn line" data-when="${k}" data-who="${id}" data-extra="${esc(extra||'')}">${l}</button>`).join(''))}
-function showMsg(id,k,extra){const p=byId(id);
-  open(`<h2>Su mensaje para ${first(p.n)}</h2>
-  <div class="msg">Hola ${first(p.n)}, soy ${esc(S.me.n)} de ${esc(S.me.b)}. Nos conocimos en Mano a Mano${extra?` y me interesa su oferta: ${esc(extra)}`:''}. ${WHEN[k][1]}</div>
-  <button class="btn wa" id="send">${I.wa}Abrir WhatsApp</button>
-  <p class="note">En el prototipo no se envía nada. En la versión real este botón abre WhatsApp con el mensaje listo.</p>`)}
-function showDeal(id){const p=byId(id);
-  open(`<h2>¿Qué lograron con ${first(p.n)}?</h2><p class="lead">Aparecerá en Logros cuando ${first(p.n)} lo confirme.</p>`+
-  Object.entries(KIND).map(([k,l])=>`<button class="btn line" data-k="${k}" data-who="${id}">${l}</button>`).join(''))}
-function showNet(k){['tel','mail'].forEach(id=>{const el=document.getElementById(id);if(el)S.me[id]=el.value});save();
-  open(`<h2>${NI[k]} Su ${NN[k]}</h2><p class="lead">${NH[k]}</p>
-  <div class="where"><div class="wtop"><span class="wav"></span><span class="hl">${k==='tt'?'@':''}sunegocio</span></div><div class="wlines"><i></i><i></i></div><p>${NW[k]}</p></div>
-  <form id="fn"><label class="f" for="nv">Nombre o enlace</label><input type="text" id="nv" value="${esc(S.me.redes[k])}" placeholder="sunegocio" autocapitalize="off" autocorrect="off" spellcheck="false"><input type="hidden" id="nk" value="${k}">
-  <button class="btn" type="submit">Guardar</button></form>${S.me.redes[k]?`<button class="txt more" data-unnet="${k}">Quitar ${NN[k]}</button>`:''}`)}
-function showMesa(){
-  open(`<h2>Así funciona su mesa</h2><p class="lead">Cada ronda dura 20 minutos. Cuando suene la campana, pase a la mesa que dice su gafete.</p>
-  <div class="mq"><span>1</span><div><b>Espere su turno</b>Vamos en el sentido del reloj. Cada quien tiene 2 minutos.</div></div>
-  <div class="mq"><span>2</span><div><b>Responda 3 preguntas</b>"Soy ___ de ___."<br>"Le vendo a ___."<br>"Este mes necesito ___."</div></div>
-  <div class="mq"><span>3</span><div><b>Ayude a los demás</b>Después de cada turno diga "Yo te puedo ayudar con…" o "Conozco a alguien que…".</div></div>
-  <div class="mq"><span>4</span><div><b>Al final, elija</b>Toque "Me interesa" en los negocios con los que quiera seguir platicando.</div></div>
-  <p class="note">Su lugar: Ronda 1, Mesa ${myMesa(0)} · Ronda 2, Mesa ${myMesa(1)}.</p>`)}
-function showMe(){const m=S.me;
-  open(`<div class="bizcard"><h2>${esc(m.b)}</h2><div class="who">${esc(m.n)} · ${esc(m.tel)}</div>
-  <p><b>Vende:</b> ${esc(m.o)}</p><p><b>Busca:</b> ${esc(m.st.join(', ')||OPEN)}</p>${socRow(m.redes,false)}</div>
-  <p class="note">Así ven su tarjeta los demás asistentes.${FULL?` Su lugar hoy: Ronda 1, Mesa ${myMesa(0)} · Ronda 2, Mesa ${myMesa(1)}.`:''}</p><button class="btn line" id="edit">Cambiar mis datos</button><button class="txt" id="reset">Reiniciar prototipo</button>`)}
-function noteItem(n,nuevo){const p=n.who?byId(n.who):null;let act='';
-  if(p){if(n.go==='deal')act=`<button class="btn line" data-gotab="deal">Ver Logros</button>`;
-    else if(mutual(p.id))act=`<button class="btn wa" data-wa="${p.id}">${I.wa}WhatsApp</button>`;
-    else if(S.theirs.includes(p.id))act=`<button class="btn" data-int="${p.id}">Me interesa también</button>`;
-    act=`<div class="nacts"><button class="btn line" data-card="${p.id}">Ver perfil</button>${act}</div>`}
-  return `<div class="feed nfeed ${nuevo?'new':''}"><div class="head"${p?` data-card="${p.id}"`:''}>${p?`<div class="av">${ini(p.b)}</div>`:''}<div><h3>${esc(n.t)}</h3><div class="t">${ago(n.ts)}${nuevo?' · <b class="nw">Nuevo</b>':''}</div></div></div>${act}</div>`}
-function showNotes(){const nuevos=S.notes.length-S.seen;S.seen=S.notes.length;save();render();
-  open(`<h2>Avisos</h2><p class="lead">Toque un aviso para ver el perfil del negocio.</p>`+(S.notes.map((n,i)=>noteItem(n,i<nuevos)).join('')||'<div class="empty">Aquí le avisamos quién se interesa en su negocio.</div>'))}
-const TPL=[['Descuento','10% de descuento en '],['2x1','2x1 en '],['Regalo','De regalo con su compra: '],['Precio especial','Precio especial de evento en '],['Primera asesoría gratis','Primera asesoría gratis']];
-function showOffer(){open(`<h2>Armar mi oferta</h2><p class="lead">Una promoción solo para los asistentes de hoy.</p>
-  <label class="f">Elija un tipo de oferta</label><div class="tpls">${TPL.map(([k],i)=>`<button type="button" class="chip" data-tpl="${i}">${k}</button>`).join('')}</div>
-  <form id="fo"><label class="f" for="ot">¿Qué ofrece? <span class="req">*</span></label><input type="text" id="ot" required placeholder="Ej. 20% en su primer video">
-  <label class="f" for="odd">¿Con qué condiciones? <span class="req">*</span></label><input type="text" id="odd" required placeholder="Ej. Contratando en diciembre">
-  <button class="btn coral" type="submit">Publicar</button></form>`)}
+  <p>P.A.E., Plataforma de Asistencia a Emprendedores, Puebla, es responsable del uso de sus datos personales en el evento ${CFG.nombre}.</p>
+  <h3>Qué datos usamos</h3><p>Su nombre, el de su negocio, WhatsApp, correo, redes, a qué se dedica, qué busca, su oferta y con quién se formó para platicar.</p>
+  <h3>Para qué</h3><ul><li>Registrarle y mostrar su tarjeta a los asistentes para que le contacten.</li><li>Organizar las filas para platicar y recomendarle con quién hablar.</li><li>Enviarle por WhatsApp avisos y el directorio del evento.</li></ul>
+  <p>Solo si usted lo marca, le invitamos a próximos eventos.</p>
+  <h3>Sus derechos</h3><p>Puede pedir ver, corregir o borrar sus datos escribiendo por WhatsApp al 222 580 4439.</p></div>${closeBtn}`)}
 
-function simulate(){if(S.sim)return;S.sim=true;save();
-  const fans=P.filter(p=>p.st.some(c=>S.me.ot.includes(c))).map(p=>p.id);
-  [...new Set([...fans,'lau','ric'])].slice(0,2).forEach((id,i)=>setTimeout(()=>{if(S.theirs.includes(id))return;S.theirs.push(id);const p=byId(id);
-    note(mutual(id)?`${p.b} también se interesó en usted. Ya está en Mis contactos.`:`A ${p.b} le interesa su negocio.`,id)},5000+i*7000))}
-function toggleInt(id){const p=byId(id);
-  if(S.mine.includes(id)){S.mine=S.mine.filter(x=>x!==id);save();render();return}
-  S.mine.push(id);save();render();
-  if(mutual(id))note(`¡Listo! ${p.b} ya está en Mis contactos.`,id);else toast(`Guardado. Le avisamos si a ${p.b} también le interesa.`)}
+// ---------------------------------------------------------------- pantalla y administración
+function renderTV(){const T=Object.values(R.tratos||{}).sort((a,b)=>b.ts-a.ts),pp=L.people(R);
+  const top=pp.map(p=>({p,n:L.waiting(R,p.id)})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,5);
+  app.innerHTML=`<div class="tv"><div><div class="k">${CFG.nombre} · en vivo</div><h1>Tablero de tratos</h1>
+   <div class="grid4" style="margin-top:3vw"><div><div class="n">${T.length}</div><div class="k">Tratos</div></div><div><div class="n">${Object.keys(R.platicas||{}).length}</div><div class="k">Pláticas</div></div>
+   <div><div class="n">${pp.length}</div><div class="k">Registrados</div></div><div><div class="n">${Object.keys(R.ofertas||{}).length}</div><div class="k">Ofertas</div></div></div></div>
+   <div><div class="k">Últimos tratos</div>${T.slice(0,6).map(t=>{const a=L.per(R,t.a),b=L.per(R,t.b);return a&&b?`<div class="it"><b>${esc(a.b)}</b> y <b>${esc(b.b)}</b> · ${({Venta:'hicieron una venta',Cita:'agendaron una cita',Alianza:'hicieron una alianza'})[t.k]}</div>`:''}).join('')||'<div class="it">Aún no hay tratos. ¡El primero se lleva el aplauso!</div>'}
+   ${top.length?`<div class="k" style="margin-top:2vw">Filas más largas</div>${top.map(x=>`<div class="it">${esc(x.p.b)} · ${x.n} en fila</div>`).join('')}`:''}</div></div>`}
+function csv(rows){return rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n')}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'}));a.download=name;a.click()}
+function renderAdmin(){const pp=L.people(R);
+  app.innerHTML=`<div class="wrap"><h1>Administración</h1><p class="lead">Datos en vivo del evento ${esc(EV)}.</p>
+  <div class="stat"><div><b>${pp.length}</b><small>Registrados</small></div><div><b>${Object.keys(R.platicas||{}).length}</b><small>Pláticas</small></div><div><b>${Object.keys(R.tratos||{}).length}</b><small>Tratos</small></div><div><b>${Object.keys(R.ofertas||{}).length}</b><small>Ofertas</small></div></div>
+  <button class="btn" id="dlP">Descargar directorio (Excel/CSV)</button><button class="btn line" id="dlT">Descargar tratos y pláticas</button>
+  <h2 class="sec">Registrados</h2><table class="adm"><tr><th>Negocio</th><th>Nombre</th><th>WhatsApp</th></tr>${pp.map(p=>`<tr><td>${esc(p.b)}</td><td>${esc(p.n)}</td><td>${esc(p.tel)}</td></tr>`).join('')}</table></div>`;
+  document.getElementById('dlP').onclick=()=>dl('directorio_mano_a_mano.csv',csv([['Nombre','Negocio','WhatsApp','Correo','Vende','Giro','Busca','Instagram','Facebook','Invitaciones','Oferta'],...pp.map(p=>{const o=(R.ofertas||{})[p.id];return[p.n,p.b,p.tel,p.mail,p.o,(p.ot||[]).join('; ')+(p.otX?' ('+p.otX+')':''),(p.st||[]).join('; '),p.redes&&p.redes.ig,p.redes&&p.redes.fb,p.promo?'Sí':'No',o?o.q+' · '+benefit(o):'']})]));
+  document.getElementById('dlT').onclick=()=>{const n=u=>{const p=L.per(R,u);return p?p.b+' ('+p.n+')':u};dl('tratos_y_platicas.csv',csv([['Tipo','Quién','Con quién','Hora'],...Object.values(R.tratos||{}).map(t=>[t.k,n(t.a),n(t.b),new Date(t.ts).toLocaleTimeString()]),...Object.values(R.platicas||{}).map(t=>['Plática',n(t.a),n(t.b),new Date(t.ts).toLocaleTimeString()])]))}}
 
-document.addEventListener('click',e=>{const t=e.target.closest('button,.head');if(!t)return;const d=t.dataset;
-  if(t.id==='aviso'){e.preventDefault();showAviso();return}
-  if(t.id==='giroBtn'){showGiros();return}
-  if(d.giro!==undefined){S.giro=d.giro;save();close();render();window.scrollTo(0,0);return}
-  if(d.tpl!==undefined){const x=document.getElementById('ot');x.value=TPL[+d.tpl][1];x.focus();x.setSelectionRange(x.value.length,x.value.length);sheet.querySelectorAll('[data-tpl]').forEach(b=>b.classList.toggle('on',b===t));return}
-  if(d.reg){const ev=EVENTOS.find(x=>x.id===d.reg);open(`<h2>Apartar lugar</h2><p class="lead">Mano a Mano · ${ev.ed}</p>
-    <div class="card"><b>${esc(S.me.n)}</b><div class="who">${esc(S.me.b)} · WhatsApp ${esc(S.me.tel)}</div></div>
-    <p class="note">Usaremos los mismos datos de su registro.${ev.fecha?'':' Le avisaremos por WhatsApp en cuanto se confirme la fecha.'}</p>
-    <button class="btn" data-regok="${ev.id}">Confirmar</button>`);return}
-  if(d.regok){S.regs=[...new Set([...(S.regs||[]),d.regok])];save();close();render();toast('Listo, su lugar está apartado.');return}
-  if(d.unreg){S.regs=(S.regs||[]).filter(x=>x!==d.unreg);save();render();toast('Lugar liberado.');return}
-  if(t.id==='demo'){S.me={priv:true,n:'Carmen Ríos',b:'Estudio Ríos',tel:'2220000000',mail:'carmen@ejemplo.com',redes:{ig:'estudiorios',fb:'',tt:'estudiorios'},o:'Videos para redes sociales.',ot:['Publicidad y redes'],st:['Fotografía y video','Impresión y empaques']};S.step=3;save();render();return}
-  if(d.step){S.step=+d.step;save();render();return}
-  if(d.net){showNet(d.net);return}
-  if(d.howmesa){showMesa();return}
-  if(d.ronda!==undefined){S.ronda=+d.ronda;save();render();return}
-  if(d.view){S.view=d.view;S.q='';save();render();return}
-  if(t.id==='meSeat'){showMe();return}
-  if(d.unnet){S.me.redes[d.unnet]='';close();save();render();return}
-  if(d.demonet){toast(`En la versión real aquí se abre su ${NN[d.demonet]}.`);return}
-  if(d.chip){e.preventDefault();let a=S.me[d.chip];const v=d.v;
-    if(d.chip==='ot')a=a.includes(v)?[]:[v];
-    else if(v===OPEN)a=a.includes(OPEN)?[]:[OPEN];
-    else a=a.includes(v)?a.filter(x=>x!==v):[...a.filter(x=>x!==OPEN),v];
-    S.me[d.chip]=a;const o=document.getElementById('o');if(o)S.me.o=o.value;['otX','stX'].forEach(k=>{const el=document.getElementById(k);if(el)S.me[k]=el.value});save();render();if(v===OTRO&&a.includes(OTRO)){const x=document.getElementById(d.chip+'X');if(x)x.focus()}return}
-  if(d.gotab){close();S.tab=d.gotab;save();render();window.scrollTo(0,0);return}
-  if(d.notes){showNotes();return}
-  if(d.tab){S.tab=d.tab;S.q='';save();render();window.scrollTo(0,0);return}
-  if(d.int){const fromNotes=!!t.closest('.nfeed');toggleInt(d.int);if(fromNotes){showNotes();return}if(!veil.hidden)showCard(d.int);return}
-  if(d.card){const fromNotes=!!t.closest('.nfeed');showCard(d.card);if(fromNotes)sheet.insertAdjacentHTML('afterbegin','<button class="txt" data-notes="1">‹ Volver a avisos</button>');return}
-  if(d.wa){askWhen(d.wa);return}
-  if(d.when){showMsg(d.who,d.when,d.extra);return}
-  if(d.deal){showDeal(d.deal);return}
-  if(d.k){const id=d.who,p=byId(id),k=d.k;S.pend.push(id);save();close();render();toast(`Enviado. Esperando que ${p.n.split(' ')[0]} confirme.`);
-    setTimeout(()=>{S.pend=S.pend.filter(x=>x!==id);S.deals.push({a:S.me.b,b:p.b,k,ts:Date.now()});note(`${p.b} confirmó. Ya aparece en Logros.`,id,'deal')},4000);return}
-  if(d.offer!==undefined){const o=S.offers[+d.offer];if(!S.mine.includes(o.by))toggleInt(o.by);askWhen(o.by,o.t);return}
-  if(d.close!==undefined){close();return}
-  if(t.id==='send'){close();toast('En la versión real aquí se abre WhatsApp.');return}
-  if(t.id==='bell'){showNotes();return}
-  if(t.id==='meBtn'){showMe();return}
-  if(t.id==='newOffer'){showOffer();return}
-  if(t.id==='edit'){close();S.step=1;save();render();return}
-  if(t.id==='reset'){S=fresh();save();close();render();return}
+// ---------------------------------------------------------------- eventos de la interfaz
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=U.draft,v=id=>(document.getElementById(id)||{}).value||'';
+  if(f.id==='f1'){d.n=v('n').trim();d.b=v('b').trim();d.priv=document.getElementById('priv').checked;d.promo=document.getElementById('promo').checked;U.step=2}
+  if(f.id==='f2'){const tel=v('tel').replace(/\D/g,'');if(tel.length<10){toast('Escriba su WhatsApp a 10 dígitos.');return}d.tel=tel;d.mail=v('mail').trim();d.redes={ig:normNet(v('ig')),fb:normNet(v('fb')),tt:''};U.step=3}
+  if(f.id==='f3'){d.o=v('o').trim();d.otX=v('otX').trim();if(!d.ot.length){toast('Toque el tipo de su negocio.');return}
+    const old=me()||{};const p={n:d.n,b:d.b,tel:d.tel,mail:d.mail,redes:d.redes,o:d.o,ot:d.ot,st:d.st,otX:d.otX||null,promo:!!d.promo,ts:old.ts||NOW(),donde:old.donde||null,pausa:old.pausa||null};
+    try{await DB.write({[`personas/${ME}`]:p})}catch(err){toast('No se pudo guardar. Revise su internet.');return}
+    U.step=old.ts?5:4}
+  saveU();render();window.scrollTo(0,0)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){U.q=e.target.value;saveU();render()}});
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const ds=t.dataset;
+  if(t.id==='aviso'){e.preventDefault();return showAviso()}
+  if(t.id==='demo')return seedDemo();
+  if('close' in ds&&Object.keys(ds).length===1)return close();
+  if(ds.step){U.step=+ds.step;saveU();return render()}
+  if(ds.chip){const k=ds.chip,v=ds.v,d=U.draft,ix=d[k].indexOf(v);
+    ['n','b','o','otX'].forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.value});
+    if(k==='ot')d.ot=ix>=0?[]:[v];else if(v===OPEN)d.st=ix>=0?[]:[OPEN];else{d.st=d.st.filter(x=>x!==OPEN);ix>=0?d.st.splice(d.st.indexOf(v),1):d.st.push(v)}
+    saveU();return render()}
+  if(ds.done){U.step=5;saveU();return render()}
+  if(ds.tab){U.tab=ds.tab;if(U.step<5)U.step=5;saveU();close();render();return window.scrollTo(0,0)}
+  if(ds.card)return showCard(ds.card);
+  if(ds.join)return askMotive(ds.join,ds.m);
+  if(ds.motive)return doJoin(ds.id,ds.motive);
+  if(ds.leave){if(await run(A.leave(R,ME,ds.leave),'Salió de la fila.'))render();return}
+  if(ds.turn)return showTurn(ds.turn);
+  if(ds.coming){await run(A.coming(R,ME,ds.coming),'Le avisamos que va en camino.');return close()}
+  if(ds.later){await run(A.later(R,ME,ds.later),'Se volvió a formar al final de la fila.');return close()}
+  if(ds.next||ds.call){close();const res=A.callNext(R,ME,ds.call);if(await run(res)){const p=L.per(R,res.u);toast(`Le avisamos a ${p.n} que es su turno.`)}return}
+  if(ds.arrived)return run(A.arrived(R,ME,ds.arrived),'¡A platicar!');
+  if(ds.noshow)return run(A.noShow(R,ME,ds.noshow),'Listo. Ya puede llamar al siguiente.');
+  if(ds.finish){const u=ds.finish;if(await run(A.finish(R,ME,u)))showDeal(u,true);return}
+  if(ds.deal)return showDeal(ds.deal);
+  if(ds.dealk){await run(A.deal(R,ME,ds.id,ds.dealk),'¡Anotado en el tablero de tratos!');close();const nx=L.ownerActive(R,ME).length?null:L.nextCallable(R,ME);if(nx&&AG.free())open(`<h2>¿Llamamos al siguiente?</h2><p class="lead">${esc(L.per(R,nx.u).n)} está esperando para platicar con usted.</p><button class="btn" data-next="1" data-close>Sí, llamar a ${first(L.per(R,nx.u).n)}</button>${closeBtn}`);return}
+  if(ds.save){await run(A.save(R,ME,ds.save,ds.on==='1'),ds.on==='1'?'Guardado en Mis contactos.':'Lo quitó de Mis contactos.');return showCard(ds.save)}
+  if(ds.bye){if(confirm('¿Ya se va? Le sacamos de todas las filas y pausamos la suya.')){await run(A.leaveEvent(R,ME),'Gracias por venir. Sus contactos se quedan aquí.')}return}
+  if(ds.where)return run(A.where(R,ME,me().donde===ds.where?null:ds.where));
+  if(ds.pause)return run(A.pause(R,ME,ds.pause==='1'),ds.pause==='1'?'Su fila quedó en pausa.':'Su fila está activa.');
+  if(ds.offer){close();return showOffer()}
+  if(ds.deloffer){if(confirm('¿Quitar su oferta?'))await run(A.offer(R,ME,null),'Quitó su oferta.');return}
+  if(ds.owfill){OW.q=ds.owfill;return offerStep()}
+  if(ds.owt){readOW();if(OW.tipo!==ds.owt){OW.tipo=ds.owt;OW.v=''}return offerStep()}
+  if(ds.owv){OW.v=ds.owv;return offerStep()}
+  if(ds.owh){OW.hasta=ds.owh;return offerStep()}
+  if(ds.owback){readOW();OW.step--;return offerStep()}
+  if(ds.ownext){readOW();if(OW.step===1&&!OW.q)return toast('Escriba qué ofrece.');if(OW.step===2&&!OW.v)return toast(OW.tipo==='desc'?'Toque cuánto descuento da.':'Complete la respuesta.');
+    if(OW.tipo==='desc')OW.v=String(OW.v).replace(/[^\d.]/g,'');OW.step++;return offerStep()}
+  if(ds.owpub){const {q,tipo,v,hasta}=OW;if(await run(A.offer(R,ME,{q,tipo,v,hasta}),'¡Su oferta ya está publicada!')){close();U.tab='ofer';U.step=5;saveU();render()}return}
+  if(ds.edit){close();U.draft={...U.draft,...me(),redes:{ig:'',fb:'',tt:'',...(me().redes||{})},priv:true};U.step=1;saveU();return render()}
+  if(ds.giro){U.giro=U.giro===ds.giro?'':ds.giro;saveU();close();return render()}
+  if(t.id==='giros'){if(U.giro){U.giro='';saveU();return render()}return showGiros()}
+  if(t.id==='bell')return showNotes();
+  if(t.id==='meBtn')return showMe();
 });
 veil.addEventListener('click',e=>{if(e.target===veil)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}});
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=id=>document.getElementById(id).value.trim();
-  if(f.id==='f1'){if(!document.getElementById('priv').checked){toast('Para continuar, acepte el aviso de privacidad.');return}Object.assign(S.me,{n:v('n'),b:v('b'),priv:true,privTs:Date.now(),promo:document.getElementById('promo').checked});S.step=2}
-  else if(f.id==='f2'){Object.assign(S.me,{tel:v('tel'),mail:v('mail')});S.step=3}
-  else if(f.id==='fn'){const k=v('nk'),val=norm(v('nv'));S.me.redes[k]=val;close();save();render();if(val)toast(`${NN[k]} agregado.`);return}
-  else if(f.id==='f3'){S.me.o=v('o');['otX','stX'].forEach(k=>{const el=document.getElementById(k);if(el)S.me[k]=el.value.trim()});if(!S.me.ot.length){toast('Elija de qué tipo es su negocio.');return}
-    if(S.me.ot.includes(OTRO)&&!S.me.otX){toast('Escriba qué tipo de negocio es.');return}
-    if(S.me.st.includes(OTRO)&&!S.me.stX){toast('Escriba qué otra cosa busca.');return}
-    if(!S.me.st.length)S.me.st=[OPEN];S.step=4;S.tab='gente';save();render();window.scrollTo(0,0);toast(`Bienvenido, ${S.me.n.split(' ')[0]}.`);simulate();return}
-  else if(f.id==='fo'){S.offers.unshift({by:'me',t:v('ot'),d:v('odd')});close();S.tab='ofer';toast('Su oferta ya la ven todos.')}
-  save();render();window.scrollTo(0,0)});
-render();if(S.step===4&&!S.sim)simulate();
-}
+window.addEventListener('hashchange',render);
+setInterval(()=>{if(DB&&ME&&me()){const s=A.sweep(R,ME);if(s.ok)DB.write(s.map)}if(location.hash==='#pantalla'||U.tab==='fila')render()},30000);
+
+// ---- modo prueba: gente de ejemplo
+function seedDemo(){if(!DB.local)return;const S=[['Laura Méndez','Cocina Doña Lau','Desayunos para empresas y comida para eventos.','Comida y eventos',['Impresión y empaques','Fotografía y video']],
+ ['Jorge Ramírez','Ferretería El Tornillo','Material y herramienta con crédito.','Ferretería',['Contabilidad','Transporte']],['Patricia Solís','Despacho Solís Contadores','Contabilidad y facturación para negocios.','Contabilidad',['Publicidad y redes']],
+ ['Ricardo Torres','Imprenta Torres','Lonas, tarjetas y empaques impresos.','Impresión y empaques',['Transporte']],['Gabriela Ruiz','Inmobiliaria Raíz','Locales, oficinas y bodegas en renta.','Locales y oficinas',['Construcción']],
+ ['Mónica Herrera','Foto Herrera Estudio','Fotos de producto, menús y propiedades.','Fotografía y video',['Locales y oficinas']],['Arturo Vega','Seguros Vega','Seguros para negocios, locales y autos.','Seguros',[OPEN]]];
+ const map={};S.forEach(([n,b,o,ot,st],i)=>{const id='demo'+i;map[`personas/${id}`]={n,b,o,ot:[ot],st,tel:'22200000'+String(i).padStart(2,'0'),redes:{},ts:NOW()-i*60000,donde:DONDE[i%4]}});
+ map['ofertas/demo0']={q:'Desayunos para empresas',tipo:'desc',v:'15',hasta:'dic',ts:NOW()};map['ofertas/demo3']={q:'Lonas y tarjetas',tipo:'regalo',v:'500 tarjetas',hasta:'hoy',ts:NOW()};
+ map['filas/demo1/demo2']={ts:NOW()-300000,m:'comprar',e:'espera'};map['filas/demo1/demo4']={ts:NOW()-200000,m:'alianza',e:'espera'};
+ DB.write(map);toast('Listo: hay 7 negocios de ejemplo.')}
+
+// ---------------------------------------------------------------- arranque
+(async function boot(){render();
+  try{if(LOCAL){const store=makeLocalStore('tj-local-'+EV);let uid=QS.get('u')||localStorage.getItem('tj-uid');if(!uid){uid='u'+rid();localStorage.setItem('tj-uid',uid)}DB=localClient(store,uid)}
+   else DB=await fireClient()}
+  catch(e){app.innerHTML=`<div class="wrap"><h1>No pudimos conectar</h1><p class="lead">Revise su internet y vuelva a abrir el enlace.</p><button class="btn" onclick="location.reload()">Intentar otra vez</button></div>`;return}
+  ME=DB.uid;loadU(ME);DB.on(onData)})();
+
 </script>
 </body>
 </html>

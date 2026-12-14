@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "eventos": {
+      "$ev": {
+        ".read": "auth != null",
+        "personas": { "$uid": { ".write": "auth != null && auth.uid === $uid" } },
+        "guardados": { "$uid": { ".write": "auth != null && auth.uid === $uid" } },
+        "ofertas": { "$uid": { ".write": "auth != null && auth.uid === $uid" } },
+        "filas": { "$owner": { "$w": { ".write": "auth != null && (auth.uid === $owner || auth.uid === $w)" } } },
+        "faltas": { "$owner": { "$w": { ".write": "auth != null && auth.uid === $owner" } } },
+        "platicas": { "$id": { ".write": "auth != null && !data.exists() && (newData.child('a').val() === auth.uid || newData.child('b').val() === auth.uid)" } },
+        "tratos": { "$id": { ".write": "auth != null && !data.exists() && newData.child('a').val() === auth.uid" } }
+      }
+    }
+  }
+}
