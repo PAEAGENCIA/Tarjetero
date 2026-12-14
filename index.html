@@ -202,6 +202,7 @@ table.adm{width:100%;border-collapse:collapse;font-size:14px}table.adm td,table.
 a.btn{text-decoration:none}
 
 .tuto{text-align:left}.tuto-ic{width:72px;height:72px;border-radius:22px;background:#eef1ff;color:#1f4fff;display:grid;place-items:center;margin-bottom:14px}.tuto-ic svg{width:40px;height:40px}.tuto .kick{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1f4fff}.tuto h2{margin:6px 0 8px;font-size:26px;line-height:1.15}.tuto .lead{font-size:18px;line-height:1.45}.tuto-dots{display:flex;gap:8px;justify-content:center;margin:18px 0}.tuto-dots span{width:10px;height:10px;border-radius:5px;background:#d5d9e6}.tuto-dots span.on{width:28px;background:#1f4fff}
+.feed .lnk{font-weight:700}.feed .mini{margin-top:10px;min-height:44px;padding:0 16px;border-radius:14px;border:0;background:var(--blueTint);color:var(--blue);font-weight:600;font-size:16px;cursor:pointer}
 
 </style>
 </head>
@@ -384,18 +385,18 @@ function loadU(uid){UK='tj-ui-'+EV+'-'+uid;let u;try{u=JSON.parse(localStorage.g
 const saveU=()=>{try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}};
 const app=document.getElementById('app'),veil=document.getElementById('veil'),sheet=document.getElementById('sheet'),toastEl=document.getElementById('toast');
 let tt;const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3800)};
-const note=(t,go)=>{U.notes.unshift({t,ts:NOW(),go});U.notes=U.notes.slice(0,40);saveU();toast(t)};
+const note=(t,go,who,nm)=>{U.notes.unshift({t,ts:NOW(),go,who,nm});U.notes=U.notes.slice(0,40);saveU();toast(t)};
 function beep(){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500]);const c=new (window.AudioContext||window.webkitAudioContext)();[0,0.35].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.3);o.start(c.currentTime+d);o.stop(c.currentTime+d+.32)})}catch(e){}}
 async function run(res,okMsg){if(!res.ok){if(res.msg)toast(res.msg);return false}try{await DB.write(res.map)}catch(e){toast('No se pudo guardar. Revise su internet e intente otra vez.');return false}if(okMsg)toast(okMsg);return true}
 const me=()=>L.per(R,ME);
 
 // ---- avisos: se calculan comparando el estado anterior con el nuevo
 function diff(prev,cur){if(!prev||!ME||!me())return;
-  L.myQueues(cur,ME).forEach(q=>{const was=L.entry(prev,q.owner,ME);if(q.e==='llamado'&&(!was||was.e!=='llamado')){const p=L.per(cur,q.owner);beep();note(`¡Es su turno con ${p?p.n:'alguien'}!`,'fila');showTurn(q.owner)}});
+  L.myQueues(cur,ME).forEach(q=>{const was=L.entry(prev,q.owner,ME);if(q.e==='llamado'&&(!was||was.e!=='llamado')){const p=L.per(cur,q.owner);beep();note(`¡Es su turno con ${p?p.n:'alguien'}!`,'fila',q.owner,p&&p.n);showTurn(q.owner)}});
   L.myQueues(prev,ME).forEach(q=>{if(!L.entry(cur,q.owner,ME)){const p=L.per(cur,q.owner);const talked=L.talks(cur,ME).some(t=>t.ts>(q.tc||q.ts)&&(t.a===q.owner||t.b===q.owner));
-    if(talked)note(`Listo: ${p?p.n:''} ya está en sus contactos.`,'cont');else if(p&&p.seFue)note(`${p.n} ya se retiró del evento. Quedó en sus contactos para escribirle por WhatsApp.`,'cont');else if(q.e==='llamado'){note(`Se le pasó su turno con ${p?p.n:'esa persona'}. Puede volver a formarse.`,'gente');if(!veil.hidden&&sheet.dataset.turn===q.owner)close()}}});
+    if(talked)note(`Listo: ${p?p.n:''} ya está en sus contactos.`,'cont',q.owner,p&&p.n);else if(p&&p.seFue)note(`${p.n} ya se retiró del evento. Quedó en sus contactos para escribirle por WhatsApp.`,'cont',q.owner,p.n);else if(q.e==='llamado'){note(`Se le pasó su turno con ${p?p.n:'esa persona'}. Puede volver a formarse.`,'gente',q.owner,p&&p.n);if(!veil.hidden&&sheet.dataset.turn===q.owner)close()}}});
   const pf=(prev.filas||{})[ME]||{},cf=(cur.filas||{})[ME]||{};
-  Object.keys(cf).forEach(u=>{if(!pf[u]){const p=L.per(cur,u);note(`${p?p.n+' de '+p.b:'Alguien'} se formó para platicar con usted.`,'fila')}});
+  Object.keys(cf).forEach(u=>{if(!pf[u]){const p=L.per(cur,u),m=(cf[u]||{}).m;note(`${p?p.n+' de '+p.b:'Alguien'} se formó para platicar con usted.${m&&MOT[m]?' '+MOT[m]+'.':''}`,'fila',u,p&&p.n)}});
 }
 function onData(root){const prev=PREV;R=root||{};PREV=clone(R);if(!booted&&me()&&U.step<5)U.step=5;if(booted)diff(prev,R);booted=true;
   if(ME&&me()){const s=A.sweep(R,ME);if(s.ok){DB.write(s.map);toast(s.f?'Cerramos su plática anterior. Ya puede llamar al siguiente.':'La persona que llamó no llegó. Puede llamar al siguiente.')}}
@@ -575,7 +576,9 @@ function showMe(){const m=me();open(`<div class="bizcard"><h2>${esc(m.b)}</h2><d
   <button class="btn gray" data-edit="1">Cambiar mis datos</button>${m.seFue?'':'<button class="btn red" data-bye="1" data-close>Me voy del evento</button>'}
   <h2 class="sec">Próximos eventos</h2>${EVENTOS.map(e=>`<div class="card"><div class="who">${e.ed}</div><h3>${esc(e.fecha)}</h3><p class="vende">${esc(e.lugar)}</p><p class="note">Talleres: ${e.talleres.length?esc(e.talleres.join(' · ')):'por decidir'}</p></div>`).join('')}${closeBtn}`)}
 function showNotes(){U.seen=U.notes.length;saveU();render();
-  open(`<h2>Avisos</h2>${U.notes.length?U.notes.map(n=>`<div class="feed"><p>${esc(n.t)}</p><div class="t">${ago(n.ts)}</div></div>`).join(''):'<div class="empty">Aquí verá cuando alguien se forme con usted o cuando sea su turno.</div>'}${closeBtn}`)}
+  open(`<h2>Avisos</h2>${U.notes.length?U.notes.map(n=>{const ok=n.who&&L.per(R,n.who),tx=esc(n.t),nm=n.nm?esc(n.nm):'',of=ok&&(R.ofertas||{})[n.who];
+   const body=ok&&nm&&tx.includes(nm)?tx.replace(nm,`<button class="lnk" data-card="${esc(n.who)}">${nm}</button>`):tx;
+   return `<div class="feed"><p>${body}</p>${ok?`<button class="mini" data-card="${esc(n.who)}">${of?'Ver qué vende y su oferta':'Ver qué vende'}</button>`:''}<div class="t">${ago(n.ts)}</div></div>`}).join(''):'<div class="empty">Aquí verá cuando alguien se forme con usted o cuando sea su turno.</div>'}${closeBtn}`)}
 function showDeal(u,after){const p=L.per(R,u),nx=after?L.nextCallable(R,ME):null;open(`<h2>¿Qué lograron con ${first(p.n)}?</h2><p class="lead">${after?'Ya quedó en sus contactos. ':''}Si cerraron algo, se anota en el tablero de tratos.</p>
   ${['Venta','Cita','Alianza'].map(k=>`<button class="opt" data-dealk="${k}" data-id="${u}"><span>${k==='Venta'?'Hicimos una venta':k==='Cita'?'Agendamos una cita':'Hicimos una alianza'}</span></button>`).join('')}
   ${nx?`<button class="btn" data-next="1" data-close>Todavía no. Llamar al siguiente: ${first(L.per(R,nx.u).n)}</button>`:''}${closeBtn}`)}
