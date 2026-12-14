@@ -113,7 +113,7 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
 </section>
 
 <!-- 4 WORKSHOP CONTENIDO -->
-<section class="scene light" data-name="Workshop de contenido" data-steps="8">
+<section class="scene light" data-name="Workshop de contenido" data-steps="9">
  <div class="k">Workshop · Raúl Sanzz</div>
  <div style="flex:1;position:relative;margin-top:30px">
   <div class="st" data-s="0" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center">
@@ -144,6 +144,10 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
   <div class="st" data-s="7" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center">
    <div class="z" style="font-size:150px;line-height:1">Un video,<br><span style="color:var(--terra)">un solo paso.</span></div>
    <div style="font-size:38px;margin-top:40px">Y en tu negocio pregunta: “¿Cómo se enteró de nosotros?”</div>
+  </div>
+  <div class="st" data-s="8" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 470px;gap:110px;align-items:center">
+   <div><div class="k">Un regalo para ti</div><div class="z" style="font-size:120px;line-height:.95;margin-top:26px">Luz Verde</div><div class="z" style="font-size:60px;line-height:1.1;margin-top:20px;color:var(--terra)">3 ideas de video para tu negocio.</div><div style="font-size:36px;margin-top:30px">Escanea, contesta 5 preguntas y recibe tus ideas listas para grabar.</div></div>
+   <div class="qr" id="qrLV" style="width:470px;height:470px"></div>
   </div>
  </div>
 </section>
@@ -287,7 +291,8 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
 const CONFIG = {
   tarjetero: 'https://paeagencia.github.io/Tarjetero/',
   comunidad: '',                 // liga del grupo de WhatsApp (si está vacía, sale un recuadro)
-  fechaProx: 'Enero · fecha por confirmar',
+  fechaProx: 'Jueves 14 de enero',
+  luzVerde: 'https://claude.ai/artifact/6ojQs6QCYNL6Qm8BnPEwsw',
   turnosMesa: 12                 // personas por círculo
 };
 const stage = document.getElementById('stage');
@@ -302,6 +307,7 @@ document.getElementById('qrT').innerHTML = qrSvg(CONFIG.tarjetero);
 document.getElementById('qrT2').innerHTML = qrSvg(CONFIG.tarjetero);
 document.getElementById('qrC').innerHTML = CONFIG.comunidad ? `<div class="qr" style="width:100%;height:100%">${qrSvg(CONFIG.comunidad)}</div>` : '<div class="ph" style="width:100%;height:100%">QR del grupo de la comunidad</div>';
 document.getElementById('fechaProx').textContent = CONFIG.fechaProx;
+document.getElementById('qrLV').innerHTML = qrSvg(CONFIG.luzVerde);
 const tvSrc = 'index.html' + location.search + '#pantalla';
 document.querySelectorAll('[data-tv]').forEach(f => f.dataset.src = tvSrc);
 
