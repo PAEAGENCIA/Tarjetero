@@ -236,13 +236,14 @@ const CFG = {
 // Recomendación de la simulación: agregar una "Ronda de filas" de 15 min a media agenda.
 const AGENDA=[
   ['18:30','18:50','Llegada',true],['18:50','19:00','Apertura',false],['19:00','19:20','Mesa de negocios I',false],
-  ['19:20','19:35','Workshop de contenido',false],['19:35','19:40','Cambio de mesa',true],['19:40','20:00','Workshop de ventas',false],
-  ['20:00','20:20','Necesito / Ofrezco',false],['20:20','20:50','Ofertas de negocio',false],['20:50','21:05','Cierre',false],['21:05','22:00','Networking libre',true]];
+  ['19:20','19:35','Workshop de contenido',false],['19:35','19:40','Cambio de mesa',true],['19:40','20:00','Workshop: tu oferta irresistible',false],
+  ['20:00','20:15','Prueba tu oferta en tu mesa',false],['20:15','20:30','Ofertas al frente',false],['20:30','20:50','Ronda de venta',true],
+  ['20:50','21:05','Cierre',false],['21:05','22:00','Networking libre',true]];
 // PRÓXIMOS EVENTOS: aquí se editan fecha, lugar y talleres.
 const EVENTOS = [
   {ed:'Edición 2', fecha:'Enero (fecha por confirmar)', lugar:'Workbliss Hub Cholula', talleres:[]}
 ];
-const CATS=['Comida y eventos','Contabilidad','Construcción','Ferretería','Fotografía y video','Impresión y empaques','Locales y oficinas','Publicidad y redes','Taller mecánico','Seguros','Transporte','Uniformes','Salud y belleza','Tecnología','Educación'];
+const CATS=['Publicidad y marketing','Fotografía y video','Software y tecnología','Consultoría y capacitación','Contabilidad y legal','Seguros y finanzas','Bienes raíces','Construcción y hogar','Comida y bebidas','Eventos','Salud y bienestar','Viajes y turismo','Productos e insumos','Textil y uniformes','Autos y talleres','Educación'];
 const OPEN='Abierto a propuestas', OTRO='Otro';
 const MOT={comprar:'Quiere comprarle',vender:'Quiere venderle',alianza:'Quiere hacer una alianza'};
 const MOT_ME={comprar:'Quiero comprarle',vender:'Quiero venderle',alianza:'Hacer una alianza'};
@@ -442,7 +443,9 @@ function tabGente(){const all=L.people(R).filter(p=>p.id!==ME),q=U.q.trim().toLo
   ${rec.length?`<h2 class="sec">Recomendados para usted</h2>${rec.map(personCard).join('')}`:''}
   ${rest.length?`<h2 class="sec">${rec.length?'Todos los demás':'Todos'}</h2>${rest.map(personCard).join('')}`:''}
   ${!list.length?`<div class="empty">${all.length?'No encontramos a nadie con esa búsqueda.':'Todavía no llega nadie más. En cuanto se registren, aparecerán aquí.'}</div>`:''}`}
-function banners(){let h='';
+function banners(){let h='';const ag=AG.now(),seg=ag?ag[2]:'';
+  if(/oferta/i.test(seg)&&!(R.ofertas||{})[ME])h+=`<button class="banner" data-offer="1"><span class="bi">+</span><span><b>Suba aquí su oferta</b>Copie lo que escribió en su tarjeta. Son 3 preguntas.</span></button>`;
+  if(seg==='Ronda de venta')h+=`<button class="banner go" data-tab="fila"><span class="bi">$</span><span><b>Es la Ronda de venta</b>${L.waiting(R,ME)?'Tiene gente esperando: toque aquí y llame al siguiente.':'Fórmese con quien le interesa comprar o venderle.'}</span></button>`;
   L.myQueues(R,ME).filter(q=>q.e==='llamado').forEach(q=>{const p=L.per(R,q.owner);if(p)h+=`<button class="banner go" data-turn="${q.owner}"><span class="bi">!</span><span><b>¡Es su turno con ${esc(p.n)}!</b>${p.donde?esc(p.donde):'Búsquelo por su gafete'} · Toque aquí</span></button>`});
   const act=L.ownerActive(R,ME)[0];if(act){const p=L.per(R,act.u);if(p)h+=`<button class="banner" data-tab="fila"><span class="bi">→</span><span><b>${act.e==='platica'?'Está platicando con':'Llamó a'} ${esc(p.n)}</b>Toque aquí cuando ${act.e==='platica'?'terminen':'llegue'}</span></button>`}
   return h}
@@ -651,10 +654,10 @@ window.addEventListener('hashchange',render);
 setInterval(()=>{if(DB&&ME&&me()){const s=A.sweep(R,ME);if(s.ok)DB.write(s.map)}if(location.hash==='#pantalla'||U.tab==='fila')render()},30000);
 
 // ---- modo prueba: gente de ejemplo
-function seedDemo(){if(!DB.local)return;const S=[['Laura Méndez','Cocina Doña Lau','Desayunos para empresas y comida para eventos.','Comida y eventos',['Impresión y empaques','Fotografía y video']],
- ['Jorge Ramírez','Ferretería El Tornillo','Material y herramienta con crédito.','Ferretería',['Contabilidad','Transporte']],['Patricia Solís','Despacho Solís Contadores','Contabilidad y facturación para negocios.','Contabilidad',['Publicidad y redes']],
- ['Ricardo Torres','Imprenta Torres','Lonas, tarjetas y empaques impresos.','Impresión y empaques',['Transporte']],['Gabriela Ruiz','Inmobiliaria Raíz','Locales, oficinas y bodegas en renta.','Locales y oficinas',['Construcción']],
- ['Mónica Herrera','Foto Herrera Estudio','Fotos de producto, menús y propiedades.','Fotografía y video',['Locales y oficinas']],['Arturo Vega','Seguros Vega','Seguros para negocios, locales y autos.','Seguros',[OPEN]]];
+function seedDemo(){if(!DB.local)return;const S=[['Laura Méndez','Cocina Doña Lau','Desayunos para empresas y comida para eventos.','Comida y bebidas',['Productos e insumos','Fotografía y video']],
+ ['Jorge Ramírez','Ferretería El Tornillo','Material y herramienta con crédito.','Construcción y hogar',['Contabilidad y legal','Autos y talleres']],['Patricia Solís','Despacho Solís Contadores','Contabilidad y facturación para negocios.','Contabilidad y legal',['Publicidad y marketing']],
+ ['Ricardo Torres','Imprenta Torres','Lonas, tarjetas y empaques impresos.','Productos e insumos',['Autos y talleres']],['Gabriela Ruiz','Inmobiliaria Raíz','Locales, oficinas y bodegas en renta.','Bienes raíces',['Construcción y hogar']],
+ ['Mónica Herrera','Foto Herrera Estudio','Fotos de producto, menús y propiedades.','Fotografía y video',['Bienes raíces']],['Arturo Vega','Seguros Vega','Seguros para negocios, locales y autos.','Seguros y finanzas',[OPEN]]];
  const map={};S.forEach(([n,b,o,ot,st],i)=>{const id='demo'+i;map[`personas/${id}`]={n,b,o,ot:[ot],st,tel:'22200000'+String(i).padStart(2,'0'),redes:{},ts:NOW()-i*60000,donde:DONDE[i%4]}});
  map['ofertas/demo0']={q:'Desayunos para empresas',tipo:'desc',v:'15',hasta:'dic',ts:NOW()};map['ofertas/demo3']={q:'Lonas y tarjetas',tipo:'regalo',v:'500 tarjetas',hasta:'hoy',ts:NOW()};
  map['filas/demo1/demo2']={ts:NOW()-300000,m:'comprar',e:'espera'};map['filas/demo1/demo4']={ts:NOW()-200000,m:'alianza',e:'espera'};
