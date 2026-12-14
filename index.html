@@ -201,6 +201,8 @@ table.adm{width:100%;border-collapse:collapse;font-size:14px}table.adm td,table.
 .top{gap:8px;padding:12px 14px}.brand{font-size:19px}.brand small{font-size:13px}.top .pill{min-height:42px;padding:0 13px;font-size:15px}
 a.btn{text-decoration:none}
 
+.tuto{text-align:left}.tuto-ic{width:72px;height:72px;border-radius:22px;background:#eef1ff;color:#1f4fff;display:grid;place-items:center;margin-bottom:14px}.tuto-ic svg{width:40px;height:40px}.tuto .kick{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1f4fff}.tuto h2{margin:6px 0 8px;font-size:26px;line-height:1.15}.tuto .lead{font-size:18px;line-height:1.45}.tuto-dots{display:flex;gap:8px;justify-content:center;margin:18px 0}.tuto-dots span{width:10px;height:10px;border-radius:5px;background:#d5d9e6}.tuto-dots span.on{width:28px;background:#1f4fff}
+
 </style>
 </head>
 <body>
@@ -236,8 +238,8 @@ const CFG = {
 // Recomendación de la simulación: agregar una "Ronda de filas" de 15 min a media agenda.
 const AGENDA=[
   ['18:30','18:50','Llegada',true],['18:50','19:00','Apertura',false],['19:00','19:20','Mesa de negocios I',false],
-  ['19:20','19:35','Workshop de contenido',false],['19:35','19:40','Cambio de mesa',true],['19:40','20:00','Workshop: tu oferta irresistible',false],
-  ['20:00','20:15','Prueba tu oferta en tu mesa',false],['20:15','20:30','Ofertas al frente',false],['20:30','20:50','Ronda de venta',true],
+  ['19:20','19:35','Workshop de contenido',false],['19:35','19:40','Cambio de círculo',true],['19:40','20:00','Workshop: tu oferta irresistible',false],
+  ['20:00','20:08','Prueba tu oferta en parejas',false],['20:08','20:22','Ofertas al frente',false],['20:22','20:50','Ronda de venta',true],
   ['20:50','21:05','Cierre',false],['21:05','22:00','Networking libre',true]];
 // PRÓXIMOS EVENTOS: aquí se editan fecha, lugar y talleres.
 const EVENTOS = [
@@ -248,7 +250,7 @@ const OPEN='Abierto a propuestas', OTRO='Otro';
 const MOT={comprar:'Quiere comprarle',vender:'Quiere venderle',alianza:'Quiere hacer una alianza'};
 const MOT_ME={comprar:'Quiero comprarle',vender:'Quiero venderle',alianza:'Hacer una alianza'};
 const HASTA={hoy:'Solo hoy',semana:'Toda esta semana',dic:'Todo diciembre'};
-const DONDE=['Mesa 1','Mesa 2','Mesa 3','Mesa 4','En la barra','En la entrada'];
+const DONDE=['Círculo 1','Círculo 2','Círculo 3','Círculo 4','Círculo 5','En la barra','En la entrada'];
 
 const QS=new URLSearchParams(location.search);
 const LOCAL=!CFG.firebase||QS.has('local');
@@ -504,14 +506,23 @@ function render(){
   app.innerHTML=`<header class="top"><div class="brand">${CFG.nombre}<small>${CFG.fechaCorta}</small></div>
    <span class="net ${ONLINE?'':'off'}" id="net">${LOCAL?'Prueba':ONLINE?'En vivo':'Sin internet'}</span>
    <button class="pill" id="bell" aria-label="Avisos">Avisos${unread?`<span class="dot">${unread}</span>`:''}</button>
-   <button class="pill" id="meBtn">Yo</button></header>
+   <button class="pill" id="help" aria-label="Cómo funciona">?</button><button class="pill" id="meBtn">Yo</button></header>
   <div class="wrap">${T()}</div>
   <nav class="tabs">${TABS.map(([k,l])=>`<button class="tab ${U.tab===k?'on':''}" data-tab="${k}">${IC[k]}${l}${k==='fila'&&nFila?`<span class="dot">${nFila}</span>`:''}</button>`).join('')}</nav>`;
+  if(!U.tuto&&veil.hidden){U.tuto=1;saveU();showTuto(1)}
   window.scrollTo(0,y);if(qf){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
 function paintNet(){const n=document.getElementById('net');if(n&&!LOCAL){n.textContent=ONLINE?'En vivo':'Sin internet';n.className='net '+(ONLINE?'':'off')}}
 
 // ---------------------------------------------------------------- hojas (ventanas)
+const TUTO=[
+ ['gente','1 de 3 · Fórmese','En <b>Personas</b> está la lista de negocios del evento. Si quiere platicar con alguien, toque <b>Formarme para platicar</b>. No tiene que buscarlo por todo el salón.'],
+ ['fila','2 de 3 · Le avisamos','Cuando sea su turno, su celular suena y aparece un aviso verde: <b>¡Es su turno!</b> Toque <b>Voy para allá</b> y búsquelo. Si alguien se forma con usted, lo verá en <b>Mi fila</b> y usted toca <b>Llamar al siguiente</b>.'],
+ ['cont','3 de 3 · Anote lo que logró','Al terminar de platicar, toque <b>Terminamos de platicar</b>. Si vendieron, agendaron una cita o hicieron una alianza, anótelo: aparece en la pantalla del salón. El contacto queda guardado en <b>Contactos</b>.']];
+function showTuto(i){const [ic,k,t]=TUTO[i-1];open(`<div class="tuto"><div class="tuto-ic">${IC[ic]}</div><div class="kick">${k}</div><h2>${['¿Con quién quiere platicar?','Espere su turno sin estar parado en una fila','Que no se pierda nada'][i-1]}</h2><p class="lead">${t}</p>
+ <div class="tuto-dots">${[1,2,3].map(n=>`<span class="${n===i?'on':''}"></span>`).join('')}</div>
+ ${i<3?`<button class="btn" data-tuto="${i+1}">Siguiente</button><button class="btn gray" data-tutoskip="1">Saltar</button>`:'<button class="btn" data-tutoskip="1">¡Listo, a platicar!</button>'}
+ <p class="muted" style="text-align:center;margin-top:10px">Puede volver a verlo cuando quiera con el botón <b>?</b> de arriba.</p></div>`)}
 function open(html,data){sheet.innerHTML=html;sheet.dataset.turn=data||'';veil.hidden=false;sheet.scrollTop=0}
 function close(){veil.hidden=true;sheet.dataset.turn=''}
 const closeBtn='<button class="btn gray" data-close>Cerrar</button>';
@@ -647,6 +658,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
   if(ds.giro){U.giro=U.giro===ds.giro?'':ds.giro;saveU();close();return render()}
   if(t.id==='giros'){if(U.giro){U.giro='';saveU();return render()}return showGiros()}
   if(t.id==='bell')return showNotes();
+  if(t.id==='help')return showTuto(1);
+  if(ds.tuto)return showTuto(+ds.tuto);
+  if(ds.tutoskip)return close();
   if(t.id==='meBtn')return showMe();
 });
 veil.addEventListener('click',e=>{if(e.target===veil)close()});
