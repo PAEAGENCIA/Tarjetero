@@ -484,7 +484,7 @@ function tabOfer(){const O=R.ofertas||{},mine=O[ME],others=Object.entries(O).fil
   return `${banners()}<h1>Ofertas</h1><p class="lead">Promociones solo para los asistentes de hoy.</p>
   ${mine?`<h2 class="sec" style="margin-top:0">Su oferta</h2>${offerCard(ME,mine,true)}`:`<button class="addoffer" data-offer="1"><b>+ Publicar mi oferta</b><span>Una promoción para los de hoy. Son 3 preguntas y toma un minuto.</span></button>`}
   <h2 class="sec">Ofertas de los demás${others.length?` (${others.length})`:''}</h2>
-  ${others.length?others.map(([id,o])=>offerCard(id,o)).join(''):`<div class="empty">Todavía nadie publica su oferta. ¡Sea el primero!</div>`}`}
+  ${others.length?others.map(([id,o])=>offerCard(id,o)).join(''):`<div class="empty">Todavía nadie publica su oferta. ¡Sea el primero!</div>${LOCAL?'<button class="txt" id="demo">Modo prueba: llenar con gente de ejemplo</button>':''}`}`}
 function contactCard(u,extra){const p=L.per(R,u);if(!p)return'';const m=me();
   return `<div class="card"><div class="head" data-card="${u}"><div class="av">${ini(p.b)}</div><div><h3>${esc(p.n)}</h3><div class="who">${esc(p.b)}</div></div></div>${extra||''}
    <a class="btn wa" href="${telLink(p.tel,`Hola ${String(p.n).split(' ')[0]}, soy ${m.n} de ${m.b}. Nos conocimos en ${CFG.nombre}.`)}" target="_blank" rel="noopener">${IC.wa}Escribir por WhatsApp</a>
@@ -573,7 +573,7 @@ function offerStep(){const s=OW.step,head=`<div class="steps">Pregunta ${s} de 3
 }
 function readOW(){const q=document.getElementById('ow-q'),v=document.getElementById('ow-v');if(q)OW.q=q.value.trim();if(v&&v.value.trim())OW.v=v.value.trim()}
 function showMe(){const m=me();open(`<div class="bizcard"><h2>${esc(m.b)}</h2><div class="who">${esc(m.n)}</div><p><b>Vende:</b> ${esc(m.o)}</p><p><b>WhatsApp:</b> ${esc(m.tel)}</p></div>
-  <button class="btn gray" data-edit="1">Cambiar mis datos</button>${m.seFue?'':'<button class="btn red" data-bye="1" data-close>Me voy del evento</button>'}
+  <button class="btn gray" data-edit="1">Cambiar mis datos</button>${m.seFue?'':'<button class="btn red" data-bye="1" data-close>Me voy del evento</button>'}${LOCAL?'<button class="txt" id="demo" data-close>Modo prueba: llenar con gente de ejemplo</button>':''}
   <h2 class="sec">Próximos eventos</h2>${EVENTOS.map(e=>`<div class="card"><div class="who">${e.ed}</div><h3>${esc(e.fecha)}</h3><p class="vende">${esc(e.lugar)}</p><p class="note">Talleres: ${e.talleres.length?esc(e.talleres.join(' · ')):'por decidir'}</p></div>`).join('')}${closeBtn}`)}
 function showNotes(){U.seen=U.notes.length;saveU();render();
   open(`<h2>Avisos</h2>${U.notes.length?U.notes.map(n=>{const ok=n.who&&L.per(R,n.who),tx=esc(n.t),nm=n.nm?esc(n.nm):'',of=ok&&(R.ofertas||{})[n.who];
@@ -621,7 +621,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 document.addEventListener('input',e=>{if(e.target.id==='q'){U.q=e.target.value;saveU();render()}});
 document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const ds=t.dataset;
   if(t.id==='aviso'){e.preventDefault();return showAviso()}
-  if(t.id==='demo')return seedDemo();
+  if(t.id==='demo'){if('close' in ds)close();return seedDemo()}
   if('close' in ds&&Object.keys(ds).length===1)return close();
   if(ds.step){U.step=+ds.step;saveU();return render()}
   if(ds.chip){const k=ds.chip,v=ds.v,d=U.draft,ix=d[k].indexOf(v);
@@ -676,9 +676,11 @@ function seedDemo(){if(!DB.local)return;const S=[['Laura Méndez','Cocina Doña 
  ['Ricardo Torres','Imprenta Torres','Lonas, tarjetas y empaques impresos.','Productos e insumos',['Autos y talleres']],['Gabriela Ruiz','Inmobiliaria Raíz','Locales, oficinas y bodegas en renta.','Bienes raíces',['Construcción y hogar']],
  ['Mónica Herrera','Foto Herrera Estudio','Fotos de producto, menús y propiedades.','Fotografía y video',['Bienes raíces']],['Arturo Vega','Seguros Vega','Seguros para negocios, locales y autos.','Seguros y finanzas',[OPEN]]];
  const map={};S.forEach(([n,b,o,ot,st],i)=>{const id='demo'+i;map[`personas/${id}`]={n,b,o,ot:[ot],st,tel:'22200000'+String(i).padStart(2,'0'),redes:{},ts:NOW()-i*60000,donde:DONDE[i%4]}});
- map['ofertas/demo0']={q:'Desayunos para empresas',tipo:'desc',v:'15',hasta:'dic',ts:NOW()};map['ofertas/demo3']={q:'Lonas y tarjetas',tipo:'regalo',v:'500 tarjetas',hasta:'hoy',ts:NOW()};
+ [['demo0','Desayunos para empresas','desc','15','dic'],['demo1','Herramienta y material para obra','desc','10','semana'],['demo2','Contabilidad mensual para su negocio','regalo','El primer mes','dic'],
+  ['demo3','Lonas y tarjetas','regalo','500 tarjetas','hoy'],['demo4','Locales y oficinas en renta','otro','Primer mes sin comisión','dic'],['demo5','Fotos de producto para su menú o catálogo','precio','$1,500 la sesión','semana'],
+  ['demo6','Seguro para su local','regalo','Revisión gratis de sus pólizas','dic']].forEach(([id,q,tipo,v,hasta],i)=>{map['ofertas/'+id]={q,tipo,v,hasta,ts:NOW()-i*30000}});
  map['filas/demo1/demo2']={ts:NOW()-300000,m:'comprar',e:'espera'};map['filas/demo1/demo4']={ts:NOW()-200000,m:'alianza',e:'espera'};
- DB.write(map);toast('Listo: hay 7 negocios de ejemplo.')}
+ DB.write(map);toast('Listo: hay 7 negocios de ejemplo con sus ofertas.');render()}
 
 // ---------------------------------------------------------------- arranque
 (async function boot(){render();
