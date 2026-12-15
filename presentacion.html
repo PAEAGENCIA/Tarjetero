@@ -112,6 +112,74 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
  </div>
 </section>
 
+<!-- 6 WORKSHOP CARLOS -->
+<section class="scene light" data-name="Workshop de oferta">
+ <div class="k">Workshop · Carlos Santoyo</div>
+ <div class="z" style="font-size:140px;line-height:.95;margin-top:30px">Tu oferta<br><span style="color:var(--terra)">irresistible</span></div>
+ <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:30px;margin-top:auto">
+  <div><div class="z" style="font-size:40px;color:var(--terra)">1</div><div class="z" style="font-size:40px">Le vendo a</div></div>
+  <div><div class="z" style="font-size:40px;color:var(--terra)">2</div><div class="z" style="font-size:40px">Que quiere</div></div>
+  <div><div class="z" style="font-size:40px;color:var(--terra)">3</div><div class="z" style="font-size:40px">Le ofrezco</div></div>
+  <div><div class="z" style="font-size:40px;color:var(--terra)">4</div><div class="z" style="font-size:40px">Para los de hoy</div></div>
+  <div><div class="z" style="font-size:40px;color:var(--terra)">5</div><div class="z" style="font-size:40px">Vale hasta</div></div>
+ </div>
+</section>
+
+<!-- 7 ESCRIBE TU OFERTA -->
+<section class="scene" data-name="Escribe tu oferta" data-steps="1" data-timer="180">
+ <div style="display:grid;grid-template-columns:1fr 520px;gap:120px;align-items:center;flex:1">
+  <div>
+   <div class="k">Escribe tu oferta</div>
+   <div class="z" style="font-size:96px;line-height:1;margin-top:30px">Llena tu tarjeta con el plumón.</div>
+   <div style="font-size:36px;margin-top:36px;line-height:1.45;opacity:.9">Le vendo a… · Que quiere… · Le ofrezco… · Para los de hoy… · Vale hasta…</div>
+   <div style="font-size:30px;margin-top:30px;opacity:.75">¿Te atoraste? Levanta la mano y tu moderador te ayuda.</div>
+  </div>
+  <div class="timer" data-t></div>
+ </div>
+</section>
+
+<!-- 5 CAMBIO DE CÍRCULO -->
+<section class="scene" data-name="Cambio de círculo" data-steps="1" data-timer="240">
+ <div style="display:grid;grid-template-columns:1fr 520px;gap:120px;align-items:center;flex:1">
+  <div>
+   <div class="k">Cambio de círculo</div>
+   <div style="display:flex;align-items:center;gap:40px;margin-top:40px">
+    <span style="width:130px;height:130px;border-radius:65px;background:var(--terra);flex:none"></span>
+    <div class="z" style="font-size:120px;line-height:.95">Naranjas</div>
+   </div>
+   <div class="z" style="font-size:84px;line-height:1.05;margin-top:30px">pasen al círculo siguiente <span id="flecha" style="display:inline-block;color:var(--terra)">→</span></div>
+   <div style="font-size:36px;margin-top:40px;opacity:.85">Los azules se quedan. Del último círculo se pasa al 1.</div>
+  </div>
+  <div class="timer" data-t></div>
+ </div>
+</section>
+
+<!-- 8 PAREJAS -->
+<section class="scene" data-name="Ofertas en parejas" data-steps="6" data-pairs>
+ <div class="k" data-ronda>Ofertas en parejas · ronda 1</div>
+ <div style="display:grid;grid-template-columns:1fr 520px;gap:120px;align-items:center;flex:1">
+  <div style="display:flex;flex-direction:column;gap:40px" data-pasos>
+   <div data-p="0" style="display:flex;gap:30px;align-items:center"><span class="z" style="font-size:90px;color:var(--terra);width:70px">1</span><div class="z" style="font-size:72px;line-height:1.05" data-txt1>Naranja: choca la mano con un azul de tu círculo.</div></div>
+   <div data-p="1" style="display:flex;gap:30px;align-items:center"><span class="z" style="font-size:90px;color:var(--terra);width:70px">2</span><div class="z" style="font-size:72px;line-height:1.05">Habla el naranja: 30 segundos.</div></div>
+   <div data-p="2" style="display:flex;gap:30px;align-items:center"><span class="z" style="font-size:90px;color:var(--terra);width:70px">3</span><div class="z" style="font-size:72px;line-height:1.05">Suena la campana: habla el azul.</div></div>
+  </div>
+  <div style="text-align:center"><div class="timer" data-t></div><div class="z" style="font-size:60px;margin-top:20px" data-quien></div></div>
+ </div>
+</section>
+
+<!-- 9 SUBE TU OFERTA -->
+<section class="scene light" data-name="Sube tu oferta" data-steps="1" data-timer="120">
+ <div style="display:grid;grid-template-columns:1fr 470px 420px;gap:80px;align-items:center;flex:1">
+  <div>
+   <div class="k">Sube tu oferta al Tarjetero</div>
+   <div class="z" style="font-size:96px;line-height:1;margin-top:30px">Toca el aviso azul:<br><span style="color:var(--terra)">“Suba aquí su oferta”.</span></div>
+   <div style="font-size:34px;margin-top:30px">Copia lo que escribiste en tu tarjeta. Son 3 preguntas.</div>
+  </div>
+  <div class="qr" id="qrT2" style="width:420px;height:420px"></div>
+  <div class="timer" data-t style="width:420px;height:420px"></div>
+ </div>
+</section>
+
 <!-- 4 WORKSHOP CONTENIDO -->
 <section class="scene light" data-name="Workshop de contenido" data-steps="9">
  <div class="k">Workshop · Raúl Sanzz</div>
@@ -149,74 +217,6 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
    <div><div class="k">Un regalo para ti</div><div class="z" style="font-size:120px;line-height:.95;margin-top:26px">Luz Verde</div><div class="z" style="font-size:60px;line-height:1.1;margin-top:20px;color:var(--terra)">3 ideas de video para tu negocio.</div><div style="font-size:36px;margin-top:30px">Escanea, contesta 5 preguntas y recibe tus ideas listas para grabar.</div></div>
    <div class="qr" id="qrLV" style="width:470px;height:470px"></div>
   </div>
- </div>
-</section>
-
-<!-- 5 CAMBIO DE CÍRCULO -->
-<section class="scene" data-name="Cambio de círculo" data-steps="1" data-timer="240">
- <div style="display:grid;grid-template-columns:1fr 520px;gap:120px;align-items:center;flex:1">
-  <div>
-   <div class="k">Cambio de círculo</div>
-   <div style="display:flex;align-items:center;gap:40px;margin-top:40px">
-    <span style="width:130px;height:130px;border-radius:65px;background:var(--terra);flex:none"></span>
-    <div class="z" style="font-size:120px;line-height:.95">Naranjas</div>
-   </div>
-   <div class="z" style="font-size:84px;line-height:1.05;margin-top:30px">pasen al círculo siguiente <span id="flecha" style="display:inline-block;color:var(--terra)">→</span></div>
-   <div style="font-size:36px;margin-top:40px;opacity:.85">Los azules se quedan. Del 5 se pasa al 1.</div>
-  </div>
-  <div class="timer" data-t></div>
- </div>
-</section>
-
-<!-- 6 WORKSHOP CARLOS -->
-<section class="scene light" data-name="Workshop de oferta">
- <div class="k">Workshop · Carlos Santoyo</div>
- <div class="z" style="font-size:140px;line-height:.95;margin-top:30px">Tu oferta<br><span style="color:var(--terra)">irresistible</span></div>
- <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:30px;margin-top:auto">
-  <div><div class="z" style="font-size:40px;color:var(--terra)">1</div><div class="z" style="font-size:40px">Le vendo a</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">2</div><div class="z" style="font-size:40px">Que quiere</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">3</div><div class="z" style="font-size:40px">Le ofrezco</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">4</div><div class="z" style="font-size:40px">Para los de hoy</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">5</div><div class="z" style="font-size:40px">Vale hasta</div></div>
- </div>
-</section>
-
-<!-- 7 ESCRIBE TU OFERTA -->
-<section class="scene" data-name="Escribe tu oferta" data-steps="1" data-timer="180">
- <div style="display:grid;grid-template-columns:1fr 520px;gap:120px;align-items:center;flex:1">
-  <div>
-   <div class="k">Escribe tu oferta</div>
-   <div class="z" style="font-size:96px;line-height:1;margin-top:30px">Llena tu tarjeta con el plumón.</div>
-   <div style="font-size:36px;margin-top:36px;line-height:1.45;opacity:.9">Le vendo a… · Que quiere… · Le ofrezco… · Para los de hoy… · Vale hasta…</div>
-   <div style="font-size:30px;margin-top:30px;opacity:.75">¿Te atoraste? Levanta la mano y tu moderador te ayuda.</div>
-  </div>
-  <div class="timer" data-t></div>
- </div>
-</section>
-
-<!-- 8 PAREJAS -->
-<section class="scene" data-name="Ofertas en parejas" data-steps="6" data-pairs>
- <div class="k" data-ronda>Ofertas en parejas · ronda 1</div>
- <div style="display:grid;grid-template-columns:1fr 520px;gap:120px;align-items:center;flex:1">
-  <div style="display:flex;flex-direction:column;gap:40px" data-pasos>
-   <div data-p="0" style="display:flex;gap:30px;align-items:center"><span class="z" style="font-size:90px;color:var(--terra);width:70px">1</span><div class="z" style="font-size:72px;line-height:1.05" data-txt1>Naranja: choca la mano con un azul de tu círculo.</div></div>
-   <div data-p="1" style="display:flex;gap:30px;align-items:center"><span class="z" style="font-size:90px;color:var(--terra);width:70px">2</span><div class="z" style="font-size:72px;line-height:1.05">Habla el naranja: 30 segundos.</div></div>
-   <div data-p="2" style="display:flex;gap:30px;align-items:center"><span class="z" style="font-size:90px;color:var(--terra);width:70px">3</span><div class="z" style="font-size:72px;line-height:1.05">Suena la campana: habla el azul.</div></div>
-  </div>
-  <div style="text-align:center"><div class="timer" data-t></div><div class="z" style="font-size:60px;margin-top:20px" data-quien></div></div>
- </div>
-</section>
-
-<!-- 9 SUBE TU OFERTA -->
-<section class="scene light" data-name="Sube tu oferta" data-steps="1" data-timer="120">
- <div style="display:grid;grid-template-columns:1fr 470px 420px;gap:80px;align-items:center;flex:1">
-  <div>
-   <div class="k">Sube tu oferta al Tarjetero</div>
-   <div class="z" style="font-size:96px;line-height:1;margin-top:30px">Toca el aviso azul:<br><span style="color:var(--terra)">“Suba aquí su oferta”.</span></div>
-   <div style="font-size:34px;margin-top:30px">Copia lo que escribiste en tu tarjeta. Son 3 preguntas.</div>
-  </div>
-  <div class="qr" id="qrT2" style="width:420px;height:420px"></div>
-  <div class="timer" data-t style="width:420px;height:420px"></div>
  </div>
 </section>
 
@@ -372,7 +372,7 @@ function show() {
   if ('pairs' in sc.dataset) {
     const P = PAREJAS[step];
     sc.querySelector('[data-ronda]').textContent = `Ofertas en parejas · ronda ${P.r}`;
-    sc.querySelector('[data-txt1]').textContent = P.r === 1 ? 'Naranja: choca la mano con un azul de tu círculo.' : 'Naranja: busca a otro azul diferente y choca la mano.';
+    sc.querySelector('[data-txt1]').textContent = P.r === 1 ? 'Naranja: choca la mano con un azul de tu nuevo círculo.' : 'Naranja: busca a otro azul diferente y choca la mano.';
     sc.querySelectorAll('[data-p]').forEach(x => x.style.opacity = +x.dataset.p === P.p ? 1 : .3);
     sc.querySelector('[data-quien]').textContent = P.q;
     const tm = sc.querySelector('[data-t]'); tm.innerHTML = '';
