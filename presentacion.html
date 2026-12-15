@@ -47,6 +47,7 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
 .phone{aspect-ratio:390/600;border:12px solid var(--vino);border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(79,8,4,.25)}
 .phone img{width:100%;height:100%;object-fit:cover;display:block}
 #nums{display:none}
+.timer.mini .t{font-size:40px}
 .full #hacer,.full #bar{display:none!important}
 #hacer{position:absolute;left:0;right:0;bottom:96px;height:84px;display:flex;align-items:center;gap:26px;padding:0 120px;background:var(--terra);color:var(--crema);z-index:5;font-size:36px;font-weight:600;line-height:1.15}
 #hacer b{font-family:"Zilla Slab",serif;font-size:30px;letter-spacing:.14em;text-transform:uppercase;flex:none;opacity:.9}
@@ -127,15 +128,92 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
 </section>
 
 <!-- 6 WORKSHOP CARLOS -->
-<section class="scene light" data-name="Workshop de oferta">
- <div class="k">Workshop · Carlos Santoyo</div>
- <div class="z" style="font-size:140px;line-height:.95;margin-top:30px">Tu oferta<br><span style="color:var(--terra)">irresistible</span></div>
- <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:30px;margin-top:auto">
-  <div><div class="z" style="font-size:40px;color:var(--terra)">1</div><div class="z" style="font-size:40px">Le vendo a</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">2</div><div class="z" style="font-size:40px">Que quiere</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">3</div><div class="z" style="font-size:40px">Le ofrezco</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">4</div><div class="z" style="font-size:40px">Para los de hoy</div></div>
-  <div><div class="z" style="font-size:40px;color:var(--terra)">5</div><div class="z" style="font-size:40px">Vale hasta</div></div>
+<section class="scene" data-name="Workshop de oferta" data-steps="8" data-mini="720">
+ <div class="timer mini" data-t style="position:absolute;top:56px;right:110px;width:150px;height:150px;z-index:3"></div>
+ <div style="flex:1;position:relative">
+  <div class="st" data-s="0" style="position:absolute;inset:0;display:flex;flex-direction:column">
+   <div class="k">Workshop · Carlos Santoyo · SCALA</div>
+   <div class="z" style="font-size:190px;line-height:.9;margin-top:40px">Tu oferta en<br><span style="color:var(--terra)">2 minutos</span></div>
+   <div style="font-size:44px;margin-top:36px;opacity:.92">Los 5 pasos para presentar lo que vendes y cerrar en la misma conversación.</div>
+   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:30px;margin-top:auto">
+    <div><div class="z" style="font-size:44px;color:var(--terra)">1</div><div class="z" style="font-size:36px;line-height:1.05">Preguntas que abren</div></div><div><div class="z" style="font-size:44px;color:var(--terra)">2</div><div class="z" style="font-size:36px;line-height:1.05">Qué haces, en una frase</div></div><div><div class="z" style="font-size:44px;color:var(--terra)">3</div><div class="z" style="font-size:36px;line-height:1.05">Tu producto estrella</div></div><div><div class="z" style="font-size:44px;color:var(--terra)">4</div><div class="z" style="font-size:36px;line-height:1.05">Oferta irresistible</div></div><div><div class="z" style="font-size:44px;color:var(--terra)">5</div><div class="z" style="font-size:36px;line-height:1.05">Pedir el dinero</div></div>
+   </div>
+  </div>
+  <div class="st" data-s="1" style="position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;gap:70px;align-items:center">
+   <div class="z" style="font-size:400px;line-height:.8;color:var(--terra);text-align:center">1</div>
+   <div>
+    <div class="k">Paso 1 de 5</div>
+    <div class="z" style="font-size:100px;line-height:.98;margin-top:14px">Preguntas que abren</div>
+    <div style="font-size:40px;line-height:1.3;margin-top:22px;opacity:.92;max-width:1150px">Empieza con preguntas que hagan que la persona se vea en el problema.</div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:30px;margin-top:40px;align-items:stretch">
+     <div style="border-left:6px solid var(--terra);padding:6px 0 6px 28px"><div style="font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.7">Ejemplo</div><div class="z" style="font-size:42px;line-height:1.15;margin-top:8px">“¿Cuántas veces te ha tocado conseguir el pastel de la oficina de último minuto?”</div></div>
+     <div style="background:var(--crema);color:var(--vino);border-radius:22px;padding:20px 30px;min-width:330px"><div style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)">En tu tarjeta</div><div class="z" style="font-size:40px;line-height:1.1;margin-top:8px">Le vendo a<br>Que quiere</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="st" data-s="2" style="position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;gap:70px;align-items:center">
+   <div class="z" style="font-size:400px;line-height:.8;color:var(--terra);text-align:center">2</div>
+   <div>
+    <div class="k">Paso 2 de 5</div>
+    <div class="z" style="font-size:100px;line-height:.98;margin-top:14px">Qué haces, en una frase</div>
+    <div style="font-size:40px;line-height:1.3;margin-top:22px;opacity:.92;max-width:1150px">Di qué resuelves, no a qué te dedicas, y dalo con un ejemplo vivo.</div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:30px;margin-top:40px;align-items:stretch">
+     <div style="border-left:6px solid var(--terra);padding:6px 0 6px 28px"><div style="font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.7">Ejemplo</div><div class="z" style="font-size:42px;line-height:1.15;margin-top:8px">“Hago que el festejo de tu empresa salga sin que te preocupes. El viernes celebramos el aniversario de un equipo de 40.”</div></div>
+     <div style="background:var(--crema);color:var(--vino);border-radius:22px;padding:20px 30px;min-width:330px"><div style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)">En tu tarjeta</div><div class="z" style="font-size:40px;line-height:1.1;margin-top:8px">Le ofrezco</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="st" data-s="3" style="position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;gap:70px;align-items:center">
+   <div class="z" style="font-size:400px;line-height:.8;color:var(--terra);text-align:center">3</div>
+   <div>
+    <div class="k">Paso 3 de 5</div>
+    <div class="z" style="font-size:100px;line-height:.98;margin-top:14px">Tu producto estrella</div>
+    <div style="font-size:40px;line-height:1.3;margin-top:22px;opacity:.92;max-width:1150px">Un solo producto concreto con el que te pueden empezar a comprar.</div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:30px;margin-top:40px;align-items:stretch">
+     <div style="border-left:6px solid var(--terra);padding:6px 0 6px 28px"><div style="font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.7">Ejemplo</div><div class="z" style="font-size:42px;line-height:1.15;margin-top:8px">“Paquete Festejo de Oficina: pastel para 30 personas con entrega incluida.”</div></div>
+     <div style="background:var(--crema);color:var(--vino);border-radius:22px;padding:20px 30px;min-width:330px"><div style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)">En tu tarjeta</div><div class="z" style="font-size:40px;line-height:1.1;margin-top:8px">Le ofrezco</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="st" data-s="4" style="position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;gap:70px;align-items:center">
+   <div class="z" style="font-size:400px;line-height:.8;color:var(--terra);text-align:center">4</div>
+   <div>
+    <div class="k">Paso 4 de 5</div>
+    <div class="z" style="font-size:100px;line-height:.98;margin-top:14px">Oferta irresistible</div>
+    <div style="font-size:40px;line-height:1.3;margin-top:22px;opacity:.92;max-width:1150px">No basta con que sea justa: dale una razón para decir que sí hoy.</div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:30px;margin-top:40px;align-items:stretch">
+     <div style="border-left:6px solid var(--terra);padding:6px 0 6px 28px"><div style="font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.7">Ejemplo</div><div class="z" style="font-size:42px;line-height:1.15;margin-top:8px">“Para los de hoy: 15% de descuento y galletas de regalo, si apartas antes del 20 de diciembre.”</div></div>
+     <div style="background:var(--crema);color:var(--vino);border-radius:22px;padding:20px 30px;min-width:330px"><div style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)">En tu tarjeta</div><div class="z" style="font-size:40px;line-height:1.1;margin-top:8px">Para los de hoy<br>Vale hasta</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="st" data-s="5" style="position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;gap:70px;align-items:center">
+   <div class="z" style="font-size:400px;line-height:.8;color:var(--terra);text-align:center">5</div>
+   <div>
+    <div class="k">Paso 5 de 5</div>
+    <div class="z" style="font-size:100px;line-height:.98;margin-top:14px">Pedir el dinero</div>
+    <div style="font-size:40px;line-height:1.3;margin-top:22px;opacity:.92;max-width:1150px">Cierra diciendo cómo te paga y deja fácil el siguiente paso.</div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:30px;margin-top:40px;align-items:stretch">
+     <div style="border-left:6px solid var(--terra);padding:6px 0 6px 28px"><div style="font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.7">Ejemplo</div><div class="z" style="font-size:42px;line-height:1.15;margin-top:8px">“Se aparta con el 50% por transferencia. Fórmate en mi fila del Tarjetero y lo dejamos agendado hoy.”</div></div>
+     <div style="background:var(--crema);color:var(--vino);border-radius:22px;padding:20px 30px;min-width:330px"><div style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)">En tu tarjeta</div><div class="z" style="font-size:40px;line-height:1.1;margin-top:8px">Lo dices en la<br>Ronda de venta</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="st" data-s="6" style="position:absolute;inset:0;display:flex;flex-direction:column">
+   <div class="k">Así queda en tu tarjeta</div>
+   <div style="background:var(--crema);color:var(--vino);border-radius:28px;padding:30px 60px;margin-top:30px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <div class="z" style="font-size:44px;margin-bottom:6px">Mi oferta irresistible</div><div style="display:grid;grid-template-columns:330px 1fr 150px;align-items:baseline;gap:30px;border-bottom:3px dashed rgba(79,8,4,.25);padding:18px 0"><span style="font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)">Le vendo a</span><span class="z" style="font-size:50px;line-height:1.05">Empresas que festejan con su equipo</span><span style="font-size:24px;font-weight:700;opacity:.55;text-align:right">PASO 1</span></div><div style="display:grid;grid-template-columns:330px 1fr 150px;align-items:baseline;gap:30px;border-bottom:3px dashed rgba(79,8,4,.25);padding:18px 0"><span style="font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)">Que quiere</span><span class="z" style="font-size:50px;line-height:1.05">Celebrar sin batallar</span><span style="font-size:24px;font-weight:700;opacity:.55;text-align:right">PASO 1</span></div><div style="display:grid;grid-template-columns:330px 1fr 150px;align-items:baseline;gap:30px;border-bottom:3px dashed rgba(79,8,4,.25);padding:18px 0"><span style="font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)">Le ofrezco</span><span class="z" style="font-size:50px;line-height:1.05">Paquete Festejo de Oficina</span><span style="font-size:24px;font-weight:700;opacity:.55;text-align:right">PASO 2 · 3</span></div><div style="display:grid;grid-template-columns:330px 1fr 150px;align-items:baseline;gap:30px;border-bottom:3px dashed rgba(79,8,4,.25);padding:18px 0"><span style="font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)">Para los de hoy</span><span class="z" style="font-size:50px;line-height:1.05">15% de descuento y galletas de regalo</span><span style="font-size:24px;font-weight:700;opacity:.55;text-align:right">PASO 4</span></div><div style="display:grid;grid-template-columns:330px 1fr 150px;align-items:baseline;gap:30px;border-bottom:3px dashed rgba(79,8,4,.25);padding:18px 0"><span style="font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)">Vale hasta</span><span class="z" style="font-size:50px;line-height:1.05">20 de diciembre</span><span style="font-size:24px;font-weight:700;opacity:.55;text-align:right">PASO 4</span></div>
+   </div>
+  </div>
+  <div class="st" data-s="7" style="position:absolute;inset:0;display:flex;flex-direction:column">
+   <div class="k">Hoy la vas a decir 3 veces</div>
+   <div class="z" style="font-size:96px;line-height:1;margin-top:20px">Misma oferta, tres tamaños.</div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:60px">
+    <div style="border-top:8px solid var(--terra);padding-top:26px"><div class="z" style="font-size:110px;line-height:1;color:var(--terra)">30 s</div><div class="z" style="font-size:46px;margin-top:10px">En parejas</div><div style="font-size:32px;margin-top:12px;opacity:.85;line-height:1.3">Qué haces, tu oferta de hoy y cómo te compran.</div></div>
+    <div style="border-top:8px solid var(--terra);padding-top:26px"><div class="z" style="font-size:110px;line-height:1;color:var(--terra)">60 s</div><div class="z" style="font-size:46px;margin-top:10px">En el micrófono</div><div style="font-size:32px;margin-top:12px;opacity:.85;line-height:1.3">Los 5 pasos, rápido. Solo los primeros 5 que se paren.</div></div>
+    <div style="border-top:8px solid var(--terra);padding-top:26px"><div class="z" style="font-size:110px;line-height:1;color:var(--terra)">2 min</div><div class="z" style="font-size:46px;margin-top:10px">En la Ronda de venta</div><div style="font-size:32px;margin-top:12px;opacity:.85;line-height:1.3">Completa, frente a quien se formó contigo.</div></div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -424,7 +502,7 @@ const HACER = {
   'Bienvenida': 'Busca tu círculo en tu gafete, siéntate y abre el Tarjetero con el QR.',
   'Apertura': 'Escucha las reglas y ten tu celular a la mano.',
   'Mesa de negocios': s => s === 0 ? 'Al sonar la campana empieza uno y seguimos en el sentido del reloj.' : 'En tu turno tienes 60 segundos: quién eres, a quién le vendes y qué necesitas.',
-  'Workshop de oferta': 'Escucha a Carlos: en un momento vas a llenar tu tarjeta de oferta.',
+  'Workshop de oferta': s => s === 7 ? 'Ten lista tu tabla: en un momento llenas tu tarjeta.' : s >= 1 && s <= 5 ? 'Piensa cómo lo dirías tú. Fíjate en qué renglón de tu tarjeta va.' : 'Escucha a Carlos: en un momento vas a llenar tu tarjeta de oferta.',
   'Escribe tu oferta': 'Llena los 5 renglones de tu tarjeta con el plumón. ¿Te atoraste? Levanta la mano.',
   'Cambio de círculo': 'Naranjas: al círculo siguiente con su tabla. Azules: se quedan y reciben.',
   'Conoce a tu pareja': s => ['Choca la mano con un azul y díganse su nombre y su negocio.', 'Naranja: di tu oferta. Azul: escucha.', 'Azul: di tu oferta. Naranja: escucha.', 'Busca a otro azul, choquen la mano y preséntense.', 'Naranja: di tu oferta. Azul: escucha.', 'Azul: di tu oferta. Naranja: escucha.'][s],
@@ -464,6 +542,7 @@ function show() {
     if (P.t) startTimer(tm, P.t);
     return;
   }
+  if (sc.dataset.mini && !same) startTimer(sc.querySelector('.timer.mini'), +sc.dataset.mini);
   const holder = sts.length ? sc.querySelector(`.st[data-s="${step}"]`) : sc;
   const secs = +(holder && holder.dataset.timer || (sts.length ? 0 : sc.dataset.timer) || 0);
   const tm = holder && holder.querySelector('[data-t]');
