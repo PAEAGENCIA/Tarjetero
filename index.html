@@ -240,7 +240,7 @@ const CFG = {
 const AGENDA=[
   ['18:30','18:50','Llegada',true],['18:50','19:00','Apertura',false],['19:00','19:20','Mesa de negocios I',false],
   ['19:20','19:35','Workshop: tu oferta irresistible',false],['19:35','19:40','Cambio de círculo',true],['19:40','19:45','Conoce a tu pareja',false],
-  ['19:45','19:48','Sube tu oferta',false],['19:48','19:58','Workshop de contenido',false],['19:58','20:12','Ofertas al frente',false],['20:12','20:50','Ronda de venta',true],
+  ['19:45','19:48','Sube tu oferta',false],['19:48','19:58','Workshop de contenido',false],['19:58','20:08','Ofertas al frente',false],['20:08','20:12','Prepara tu Tarjetero',false],['20:12','20:50','Ronda de venta',true],
   ['20:50','21:05','Cierre',false],['21:05','22:00','Networking libre',true]];
 // PRÓXIMOS EVENTOS: aquí se editan fecha, lugar y talleres.
 const EVENTOS = [
@@ -447,7 +447,7 @@ function tabGente(){const all=L.people(R).filter(p=>p.id!==ME),q=U.q.trim().toLo
   ${rest.length?`<h2 class="sec">${rec.length?'Todos los demás':'Todos'}</h2>${rest.map(personCard).join('')}`:''}
   ${!list.length?`<div class="empty">${all.length?'No encontramos a nadie con esa búsqueda.':'Todavía no llega nadie más. En cuanto se registren, aparecerán aquí.'}</div>`:''}`}
 function banners(){let h='';const ag=AG.now(),seg=ag?ag[2]:'';
-  if(/oferta/i.test(seg)&&!(R.ofertas||{})[ME])h+=`<button class="banner" data-offer="1"><span class="bi">+</span><span><b>Suba aquí su oferta</b>Copie lo que escribió en su tarjeta. Son 3 preguntas.</span></button>`;
+  if(/oferta|Prepara/i.test(seg)&&!(R.ofertas||{})[ME])h+=`<button class="banner" data-offer="1"><span class="bi">+</span><span><b>Suba aquí su oferta</b>Copie lo que escribió en su tarjeta. Son 3 preguntas.</span></button>`;
   if(seg==='Ronda de venta')h+=`<button class="banner go" data-tab="fila"><span class="bi">$</span><span><b>Es la Ronda de venta</b>${L.waiting(R,ME)?'Tiene gente esperando: toque aquí y llame al siguiente.':'Fórmese con quien le interesa comprar o venderle.'}</span></button>`;
   L.myQueues(R,ME).filter(q=>q.e==='llamado').forEach(q=>{const p=L.per(R,q.owner);if(p)h+=`<button class="banner go" data-turn="${q.owner}"><span class="bi">!</span><span><b>¡Es su turno con ${esc(p.n)}!</b>${p.donde?esc(p.donde):'Búsquelo por su gafete'} · Toque aquí</span></button>`});
   const act=L.ownerActive(R,ME)[0];if(act){const p=L.per(R,act.u);if(p)h+=`<button class="banner" data-tab="fila"><span class="bi">→</span><span><b>${act.e==='platica'?'Está platicando con':'Llamó a'} ${esc(p.n)}</b>Toque aquí cuando ${act.e==='platica'?'terminen':'llegue'}</span></button>`}
