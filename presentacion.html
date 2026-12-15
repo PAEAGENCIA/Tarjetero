@@ -297,22 +297,26 @@ iframe{border:0;border-radius:28px;background:#fff;width:100%;height:100%}
 </section>
 
 <!-- 12 CIERRE -->
-<section class="scene" data-name="Cierre" data-steps="4">
+<section class="scene" data-name="Cierre" data-steps="5">
  <div style="flex:1;position:relative">
   <div class="st" data-s="0" style="position:absolute;inset:0;display:grid;grid-template-columns:520px 1fr;gap:70px">
    <div><div class="k">Lo que pasó hoy</div><div class="z" style="font-size:110px;line-height:.95;margin-top:26px">Gracias por hacer negocio.</div></div>
    <iframe data-tv title="Tablero de tratos en vivo"></iframe>
   </div>
-  <div class="st" data-s="1" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center">
+  <div class="st" data-s="1" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 470px;gap:100px;align-items:center">
+   <div><div class="k">Esta semana en Workbliss Hub</div><div class="z" style="font-size:84px;line-height:1;margin-top:18px;margin-bottom:20px">Más eventos para seguir conectando</div><div style="display:grid;grid-template-columns:190px 1fr auto;align-items:center;gap:30px;border-bottom:2px solid rgba(248,235,216,.18);padding:16px 0"><span class="z" style="font-size:44px;color:var(--terra)">17 DIC</span><span class="z" style="font-size:54px;line-height:1">AI Tinkerers</span><span style="font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75">Taller</span></div><div style="display:grid;grid-template-columns:190px 1fr auto;align-items:center;gap:30px;border-bottom:2px solid rgba(248,235,216,.18);padding:16px 0"><span class="z" style="font-size:44px;color:var(--terra)">18 DIC</span><span class="z" style="font-size:54px;line-height:1">¡Posada Workbliss!</span><span style="font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75">Comunidad</span></div><div style="display:grid;grid-template-columns:190px 1fr auto;align-items:center;gap:30px;border-bottom:2px solid rgba(248,235,216,.18);padding:16px 0"><span class="z" style="font-size:44px;color:var(--terra)">19 DIC</span><span class="z" style="font-size:54px;line-height:1">Business is running</span><span style="font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75">Comunidad</span></div><div style="display:grid;grid-template-columns:190px 1fr auto;align-items:center;gap:30px;border-bottom:2px solid rgba(248,235,216,.18);padding:16px 0"><span class="z" style="font-size:44px;color:var(--terra)">19 DIC</span><span class="z" style="font-size:54px;line-height:1">Respira chingón</span><span style="font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75">Plática</span></div><div style="display:grid;grid-template-columns:190px 1fr auto;align-items:center;gap:30px;border-bottom:2px solid rgba(248,235,216,.18);padding:16px 0"><span class="z" style="font-size:44px;color:var(--terra)">19 DIC</span><span class="z" style="font-size:54px;line-height:1">Aprende a hablar en público</span><span style="font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75">Taller</span></div></div>
+   <div style="text-align:center"><div class="qr" id="qrWB" style="width:470px;height:470px"></div><div class="z" style="font-size:44px;margin-top:22px">Registro de eventos</div><div style="font-size:28px;margin-top:6px;opacity:.85">Escanea y aparta tu lugar</div></div>
+  </div>
+  <div class="st" data-s="2" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center">
    <div class="k">El próximo Mano a Mano</div>
    <div class="z" style="font-size:170px;line-height:.9;margin-top:30px" id="fechaProx"></div>
    <div style="font-size:40px;margin-top:30px">Workbliss Hub Cholula · con un workshop nuevo</div>
   </div>
-  <div class="st" data-s="2" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 470px;gap:110px;align-items:center">
+  <div class="st" data-s="3" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 470px;gap:110px;align-items:center">
    <div><div class="k">La comunidad</div><div class="z" style="font-size:120px;line-height:.95;margin-top:26px">Únete al grupo de Mano a Mano.</div><div style="font-size:36px;margin-top:30px">Lunes de necesidades y viernes de logros.</div></div>
    <div id="qrC" style="width:470px;height:470px"></div>
   </div>
-  <div class="st" data-s="3" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <div class="st" data-s="4" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
    <div class="z" style="font-size:230px;line-height:.9">Foto grupal</div>
    <div style="font-size:44px;margin-top:40px">Todos al frente. ¡Mano a Mano!</div>
   </div>
@@ -345,6 +349,7 @@ const CONFIG = {
   comunidad: '',                 // liga del grupo de WhatsApp (si está vacía, sale un recuadro)
   fechaProx: 'Jueves 14 de enero',
   luzVerde: 'https://claude.ai/artifact/6ojQs6QCYNL6Qm8BnPEwsw',
+  workbliss: 'https://www.workbliss.org/eventos',
   turnosMesa: 12                 // personas por círculo
 };
 const stage = document.getElementById('stage');
@@ -360,6 +365,7 @@ document.getElementById('qrT2').innerHTML = qrSvg(CONFIG.tarjetero);
 document.getElementById('qrC').innerHTML = CONFIG.comunidad ? `<div class="qr" style="width:100%;height:100%">${qrSvg(CONFIG.comunidad)}</div>` : '<div class="ph" style="width:100%;height:100%">QR del grupo de la comunidad</div>';
 document.getElementById('fechaProx').textContent = CONFIG.fechaProx;
 document.getElementById('qrLV').innerHTML = qrSvg(CONFIG.luzVerde);
+document.getElementById('qrWB').innerHTML = qrSvg(CONFIG.workbliss);
 const tvSrc = 'index.html' + location.search + '#pantalla';
 document.querySelectorAll('[data-tv]').forEach(f => f.dataset.src = tvSrc);
 
@@ -404,8 +410,8 @@ const MAXMIC = 5, SEGMIC = 60;
 function frente(sc) {
   const ft = sc.querySelector('[data-ft]'), fs = sc.querySelector('[data-fs]'), fk = sc.querySelector('[data-fk]'), tm = sc.querySelector('[data-t]');
   T.run = false; tm.innerHTML = ''; tm.style.visibility = 'visible';
-  if (step === 0) { fk.textContent = 'Ofertas al frente'; ft.innerHTML = 'Raúl Sanzz<br><span style="color:var(--terra)">P.A.E.</span>'; fs.textContent = 'Un minuto y medio.'; startTimer(tm, 90); }
-  else if (step === 1) { ft.innerHTML = 'Carlos Santoyo<br><span style="color:var(--terra)">SCALA</span>'; fs.textContent = 'Un minuto y medio.'; startTimer(tm, 90); }
+  if (step === 0) { fk.textContent = 'Ofertas al frente'; ft.innerHTML = 'Carlos Santoyo<br><span style="color:var(--terra)">SCALA</span>'; fs.textContent = 'Un minuto y medio.'; startTimer(tm, 90); }
+  else if (step === 1) { fk.textContent = 'Ofertas al frente'; ft.innerHTML = 'Raúl Sanzz<br><span style="color:var(--terra)">P.A.E.</span>'; fs.textContent = 'Un minuto y medio.'; startTimer(tm, 90); }
   else if (step === 2) { fk.textContent = 'Micrófono abierto · máximo 5'; ft.innerHTML = '¿Quién quiere decir su oferta?<br><span style="color:var(--terra)">Ponte de pie.</span>'; fs.innerHTML = `Pasan los primeros 5 · 60 segundos cada quien<div style="display:flex;gap:22px;margin-top:30px">${[1,2,3,4,5].map(i => `<span style="width:70px;height:70px;border-radius:35px;border:5px solid var(--crema);${i <= gente ? 'background:var(--terra);border-color:var(--terra)' : 'opacity:.35'}"></span>`).join('')}</div>`; tm.style.visibility = 'hidden'; }
   else { persona = step - 2; fk.textContent = `Micrófono abierto · ${persona} de ${gente}`; ft.innerHTML = `Oferta ${persona} de ${gente}`; fs.innerHTML = (persona < gente ? 'Al sonar la campana, termina tu frase y pásale el micrófono al siguiente.' : 'Última oferta. ¡Gracias a todos!') + `<div style="display:flex;gap:22px;margin-top:30px">${Array.from({length: gente}, (_, j) => `<span style="width:56px;height:56px;border-radius:28px;background:${j < persona ? 'var(--terra)' : 'rgba(248,235,216,.2)'}"></span>`).join('')}</div>`; startTimer(tm, SEGMIC); }
 }
@@ -422,7 +428,7 @@ const HACER = {
   'Ofertas al frente': s => s < 2 ? 'Escucha y, si te interesa, fórmate con ellos en el Tarjetero.' : s === 2 ? 'Si quieres decir tu oferta, ponte de pie. Pasan los primeros 5.' : 'Escucha y fórmate en el Tarjetero con las ofertas que te interesen.',
   'Prepara tu Tarjetero': s => s === 0 ? 'Revisa tu Tarjetero: oferta publicada, formado con 2 o 3 y Mi fila abierta.' : 'Cuando te suene “¡Es su turno!”, ve con esa persona. Al terminar, anoten el trato.',
   'Ronda de venta': s => s === 0 ? 'Abre Mi fila en el Tarjetero. Cuando te toque, ve con esa persona y platiquen.' : 'Anota en el Tarjetero tu venta, cita o alianza.',
-  'Cierre': 'Quédate para la foto grupal.',
+  'Cierre': s => s === 1 ? 'Escanea el QR y aparta tu lugar en los eventos de Workbliss.' : s === 2 ? 'Anota la fecha: jueves 14 de enero en Workbliss Hub.' : s === 3 ? 'Escanea el QR y únete al grupo de la comunidad.' : 'Quédate para la foto grupal.',
   'Networking libre': 'Platica con quien te faltó. Al irte, toca “Me voy del evento” en el Tarjetero.'
 };
 let lastCur = -1;
