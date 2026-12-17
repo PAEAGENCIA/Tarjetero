@@ -292,7 +292,7 @@ async function fireClient(){
   D.onValue(D.ref(db,'.info/connected'),s=>{ONLINE=!!s.val();paintNet()});
   return{uid:user.uid,local:false,root:()=>R,
     on(cb){return D.onValue(D.ref(db,BASE),s=>cb(s.val()||{}))},
-    write(map){return D.update(D.ref(db,BASE),map)}}
+    write(map){const p=D.update(D.ref(db,BASE),map);return Promise.race([p,new Promise(r=>setTimeout(r,3500))])}}
 }
 
 // ---------------------------------------------------------------- lógica (la misma que usa la simulación)
